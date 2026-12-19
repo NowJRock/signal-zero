@@ -12,7 +12,8 @@
 <style>
   :root {
     --bg:#060A11; --slate:#101827; --cyan:#00F0FF; --amber:#FFB020; --crimson:#FF2E4D;
-    --emerald:#10B981; --violet:#A855F7; --sky:#38BDF8; --text:#DCE6F2; --muted:#7A8CA5;
+    --emerald:#10B981; --money:#22C55E; --money-glow:rgba(34,197,94,0.38);
+    --violet:#A855F7; --sky:#38BDF8; --text:#DCE6F2; --muted:#7A8CA5;
     --accent:var(--cyan); --glow:rgba(0,240,255,0.28); --case-col:var(--cyan);
     --orb-c1:#00F0FF; --orb-c2:#0066FF;
     --f-disp:'Orbitron',system-ui,sans-serif; --f-ui:'Inter',system-ui,sans-serif; --f-mono:'JetBrains Mono',monospace;
@@ -29,6 +30,9 @@
   #fx-flash.crimson { box-shadow:inset 0 0 110px rgba(255,46,77,0.7); background:rgba(255,46,77,0.1); opacity:1; }
   #fx-flash.emerald { box-shadow:inset 0 0 90px rgba(16,185,129,0.55); background:rgba(16,185,129,0.07); opacity:1; }
   #fx-flash.amber { box-shadow:inset 0 0 100px rgba(255,176,32,0.65); background:rgba(255,176,32,0.08); opacity:1; }
+
+  .money-val { color:var(--money) !important; text-shadow:0 0 14px var(--money-glow); }
+  .money-pill { color:#4ADE80 !important; background:rgba(34,197,94,0.16) !important; border:1px solid rgba(34,197,94,0.48); box-shadow:0 0 12px rgba(34,197,94,0.22); }
 
   .topbar,.stage,.ticker-bar,.legal-footer { position:relative; z-index:10; }
   @keyframes shake { 0%,100%{transform:translate(0)} 25%{transform:translate(-6px,3px)} 50%{transform:translate(6px,-3px)} 75%{transform:translate(-4px,2px)} }
@@ -73,6 +77,7 @@
 
   .stat-strip { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; max-width:880px; margin:0 auto 14px; }
   .stat-box { background:rgba(7,11,18,0.78); border:1px solid rgba(220,230,242,0.14); border-radius:10px; padding:9px 8px; }
+  .stat-box.vault-box { border-color:rgba(34,197,94,0.4); background:linear-gradient(180deg,rgba(34,197,94,0.1),rgba(7,11,18,0.86)); }
   .stat-lbl { font-family:var(--f-mono); font-size:0.62rem; color:var(--muted); letter-spacing:0.1em; }
   .stat-val { font-family:var(--f-disp); font-size:0.95rem; font-weight:700; margin-top:3px; }
   .stat-val.cyan { color:var(--accent); } .stat-val.amber { color:var(--amber); }
@@ -97,8 +102,9 @@
   .btn-b2b { background:linear-gradient(135deg,#10B981,#047857); color:#FFFFFF; border:none; border-radius:8px; font-family:var(--f-disp); font-weight:800; font-size:0.8rem; letter-spacing:0.09em; padding:13px 20px; cursor:pointer; box-shadow:0 0 20px rgba(16,185,129,0.3); }
   .btn-secondary { background:rgba(16,24,39,0.92); color:var(--text); border:1px solid rgba(220,230,242,0.26); border-radius:8px; font-family:var(--f-disp); font-weight:700; font-size:0.76rem; letter-spacing:0.1em; padding:12px 16px; cursor:pointer; }
 
-  .hud-top { display:grid; grid-template-columns:1.1fr 1fr 0.9fr 1fr 0.9fr; gap:10px; margin-bottom:10px; }
+  .hud-top { display:grid; grid-template-columns:1.15fr 1fr 0.9fr 0.95fr 0.95fr; gap:10px; margin-bottom:10px; }
   .hud-tile { background:rgba(14,22,38,0.88); backdrop-filter:blur(8px); border:1px solid rgba(220,230,242,0.16); border-radius:10px; padding:9px 12px; }
+  .hud-tile.vault-tile { border-color:rgba(34,197,94,0.5); background:linear-gradient(135deg,rgba(34,197,94,0.14),rgba(14,22,38,0.92)); }
   .hud-label { font-family:var(--f-mono); font-size:0.62rem; color:var(--muted); letter-spacing:0.1em; }
   .hud-value { font-family:var(--f-mono); font-size:1.05rem; font-weight:700; margin-top:2px; font-variant-numeric:tabular-nums; }
   .energy-bar-bg { height:6px; background:#070B12; border-radius:4px; margin-top:5px; overflow:hidden; }
@@ -128,7 +134,7 @@
   .nav-btn { background:rgba(7,11,18,0.85); border:1px solid rgba(220,230,242,0.26); color:#FFF; font-family:var(--f-mono); font-size:0.72rem; font-weight:700; padding:6px 10px; border-radius:6px; cursor:pointer; }
   .nav-btn:disabled { opacity:0.35; cursor:not-allowed; }
   .case-id { font-family:var(--f-disp); font-size:0.78rem; font-weight:800; letter-spacing:0.1em; color:var(--case-col); }
-  .case-stakes { font-family:var(--f-mono); font-size:0.75rem; font-weight:700; color:var(--amber); background:rgba(255,176,32,0.14); padding:4px 9px; border-radius:5px; }
+  .case-stakes { font-family:var(--f-mono); font-size:0.76rem; font-weight:700; padding:4px 10px; border-radius:6px; }
 
   .boss-timer-wrap { display:none; background:rgba(255,46,77,0.16); border-bottom:1px solid rgba(255,46,77,0.45); padding:8px 14px; }
   .boss-timer-wrap.active { display:block; }
@@ -312,7 +318,7 @@
         <div class="stat-box"><div class="stat-lbl">Operator Rank</div><div class="stat-val cyan" id="home-rank">ANALYST I</div></div>
         <div class="stat-box"><div class="stat-lbl">Career XP</div><div class="stat-val" id="home-xp">0 XP</div></div>
         <div class="stat-box"><div class="stat-lbl">Daily Streak</div><div class="stat-val amber" id="home-streak">0 DAYS</div></div>
-        <div class="stat-box"><div class="stat-lbl">Best Vault</div><div class="stat-val" id="home-best">$0</div></div>
+        <div class="stat-box vault-box"><div class="stat-lbl">🪙 Best Vault</div><div class="stat-val money-val" id="home-best">$0</div></div>
       </div>
 
       <div class="cores-section">
@@ -337,7 +343,7 @@
 
   <section id="screen-play" class="screen">
     <div class="hud-top">
-      <div class="hud-tile" id="tile-vault"><div class="hud-label">VAULT PROTECTED</div><div class="hud-value" style="color:var(--emerald)" id="hud-vault">$50,000</div></div>
+      <div class="hud-tile vault-tile" id="tile-vault"><div class="hud-label">🪙 VAULT PROTECTED</div><div class="hud-value money-val" id="hud-vault">$50,000</div></div>
       <div class="hud-tile"><div class="hud-label">RIG ENERGY CORE</div><div class="hud-value" id="hud-energy-txt">100%</div><div class="energy-bar-bg"><div class="energy-bar-fill" id="hud-energy-bar"></div></div></div>
       <div class="hud-tile"><div class="hud-label">STREAK MULT</div><div class="hud-value" style="color:var(--amber)" id="hud-mult">1x</div></div>
       <div class="hud-tile"><div class="hud-label">NULL CLUES</div><div class="hud-value" style="color:var(--crimson)" id="hud-clues">0 / 5</div></div>
@@ -367,7 +373,7 @@
             <button class="nav-btn" id="btn-next" onclick="navigateCase(1)">NEXT ▶</button>
           </div>
           <div class="case-id" id="case-slate-title">CASE 01 // SMS FRAUD INTERCEPT</div>
-          <div class="case-stakes" id="case-stakes">AT RISK: $10,000</div>
+          <div class="case-stakes money-pill" id="case-stakes">🪙 AT RISK: $10,000</div>
         </div>
 
         <div class="boss-timer-wrap" id="boss-timer-wrap">
@@ -434,7 +440,7 @@
       </div>
 
       <div class="stat-strip" style="max-width:none;">
-        <div class="stat-box"><div class="stat-lbl">Vault Saved</div><div class="stat-val cyan" id="res-vault">$50,000</div></div>
+        <div class="stat-box vault-box"><div class="stat-lbl">🪙 Vault Saved</div><div class="stat-val money-val" id="res-vault">$50,000</div></div>
         <div class="stat-box"><div class="stat-lbl">Cases / Bonus</div><div class="stat-val" id="res-acc">5/5 • 5/5</div></div>
         <div class="stat-box"><div class="stat-lbl">Clear Time</div><div class="stat-val amber" id="res-time">40.0s</div></div>
         <div class="stat-box"><div class="stat-lbl">XP / Clues</div><div class="stat-val" id="res-xp">+720 XP</div></div>
@@ -466,7 +472,7 @@
         <div id="funnel-msg" style="font-family:var(--f-mono);font-size:0.75rem;color:var(--emerald);margin-top:8px;"></div>
       </div>
 
-      <table class="lb-table"><thead><tr><th>#</th><th>Operator</th><th>Grade</th><th>Vault</th><th>Time</th></tr></thead><tbody id="lb-body"></tbody></table>
+      <table class="lb-table"><thead><tr><th>#</th><th>Operator</th><th>Grade</th><th>🪙 Vault</th><th>Time</th></tr></thead><tbody id="lb-body"></tbody></table>
 
       <div class="cta-row" style="margin-top:16px;margin-bottom:0;">
         <button class="btn-primary" onclick="downloadScorecardPNG()">⬇ DOWNLOAD SCORECARD (PNG)</button>
@@ -487,11 +493,15 @@
           <div class="hero-kicker" style="text-align:left;margin-bottom:3px;">AFTER-ACTION STUDY LAB // LEARN EVERY RED FLAG</div>
           <h2 style="font-family:var(--f-disp);font-size:1.35rem;letter-spacing:0.1em;">📁 CASE FILE ARCHIVE &amp; ANSWERS</h2>
         </div>
-        <button class="pill-btn" onclick="saveAndGoHome()">🏠 BACK TO HUB</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="pill-btn hub-btn back-debrief-btn" style="display:none;" onclick="returnToDebrief()">◀ BACK TO DEBRIEF</button>
+          <button class="pill-btn" onclick="saveAndGoHome()">🏠 BACK TO HUB</button>
+        </div>
       </div>
       <div class="review-tabs" id="review-tabs"></div>
       <div id="review-body"></div>
       <div class="cta-row" style="margin-top:18px;margin-bottom:0;">
+        <button class="btn-secondary back-debrief-btn" style="display:none;" onclick="returnToDebrief()">◀ BACK TO DEBRIEF</button>
         <button class="btn-primary" onclick="startShift()">▶ DEPLOY DAILY SHIFT</button>
         <button class="btn-secondary" onclick="openLeaderboardScreen()">🏆 LEADERBOARD</button>
       </div>
@@ -505,14 +515,18 @@
           <div class="hero-kicker" style="text-align:left;margin-bottom:3px;">LIVE COMMAND STANDINGS // AUTO-SYNCED</div>
           <h2 style="font-family:var(--f-disp);font-size:1.35rem;letter-spacing:0.1em;">🏆 GLOBAL OPERATOR LEADERBOARD</h2>
         </div>
-        <button class="pill-btn" onclick="loadStandaloneLeaderboard()">↻ REFRESH RANKS</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="pill-btn hub-btn back-debrief-btn" style="display:none;" onclick="returnToDebrief()">◀ BACK TO DEBRIEF</button>
+          <button class="pill-btn" onclick="loadStandaloneLeaderboard()">↻ REFRESH RANKS</button>
+        </div>
       </div>
       <p style="font-size:0.84rem;color:#B4C5DC;margin-bottom:10px;">Top 10 verified shifts ranked by Vault Protected, then fastest Clear Time. Anonymous tags only—no personal data displayed.</p>
       <table class="lb-table">
-        <thead><tr><th>#</th><th>Operator</th><th>Grade</th><th>Vault</th><th>Time</th></tr></thead>
+        <thead><tr><th>#</th><th>Operator</th><th>Grade</th><th>🪙 Vault</th><th>Time</th></tr></thead>
         <tbody id="lb-standalone-body"><tr><td colspan="5">Loading live standings...</td></tr></tbody>
       </table>
       <div class="cta-row" style="margin-top:18px;margin-bottom:0;">
+        <button class="btn-secondary back-debrief-btn" style="display:none;" onclick="returnToDebrief()">◀ BACK TO DEBRIEF</button>
         <button class="btn-primary" onclick="startShift()">▶ DEPLOY DAILY SHIFT</button>
         <button class="btn-secondary" onclick="openReviewScreen(0)">📁 CASE ARCHIVE</button>
         <button class="btn-secondary" onclick="saveAndGoHome()">🏠 BACK TO HUB</button>
@@ -897,7 +911,7 @@ let CASES=[
     intro:'Warm-up file, Operator. Fire X-Ray [1], Link Trace [2], or Geo-IP [5] to build your case.',
     hint:'Real U.S. banks never text disposable .co login links from VoIP numbers.',
     meta:[{k:'FROM:',h:'+1 (844) 555-0194'},{k:'TIME:',h:'08:14 EST • Priority SMS'}],
-    body:'<p><strong>FIRST NATIONAL ALERT:</strong> Unusual Zelle transfer of <strong>$4,850.00</strong> from Raleigh, NC.</p><p>Freeze your vault in 10 minutes: <u>https://firstnatl-verify-alert.co/login</u></p>',
+    body:'<p><strong>FIRST NATIONAL ALERT:</strong> Unusual Zelle transfer of <strong class="money-val">$4,850.00</strong> from Raleigh, NC.</p><p>Freeze your vault in 10 minutes: <u>https://firstnatl-verify-alert.co/login</u></p>',
     tools:{
       1:{v:'+1 (844) 555-0194 <mark>[UNREGISTERED VOIP]</mark>',n:'Burner VoIP gateway routed overseas — not a 5-digit bank shortcode.'},
       2:{v:'https://firstnatl-<mark>verify-alert.co</mark>/login',n:'Spoofed lookalike URL pointing to a credential-harvesting clone.'},
@@ -914,7 +928,7 @@ let CASES=[
     intro:'Claire escalated this wire change from Apex Logistics. Check the sender letters closely.',
     hint:'Run X-Ray Header [1] — notice the lowercase L swapped inside apex-loglstics.com.',
     meta:[{k:'FROM:',h:'Billing Desk &lt;ar@apex-loglstics.com&gt;'},{k:'SUBJECT:',h:'UPDATED WIRE ROUTING — INVOICE #8841 ($18,500)'}],
-    body:'<p>Hi Claire &amp; Finance Team,</p><p>Our bank is under audit. Route today\'s <strong>$18,500</strong> settlement to our temporary clearing account.</p><p>Attachment: <u>Updated_Wire_Instructions_8841.pdf</u> — confirm before noon.</p>',
+    body:'<p>Hi Claire &amp; Finance Team,</p><p>Our bank is under audit. Route today\'s <strong class="money-val">$18,500</strong> settlement to our temporary clearing account.</p><p>Attachment: <u>Updated_Wire_Instructions_8841.pdf</u> — confirm before noon.</p>',
     tools:{
       1:{v:'ar@apex-log<mark>l</mark>stics.com <mark>[LOWERCASE L SPOOF]</mark>',n:'Homoglyph swap! Real domain is apex-logistics.com.'},
       2:{v:'New_Wire_PDF.exe <mark>[MASKED PAYLOAD]</mark>',n:'Altered routing sheet redirecting $18,500 to an offshore mule account.'},
@@ -965,7 +979,7 @@ let CASES=[
     intro:'BOSS ALERT! Tasha flagged a dual-channel raid from NULL. Spot the spoof before time zeroes!',
     hint:'Zero-for-O domain spoof (meridian0ps.com) + external guest asking for your 6-digit MFA code!',
     meta:[{k:'FROM:',h:'David Sterling, CEO &lt;d.sterling@meridian0ps.com&gt;'},{k:'SUBJECT:',h:'CONFIDENTIAL ESCROW — $25,000 IMMEDIATE RELEASE'}],
-    body:'<p>Stepping onto a flight — release $25,000 escrow immediately. Keep confidential.</p><div class="chat-ping"><strong>💬 LIVE CHAT — "IT_HELPDESK_ADMIN" (EXTERNAL GUEST)</strong><br>CEO asked me to fast-track approval. Read me the 6-digit MFA code on your phone now!</div>',
+    body:'<p>Stepping onto a flight — release <strong class="money-val">$25,000</strong> escrow immediately. Keep confidential.</p><div class="chat-ping"><strong>💬 LIVE CHAT — "IT_HELPDESK_ADMIN" (EXTERNAL GUEST)</strong><br>CEO asked me to fast-track approval. Read me the 6-digit MFA code on your phone now!</div>',
     tools:{
       1:{v:'d.sterling@meridian<mark>0</mark>ps.com <mark>[ZERO FOR O]</mark>',n:'Boss spoof using numeral 0 instead of letter O.'},
       2:{v:'<mark>EXTERNAL GUEST</mark> demanding live 6-digit MFA code',n:'Real IT NEVER asks for MFA codes over chat.'},
@@ -1078,11 +1092,23 @@ async function loadDailyCases() {
 
 let lastChessIdx=-1;
 let lastScoreSubmitted = false;
+let hasFinishedDebrief = false;
 let run={idx:0,vault:50000,energy:100,streak:0,maxMult:1,correct:0,bonusWins:0,hints:2,startTime:0,elapsed:0,active:false,solved:{},usedTools:{},clues:{},clockT:null,bossT:null,intT:null,bonusT:null,intActive:false,bonusDone:false};
 const RANKS=[{min:0,n:'ANALYST I'},{min:250,n:'FIELD INVESTIGATOR'},{min:650,n:'CYBER FORENSICS LEAD'},{min:1300,n:'CHIEF SIGNAL OFFICER'}];
 const getRank=xp=>RANKS.reduce((a,r)=>xp>=r.min?r.n:a,RANKS[0].n);
 function saveProfile(){ localStorage.setItem(STORE_KEY,JSON.stringify(profile)); syncHome(); }
 function sanitizeTag(raw){ return String(raw||'').toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,16); }
+
+function syncDebriefBackButtons() {
+  document.querySelectorAll('.back-debrief-btn').forEach(btn => {
+    btn.style.display = hasFinishedDebrief ? 'inline-block' : 'none';
+  });
+}
+
+function returnToDebrief() {
+  if (!hasFinishedDebrief) return saveAndGoHome();
+  showScreen('screen-results', false);
+}
 
 function persistShiftState() {
   if (!run.active) return;
@@ -1154,6 +1180,7 @@ function setSkin(s){
 function showScreen(id, pushHash = true){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id)?.classList.add('active');
+  syncDebriefBackButtons();
   if (pushHash && (id === 'screen-home' || id === 'screen-leaderboard' || id === 'screen-review')) {
     const hash = id === 'screen-leaderboard' ? '#leaderboard' : id === 'screen-review' ? '#review' : '#home';
     if (window.location.hash !== hash) history.replaceState(null, '', hash);
@@ -1236,9 +1263,11 @@ function renderRowsToTbody(tbody, rows, highlightTag) {
   list.forEach((r, i) => {
     const tr = document.createElement('tr');
     if (highlightTag && r.t === highlightTag) tr.className = 'me';
-    ['#'+(i+1), String(r.t||'ANON'), String(r.g||'T1'), '$'+Number(r.v||0).toLocaleString(), Number(r.tm||0).toFixed(1)+'s'].forEach(val => {
+    const cells = ['#'+(i+1), String(r.t||'ANON'), String(r.g||'T1'), '🪙 $'+Number(r.v||0).toLocaleString(), Number(r.tm||0).toFixed(1)+'s'];
+    cells.forEach((val, idx) => {
       const td = document.createElement('td');
       td.textContent = val;
+      if (idx === 3) td.className = 'money-val';
       tr.appendChild(td);
     });
     tbody.appendChild(tr);
@@ -1280,6 +1309,7 @@ function beginClockLoop(prior=0){
 function startShift(){
   initAudio(); clearTimers(); localStorage.removeItem(SAVE_RUN_KEY);
   lastScoreSubmitted = false;
+  hasFinishedDebrief = false;
   run={idx:0,vault:50000,energy:100,streak:0,maxMult:1,correct:0,bonusWins:0,hints:2,startTime:0,elapsed:0,active:true,solved:{},usedTools:{},clues:{},clockT:null,bossT:null,intT:null,bonusT:null,intActive:false,bonusDone:false};
   showScreen('screen-play', false); beginClockLoop(0); loadCase(0);
 }
@@ -1289,6 +1319,7 @@ function resumeSavedShift(){
   if(!s) return startShift();
   initAudio(); clearTimers();
   lastScoreSubmitted = false;
+  hasFinishedDebrief = false;
   run={clues:{}, ...s, active:true, clockT:null, bossT:null, intT:null, bonusT:null, intActive:false, bonusDone:false};
   showScreen('screen-play', false); beginClockLoop(s.elapsed||0); loadCase(s.idx||0);
 }
@@ -1313,7 +1344,7 @@ function loadCase(index){
   document.getElementById('verdict-overlay').classList.remove('active');
   document.getElementById('interrupt-overlay').classList.remove('active');
   document.getElementById('case-slate-title').textContent=c.slate+(isSolved?' [CLEARED]':'');
-  document.getElementById('case-stakes').textContent='AT RISK: $'+c.stakes.toLocaleString();
+  document.getElementById('case-stakes').textContent='🪙 AT RISK: $'+c.stakes.toLocaleString();
   document.getElementById('case-status-lbl').textContent=isSolved?'SOLVED':'OPEN';
   document.getElementById('btn-scam').disabled=isSolved;
   document.getElementById('btn-legit').disabled=isSolved;
@@ -1465,7 +1496,7 @@ function submitVerdict(choice){
     run.correct++; run.streak++; run.energy=Math.min(100,run.energy+30);
     SFX.win(run.streak); triggerFxFlash(run.streak>=3?'amber':'emerald');
     st.className='stamp-banner'; st.textContent=c.ans==='scam'?'BREACH BLOCKED':'SIGNAL VERIFIED';
-    dl.style.color='#10B981'; dl.textContent=`$${c.stakes.toLocaleString()} PROTECTED • +30% RIG • +20% SIGNAL CORE`;
+    dl.style.color='#22C55E'; dl.textContent=`🪙 $${c.stakes.toLocaleString()} PROTECTED • +30% RIG • +20% SIGNAL CORE`;
     document.getElementById('verdict-explain').textContent=c.win;
     chargeCore('signal',20);
   } else {
@@ -1511,7 +1542,7 @@ function finishBonus(won,msg,coreId,amt){
   if(won){
     run.bonusWins++; run.vault=Math.min(62500,run.vault+2500); run.energy=Math.min(100,run.energy+25);
     SFX.win(5); triggerFxFlash('emerald');
-    el.style.color='#10B981'; el.textContent=`✔ ${msg} (+$2,500 VAULT • +${amt}% ${coreId.toUpperCase()} CORE)`;
+    el.style.color='#22C55E'; el.textContent=`✔ ${msg} (+🪙 $2,500 VAULT • +${amt}% ${coreId.toUpperCase()} CORE)`;
     chargeCore(coreId,amt);
   } else { SFX.fail(); triggerFxFlash('crimson'); el.style.color='#FF2E4D'; el.textContent='✕ '+msg; }
   persistShiftState(); updateHUD();
@@ -1627,6 +1658,7 @@ function bWave(arena){
 
 function finishShift(){
   clearTimers(); run.active=false; localStorage.removeItem(SAVE_RUN_KEY);
+  hasFinishedDebrief = true;
   const clueCount = Object.keys(run.clues || {}).length;
   const grade=run.correct===5&&run.bonusWins>=4?'S+':run.correct===5?'S':run.correct===4?'A':run.correct===3?'B':'C';
   const xp=Math.round(run.correct*90+run.bonusWins*75+run.vault/500+run.maxMult*20+(clueCount===5?250:0));
@@ -1652,6 +1684,7 @@ function finishShift(){
   if(!badges.length) badges.push('🎯 ACTIVE OPERATIVE');
   document.getElementById('res-badges').innerHTML=badges.map(b=>`<span class="badge-chip">${b}</span>`).join('');
   if (profile.tag) document.getElementById('op-tag').value = profile.tag;
+  document.getElementById('funnel-msg').textContent = '';
   loadLiveLeaderboard(grade);
   setOrbState('cyan','Operation complete! Download your PNG Scorecard or review answers.');
   showScreen('screen-results', false);
@@ -1665,7 +1698,7 @@ function renderLB(tag, grade, liveRows=null, alreadyInServer=false){
 
   let rows = baseRows.map(r => ({ ...r }));
   if (!alreadyInServer) {
-    rows.push({ t:safeTag, g:grade, v:run.vault, tm:Number(run.elapsed.toFixed(1)), me:true });
+    rows.push({ t:`${safeTag} (PREVIEW)`, g:grade, v:run.vault, tm:Number(run.elapsed.toFixed(1)), me:true });
   } else {
     let marked = false;
     rows.forEach(r => {
@@ -1676,8 +1709,12 @@ function renderLB(tag, grade, liveRows=null, alreadyInServer=false){
   const tbody=document.getElementById('lb-body'); tbody.innerHTML='';
   rows.slice(0, 10).forEach((r,i)=>{
     const tr=document.createElement('tr'); if(r.me) tr.className='me';
-    ['#'+(i+1), String(r.t||'ANON'), String(r.g||'T1'), '$'+Number(r.v||0).toLocaleString(), Number(r.tm||0).toFixed(1)+'s'].forEach(val=>{
-      const td=document.createElement('td'); td.textContent=val; tr.appendChild(td);
+    const cells = ['#'+(i+1), String(r.t||'ANON'), String(r.g||'T1'), '🪙 $'+Number(r.v||0).toLocaleString(), Number(r.tm||0).toFixed(1)+'s'];
+    cells.forEach((val, idx)=>{
+      const td=document.createElement('td');
+      td.textContent=val;
+      if (idx === 3) td.className = 'money-val';
+      tr.appendChild(td);
     });
     tbody.appendChild(tr);
   });
@@ -1744,7 +1781,7 @@ function downloadScorecardPNG() {
   ctx.fillText(grade, 1050, 172); ctx.textAlign = 'left';
 
   const stats = [
-    ['VAULT SAVED', '$' + run.vault.toLocaleString(), '#10B981'],
+    ['VAULT SAVED', '$' + run.vault.toLocaleString(), '#22C55E'],
     ['CASES / COGNITIVE', `${run.correct}/5  •  ${run.bonusWins}/5`, '#FFFFFF'],
     ['CLEAR TIME', run.elapsed.toFixed(1) + 's', '#FFB020'],
     ['NULL CLUES', `${clues} / 5`, '#FF2E4D']
@@ -1762,7 +1799,7 @@ function downloadScorecardPNG() {
   CASES.forEach((c, i) => {
     const y = 428 + i * 38;
     const won = run.solved[i] === 'win';
-    ctx.fillStyle = won ? '#10B981' : '#FF2E4D';
+    ctx.fillStyle = won ? '#22C55E' : '#FF2E4D';
     ctx.font = '700 18px "JetBrains Mono", monospace';
     ctx.fillText(won ? '✔ CLEARED' : '✕ BREACHED', 60, y);
     ctx.fillStyle = '#E2ECF8';
