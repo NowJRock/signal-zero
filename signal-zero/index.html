@@ -774,6 +774,7 @@
     <button class="pill-btn hub-btn" style="justify-content:center;padding:8px;" onclick="workStealthSave()">🕶 WORK STEALTH: MUTE &amp; SAVE TO HUB</button>
     <button class="pill-btn pro-btn" style="justify-content:center;padding:8px;" onclick="openStoreModal()">⚡ PRO PASS &amp; REDEEM CODE</button>
     <button class="pill-btn" style="justify-content:center;padding:8px;border-color:var(--emerald);color:var(--emerald);" onclick="bookTeamDrill()">🏢 BOOK TEAM SECURITY DRILL</button>
+    <button class="pill-btn" style="justify-content:center;padding:8px;border-color:rgba(255,46,77,0.55);color:#FF8FA1;" onclick="resetMyStats()">🗑 RESET MY LOCAL STATS</button>
   </div>
 </div>
 
@@ -1507,6 +1508,12 @@ function setOrbState(mode, whisper) {
 }
 function toggleOrbDrawer() { SFX.scan(); document.getElementById('orb-drawer').classList.toggle('open'); }
 function workStealthSave() { if (!isMuted) toggleMute(); document.getElementById('orb-drawer').classList.remove('open'); saveAndGoHome(); }
+function resetMyStats() {
+  if (!confirm('Reset all local XP, Rank, Gems, Cores, and Tier progress on this browser?')) return;
+  localStorage.removeItem(STORE_KEY);
+  localStorage.removeItem(SAVE_RUN_KEY);
+  location.reload();
+}
 
 const CORE_DEFS=[
   {id:'signal',name:'SIGNAL',icon:'⚡',col:'#00F0FF',tierIdx:0,desc:'Foundational phishing, SMS fraud, and header inspection.',how:'Charge by clearing cases in Tier 1 (Beginner) and daily shifts.'},
@@ -1589,8 +1596,9 @@ const MAYA_QUOTES=[
   '"Final cognitive lock! Listen to the bell tones and repeat the 4-pulse sequence."'
 ];
 
-const STORE_KEY='signal_zero_stage1_profile';
-const SAVE_RUN_KEY='signal_zero_saved_shift';
+const STORE_KEY='signal_zero_launch_v2_profile';
+const SAVE_RUN_KEY='signal_zero_launch_v2_shift';
+['signal_zero_stage1_profile','signal_zero_saved_shift','signal_zero_launch_v1_profile','signal_zero_launch_v1_shift'].forEach(k=>{ try{ localStorage.removeItem(k); }catch(_){} });
 let profile=JSON.parse(localStorage.getItem(STORE_KEY)||'null')||{xp:0,streak:0,bestVault:0,crystals:0,gems:0,skin:'default',tag:'',email:'',proActive:false,bonusHints:0,bonusHintsExp:0,selectedTier:0,clearedTiers:{},lastSolved:{},cores:{signal:0,logic:0,strategy:0,capital:0,cloud:0,synthesis:0}};
 if(!profile.cores) profile.cores={signal:0,logic:0,strategy:0,capital:0,cloud:0,synthesis:0};
 if(!profile.lastSolved) profile.lastSolved={};
@@ -1999,12 +2007,12 @@ function setLbFilter(f) {
 }
 
 function renderRowsToTbody(tbody, rows, highlightTag) {
-  const list = rows.length ? dedupeLeaderboard(rows) : [
-    {t:'JASIRI_DOMAIN',g:'S+',v:62500,tm:68.4},
-    {t:'VANCE_ACTUAL',g:'S+',v:60000,tm:74.1},
-    {t:'CIPHER_RDU',g:'S',v:55000,tm:82.2}
-  ];
   tbody.innerHTML = '';
+  if (!rows || !rows.length) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:18px;font-family:var(--f-mono);">🏆 LIVE LEADERBOARD IS FRESH &amp; EMPTY — COMPLETE TIER 1 TO CLAIM #1!</td></tr>';
+    return;
+  }
+  const list = dedupeLeaderboard(rows);
   list.forEach((r, i) => {
     const tr = document.createElement('tr');
     if (highlightTag && r.t === highlightTag) tr.className = 'me';
