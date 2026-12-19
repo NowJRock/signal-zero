@@ -323,6 +323,52 @@
   .rank-row.current { border-color:var(--cyan); background:rgba(0,240,255,0.12); color:#FFF; }
   .rank-row.done { border-color:rgba(16,185,129,0.45); color:#A7F3D0; }
 
+
+  /* MIDNIGHT RESET BANNER */
+  .midnight-bar { max-width:920px; margin:0 auto 14px; padding:8px 14px; border-radius:10px; background:linear-gradient(90deg,rgba(255,176,32,0.14),rgba(0,240,255,0.1)); border:1px solid rgba(255,176,32,0.45); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; font-family:var(--f-mono); font-size:0.74rem; color:#FDE68A; }
+  .midnight-clock { font-family:var(--f-disp); font-weight:800; color:#FFF; background:rgba(7,11,18,0.85); padding:4px 10px; border-radius:6px; border:1px solid var(--amber); letter-spacing:0.08em; }
+
+  /* HIGH-VISIBILITY SHIFT TIMER */
+  .hud-tile.timer-tile { border-color:rgba(255,176,32,0.65); background:linear-gradient(135deg,rgba(255,176,32,0.16),rgba(14,22,38,0.95)); box-shadow:0 0 18px rgba(255,176,32,0.2); }
+  .hud-tile.timer-tile .hud-value { color:#FDE047; font-size:1.15rem; text-shadow:0 0 10px rgba(250,204,21,0.45); }
+
+  /* TOOL SPACING & SYMBOLS */
+  .tool-btn { padding:11px 12px; margin-bottom:9px; gap:10px; }
+  .tool-left { display:flex; align-items:center; gap:10px; }
+  .tool-ico { width:30px; height:30px; border-radius:7px; display:flex; align-items:center; justify-content:center; font-size:1.05rem; background:color-mix(in srgb,var(--t-col) 18%,#0B1320); border:1px solid color-mix(in srgb,var(--t-col) 50%,transparent); flex-shrink:0; }
+
+  /* COLLECTIBLE SPORTS / TRADING CARD STYLING */
+  .sports-card { background:linear-gradient(145deg,#122038 0%,#080E1A 48%,#1B1230 100%); border:3px solid #FACC15; border-radius:16px; padding:16px; position:relative; overflow:hidden; box-shadow:0 0 28px rgba(250,204,21,0.28), inset 0 0 24px rgba(0,240,255,0.14); text-align:left; }
+  .sports-card::before { content:''; position:absolute; inset:-40%; background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,0.12) 48%,rgba(0,240,255,0.12) 52%,transparent 65%); transform:rotate(12deg); pointer-events:none; }
+  .sc-top { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(250,204,21,0.35); padding-bottom:8px; margin-bottom:10px; font-family:var(--f-mono); font-size:0.68rem; color:#FDE047; letter-spacing:0.1em; }
+  .sc-ovr { font-family:var(--f-disp); font-size:1.65rem; font-weight:900; color:#04101A; background:linear-gradient(135deg,#FACC15,#F59E0B); padding:4px 12px; border-radius:8px; box-shadow:0 0 14px rgba(250,204,21,0.5); }
+  .sc-body { display:flex; align-items:center; gap:14px; }
+  .sc-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px; }
+  .sc-stat { background:rgba(6,10,17,0.82); border:1px solid rgba(250,204,21,0.28); border-radius:8px; padding:7px 8px; text-align:center; }
+  .sc-stat-l { font-family:var(--f-mono); font-size:0.58rem; color:var(--muted); }
+  .sc-stat-v { font-family:var(--f-disp); font-size:0.88rem; font-weight:800; color:#FFF; margin-top:2px; }
+
+  /* RANK LADDER WITH FULL EXPLANATIONS */
+  .rank-row { flex-direction:column; align-items:stretch; gap:4px; padding:10px 12px; }
+  .rank-row-head { display:flex; justify-content:space-between; align-items:center; font-weight:700; }
+  .rank-row-desc { font-family:var(--f-ui); font-size:0.78rem; color:#9FB2C9; line-height:1.4; }
+
+  /* DYNAMIC COMIC POP POSITIONS */
+  .comic-splash { box-shadow:6px 6px 0 rgba(0,240,255,0.45); border-radius:6px; }
+  .comic-splash.pos-tl { top:18%; left:22%; }
+  .comic-splash.pos-tr { top:18%; left:78%; }
+  .comic-splash.pos-bl { top:76%; left:24%; }
+  .comic-splash.pos-br { top:76%; left:76%; }
+  .comic-splash.pos-c  { top:50%; left:50%; }
+
+
+  /* VIRAL SHARE HUB */
+  .share-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px; }
+  .share-btn { display:flex; align-items:center; justify-content:center; gap:7px; padding:10px 10px; border-radius:8px; border:1px solid rgba(220,230,242,0.22); background:#070B12; color:#F1F5F9; font-family:var(--f-mono); font-size:0.74rem; font-weight:700; cursor:pointer; transition:transform .14s, border-color .14s, background .14s; }
+  .share-btn:hover { transform:translateY(-2px); border-color:var(--s-col,var(--cyan)); background:color-mix(in srgb,var(--s-col,var(--cyan)) 16%,#070B12); color:#FFF; }
+  .share-preview { background:#070B12; border:1px solid rgba(0,240,255,0.3); border-radius:10px; padding:11px 12px; font-family:var(--f-mono); font-size:0.76rem; color:#DCE6F2; line-height:1.5; text-align:left; margin-top:10px; white-space:pre-wrap; }
+  @media (max-width:640px) { .share-grid { grid-template-columns:1fr 1fr; } }
+
 </style>
 </head>
 <body>
@@ -353,6 +399,12 @@
       <div class="hero-kicker" id="pack-kicker">6-TIER CAMPAIGN // 30 UNIQUE CASES • 6 MASTERY CORES • NULL CLUES</div>
       <h1 class="hero-title">SIGNAL <span>ZERO</span></h1>
       <p class="hero-sub">Advance from <strong>Beginner</strong> to <strong>Mastery</strong> across 6 forensic tiers with <strong>Director Marcus Vance</strong> &amp; <strong>Dr. Maya Brooks</strong>. Tap any squad member or Mastery Core to inspect details.</p>
+
+      
+      <div class="midnight-bar">
+        <span>🕛 <strong>DAILY CASE RESET:</strong> Fresh forensic packs &amp; daily shift standings reset automatically at <strong>12:00 AM EST</strong>.</span>
+        <span class="midnight-clock" id="midnight-countdown">NEXT RESET: --:--:--</span>
+      </div>
 
       <div class="cast-poster-wrap" id="cast-poster-wrap"><img id="cast-poster-img" alt="SIGNAL ZERO Official Cast" /></div>
       <div class="cast-strip" id="home-cast-strip"></div>
@@ -406,7 +458,7 @@
       <div class="hud-tile"><div class="hud-label">RIG ENERGY CORE</div><div class="hud-value" id="hud-energy-txt">100%</div><div class="energy-bar-bg"><div class="energy-bar-fill" id="hud-energy-bar"></div></div></div>
       <div class="hud-tile"><div class="hud-label">STREAK MULT</div><div class="hud-value" style="color:var(--amber)" id="hud-mult">1x</div></div>
       <div class="hud-tile"><div class="hud-label">NULL CLUES</div><div class="hud-value" style="color:var(--crimson)" id="hud-clues">0 / 5</div></div>
-      <div class="hud-tile"><div class="hud-label" id="hud-tier-lbl">TIER 1 • CLOCK</div><div class="hud-value" id="hud-case-clock">0/5 • 0.0s</div></div>
+      <div class="hud-tile timer-tile"><div class="hud-label" id="hud-tier-lbl">⏱ TIER 1 • LIVE CLOCK</div><div class="hud-value" id="hud-case-clock">0/5 • 0.0s</div></div>
     </div>
 
     <div class="step-guide">
@@ -462,11 +514,11 @@
       <aside class="tactical-dock">
         <div class="dock-card">
           <div class="dock-title"><span>5 FORENSIC TOOLS</span><span>KEYS 1–5</span></div>
-          <button class="tool-btn" id="tool-1" style="--t-col:#00F0FF" onclick="fireScanner(1)"><div><div class="tool-name"><span class="tool-key">1</span>X-RAY HEADER</div><div class="tool-sub">Sender, DKIM &amp; spoofed letters</div></div><div class="tool-cost">-15%</div></button>
-          <button class="tool-btn" id="tool-2" style="--t-col:#FFB020" onclick="fireScanner(2)"><div><div class="tool-name"><span class="tool-key">2</span>LINK &amp; PAYLOAD</div><div class="tool-sub">Hidden URLs &amp; attachments</div></div><div class="tool-cost">-20%</div></button>
-          <button class="tool-btn" id="tool-3" style="--t-col:#10B981" onclick="fireScanner(3)"><div><div class="tool-name"><span class="tool-key">3</span>INTEL DIRECTORY</div><div class="tool-sub">Verify org records &amp; HR</div></div><div class="tool-cost">-25%</div></button>
-          <button class="tool-btn" id="tool-4" style="--t-col:#A855F7" onclick="fireScanner(4)"><div><div class="tool-name"><span class="tool-key">4</span>AI / VOICE CHECK</div><div class="tool-sub">Detect LLM &amp; deepfake lures</div></div><div class="tool-cost">-15%</div></button>
-          <button class="tool-btn" id="tool-5" style="--t-col:#38BDF8" onclick="fireScanner(5)"><div><div class="tool-name"><span class="tool-key">5</span>GEO-IP &amp; AGE</div><div class="tool-sub">Server origin &amp; domain age</div></div><div class="tool-cost">-15%</div></button>
+          <button class="tool-btn" id="tool-1" style="--t-col:#00F0FF" onclick="fireScanner(1)"><div class="tool-left"><span class="tool-ico">📡</span><div><div class="tool-name"><span class="tool-key">1</span>X-RAY HEADER</div><div class="tool-sub">Sender, DKIM &amp; spoofed letters</div></div></div><div class="tool-cost">-15%</div></button>
+          <button class="tool-btn" id="tool-2" style="--t-col:#FFB020" onclick="fireScanner(2)"><div class="tool-left"><span class="tool-ico">🔗</span><div><div class="tool-name"><span class="tool-key">2</span>LINK &amp; PAYLOAD</div><div class="tool-sub">Hidden URLs &amp; attachments</div></div></div><div class="tool-cost">-20%</div></button>
+          <button class="tool-btn" id="tool-3" style="--t-col:#10B981" onclick="fireScanner(3)"><div class="tool-left"><span class="tool-ico">📂</span><div><div class="tool-name"><span class="tool-key">3</span>INTEL DIRECTORY</div><div class="tool-sub">Verify org records &amp; HR</div></div></div><div class="tool-cost">-25%</div></button>
+          <button class="tool-btn" id="tool-4" style="--t-col:#A855F7" onclick="fireScanner(4)"><div class="tool-left"><span class="tool-ico">🤖</span><div><div class="tool-name"><span class="tool-key">4</span>AI / VOICE CHECK</div><div class="tool-sub">Detect LLM &amp; deepfake lures</div></div></div><div class="tool-cost">-15%</div></button>
+          <button class="tool-btn" id="tool-5" style="--t-col:#38BDF8" onclick="fireScanner(5)"><div class="tool-left"><span class="tool-ico">🌍</span><div><div class="tool-name"><span class="tool-key">5</span>GEO-IP &amp; AGE</div><div class="tool-sub">Server origin &amp; domain age</div></div></div><div class="tool-cost">-15%</div></button>
         </div>
 
         <div class="dock-card">
@@ -546,10 +598,10 @@
       <table class="lb-table"><thead><tr><th>#</th><th>Operator</th><th>Grade</th><th>🪙 Vault</th><th>Time</th></tr></thead><tbody id="lb-body"></tbody></table>
 
       <div class="cta-row" style="margin-top:16px;margin-bottom:0;">
-        <button class="btn-primary" onclick="downloadScorecardPNG()">⬇ DOWNLOAD COMIC SCORECARD (PNG)</button>
+        <button class="btn-primary" onclick="openShareModal()">🚀 SHARE RESULTS</button>
+        <button class="btn-secondary" onclick="downloadScorecardPNG()">⬇ DOWNLOAD CARD (PNG)</button>
         <button class="btn-secondary" onclick="openReviewScreen(0)">📁 REVIEW ANSWERS</button>
         <button class="btn-secondary" onclick="openLeaderboardScreen()">🏆 FULL LEADERBOARD</button>
-        <button class="btn-secondary" onclick="copyChallenge()">📋 COPY TEXT</button>
         <button class="btn-b2b" onclick="bookTeamDrill()">🏢 BOOK TEAM DRILL</button>
         <button class="btn-secondary" onclick="startShift()">↻ REPLAY TIER</button>
       </div>
@@ -600,6 +652,7 @@
       <div class="cta-row" style="margin-top:18px;margin-bottom:0;">
         <button class="btn-secondary back-debrief-btn" style="display:none;" onclick="returnToDebrief()">◀ BACK TO DEBRIEF</button>
         <button class="btn-primary" onclick="startShift()">▶ DEPLOY DAILY SHIFT</button>
+        <button class="btn-secondary" onclick="openShareModal()">🚀 SHARE GAME</button>
         <button class="btn-secondary" onclick="openReviewScreen(0)">📁 CASE ARCHIVE</button>
         <button class="btn-secondary" onclick="saveAndGoHome()">🏠 BACK TO HUB</button>
       </div>
@@ -633,13 +686,24 @@
       <h3 style="font-family:var(--f-disp);font-size:1.05rem;color:var(--cyan);">🎖 OPERATOR RANK // FULL BREAKDOWN</h3>
       <button class="pill-btn" onclick="closeRankModal()">✕ CLOSE</button>
     </div>
-    <div style="margin-top:12px;padding:12px;border-radius:10px;background:#070B12;border:1px solid rgba(0,240,255,0.35);">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-        <span style="font-family:var(--f-disp);font-size:0.95rem;color:#FFF;" id="rank-modal-cur">ANALYST I</span>
-        <span style="font-family:var(--f-mono);font-size:0.78rem;color:var(--amber);" id="rank-modal-xp">0 XP</span>
+    <div class="sports-card" style="margin-top:12px;">
+      <div class="sc-top"><span>SIGNAL ZERO // 2026 EDITION</span><span id="rank-card-serial">CARD #SZ-001</span></div>
+      <div class="sc-body">
+        <div class="av lg" id="rank-card-av" style="--p-col:#FACC15;"></div>
+        <div style="flex:1;">
+          <div style="font-family:var(--f-mono);font-size:0.68rem;color:var(--cyan);" id="rank-card-tag">OPERATOR</div>
+          <div style="font-family:var(--f-disp);font-size:1.15rem;font-weight:900;color:#FFF;" id="rank-modal-cur">ANALYST I</div>
+          <div style="font-family:var(--f-mono);font-size:0.74rem;color:var(--amber);margin-top:2px;" id="rank-modal-xp">0 XP</div>
+        </div>
+        <div class="sc-ovr" id="rank-card-ovr">75</div>
       </div>
-      <div class="energy-bar-bg" style="height:8px;margin-top:8px;"><div class="energy-bar-fill" id="rank-modal-bar" style="width:0%;"></div></div>
-      <div style="font-family:var(--f-mono);font-size:0.72rem;color:var(--muted);margin-top:6px;" id="rank-modal-next">250 XP to next rank</div>
+      <div class="energy-bar-bg" style="height:8px;margin-top:10px;"><div class="energy-bar-fill" id="rank-modal-bar" style="width:0%;background:linear-gradient(90deg,#FACC15,#00F0FF);"></div></div>
+      <div style="font-family:var(--f-mono);font-size:0.72rem;color:#CBD5E1;margin-top:5px;" id="rank-modal-next">250 XP to next rank</div>
+      <div class="sc-stats">
+        <div class="sc-stat"><div class="sc-stat-l">BEST VAULT</div><div class="sc-stat-v money-val" id="rc-vault">$0</div></div>
+        <div class="sc-stat"><div class="sc-stat-l">STREAK</div><div class="sc-stat-v" style="color:var(--amber)" id="rc-streak">0D</div></div>
+        <div class="sc-stat"><div class="sc-stat-l">GEMS</div><div class="sc-stat-v" style="color:#E879F9" id="rc-gems">0</div></div>
+      </div>
     </div>
     <div class="bio-grid">
       <div class="bio-box"><div class="bio-lbl">WHAT IS OPERATOR RANK?</div><div class="bio-txt">Your permanent career standing across SIGNAL ZERO. It tracks your real-world cyber-forensics mastery from Recruit to Apex Commander.</div></div>
@@ -733,6 +797,37 @@
         </div>
       </div>
     </div>
+  </div>
+</div>
+
+
+<div class="modal-backdrop" id="share-modal">
+  <div class="modal-panel" style="max-width:660px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="font-family:var(--f-disp);font-size:1.05rem;color:var(--cyan);">🚀 SHARE SIGNAL ZERO // CHALLENGE YOUR SQUAD</h3>
+      <button class="pill-btn" onclick="closeShareModal()">✕ CLOSE</button>
+    </div>
+    <div class="share-preview" id="share-preview-box"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+      <button class="btn-primary" style="flex:1;padding:10px 14px;font-size:0.76rem;" onclick="nativeShareCard()">📲 INSTANT SHARE (PHONE / APPS)</button>
+      <button class="btn-secondary" style="padding:10px 14px;font-size:0.74rem;" onclick="copyChallenge()">📋 COPY TEXT</button>
+      <button class="btn-secondary" style="padding:10px 14px;font-size:0.74rem;" onclick="downloadScorecardPNG()">⬇ SAVE PNG CARD</button>
+    </div>
+    <div class="share-grid">
+      <button class="share-btn" style="--s-col:#22C55E" onclick="shareTo('sms')">💬 TEXT / SMS</button>
+      <button class="share-btn" style="--s-col:#38BDF8" onclick="shareTo('email')">✉ EMAIL</button>
+      <button class="share-btn" style="--s-col:#FFFFFF" onclick="shareTo('x')">𝕏 X / TWITTER</button>
+      <button class="share-btn" style="--s-col:#25D366" onclick="shareTo('whatsapp')">📱 WHATSAPP</button>
+      <button class="share-btn" style="--s-col:#1877F2" onclick="shareTo('facebook')">📘 FACEBOOK</button>
+      <button class="share-btn" style="--s-col:#0A66C2" onclick="shareTo('linkedin')">💼 LINKEDIN</button>
+      <button class="share-btn" style="--s-col:#FF4500" onclick="shareTo('reddit')">🔥 REDDIT</button>
+      <button class="share-btn" style="--s-col:#26A5E4" onclick="shareTo('telegram')">✈ TELEGRAM</button>
+      <button class="share-btn" style="--s-col:#5865F2" onclick="shareTo('discord')">🎮 DISCORD</button>
+      <button class="share-btn" style="--s-col:#FF0050" onclick="shareTo('tiktok')">🎵 TIKTOK</button>
+      <button class="share-btn" style="--s-col:#E1306C" onclick="shareTo('instagram')">📸 INSTAGRAM</button>
+      <button class="share-btn" style="--s-col:#53FC18" onclick="shareTo('kick')">🟢 KICK / YOUTUBE</button>
+    </div>
+    <div id="share-modal-status" style="font-family:var(--f-mono);font-size:0.75rem;color:var(--emerald);margin-top:10px;min-height:18px;"></div>
   </div>
 </div>
 
@@ -842,10 +937,18 @@ function openRankModal() {
     document.getElementById('rank-modal-bar').style.width = '100%';
     document.getElementById('rank-modal-next').textContent = 'MAX RANK ACHIEVED — APEX COMMANDER!';
   }
+  const rObj = RANKS[curIdx] || RANKS[0];
+  applyAvatar(document.getElementById('rank-card-av'), 'vance');
+  document.getElementById('rank-card-tag').textContent = `OPERATOR: ${profile.tag || 'GUEST_OP'}`;
+  document.getElementById('rank-card-ovr').textContent = rObj.ovr;
+  document.getElementById('rank-card-serial').textContent = `CARD #SZ-${String(100 + Math.min(899, Math.floor(xp / 10))).padStart(3,'0')}`;
+  document.getElementById('rc-vault').textContent = '$' + (profile.bestVault || 0).toLocaleString();
+  document.getElementById('rc-streak').textContent = (profile.streak || 0) + 'D';
+  document.getElementById('rc-gems').textContent = profile.gems || 0;
   document.getElementById('rank-ladder-list').innerHTML = RANKS.map((r, i) => {
     const cls = i === curIdx ? 'current' : (xp >= r.min ? 'done' : '');
-    const tag = i === curIdx ? '★ CURRENT' : (xp >= r.min ? '✔ EARNED' : `${r.min} XP`);
-    return `<div class="rank-row ${cls}"><span>${i+1}. ${r.n}</span><span>${tag}</span></div>`;
+    const tag = i === curIdx ? '★ CURRENT' : (xp >= r.min ? '✔ EARNED' : `🔒 ${r.min} XP`);
+    return `<div class="rank-row ${cls}"><div class="rank-row-head"><span>${i+1}. ${r.n} (OVR ${r.ovr})</span><span>${tag}</span></div><div class="rank-row-desc">${r.desc}</div></div>`;
   }).join('');
   document.getElementById('rank-modal').classList.add('open');
 }
@@ -1141,9 +1244,20 @@ let activeCoreModalTier = 0;
 let reviewTierIdx = 0;
 let operatorPromptIdx = 0;
 
+function sanitizeClearedTiers() {
+  const clean = {};
+  for (let i = 0; i < TIER_DEFS.length; i++) {
+    if (profile.clearedTiers && profile.clearedTiers[i]) clean[i] = true;
+    else break;
+  }
+  profile.clearedTiers = clean;
+}
 function isTierUnlocked(tierIdx) {
   if (tierIdx === 0) return true;
-  return !!profile.clearedTiers[tierIdx - 1];
+  for (let i = 0; i < tierIdx; i++) {
+    if (!profile.clearedTiers[i]) return false;
+  }
+  return true;
 }
 
 function selectTier(tierIdx) {
@@ -1282,7 +1396,13 @@ let lastChessIdx=-1;
 let lastScoreSubmitted = false;
 let hasFinishedDebrief = false;
 let run={tierIdx:0,idx:0,vault:50000,energy:100,streak:0,maxMult:1,correct:0,bonusWins:0,hints:2,startTime:0,elapsed:0,active:false,solved:{},usedTools:{},clues:{},clockT:null,bossT:null,intT:null,bonusT:null,intActive:false,bonusDone:false};
-const RANKS=[{min:0,n:'ANALYST I'},{min:250,n:'FIELD INVESTIGATOR'},{min:650,n:'CYBER FORENSICS LEAD'},{min:1300,n:'CHIEF SIGNAL OFFICER'},{min:2500,n:'APEX COMMANDER'}];
+const RANKS=[
+  {min:0,ovr:75,n:'ANALYST I',desc:'Entry-level cyber recruit. Mastering SMS traps, fake fees, and basic sender header verification.'},
+  {min:250,ovr:82,n:'FIELD INVESTIGATOR',desc:'Proven responder who catches homoglyphs, cloud root lures, and bogus bonus links under pressure.'},
+  {min:650,ovr:88,n:'CYBER FORENSICS LEAD',desc:'Tactical specialist defeating QR quishing, rogue OAuth apps, thread hijacks, and AI voice clones.'},
+  {min:1300,ovr:94,n:'CHIEF SIGNAL OFFICER',desc:'Executive defender safeguarding M&A wires, treasury vaults, and cloud infrastructure against raids.'},
+  {min:2500,ovr:99,n:'APEX COMMANDER',desc:'Elite Signal Zero legend. Dismantles Punycode stealth wires, BitB popups, and NULL Syndicate apex raids.'}
+];
 const getRank=xp=>RANKS.reduce((a,r)=>xp>=r.min?r.n:a,RANKS[0].n);
 function saveProfile(){ localStorage.setItem(STORE_KEY,JSON.stringify(profile)); syncHome(); }
 function sanitizeTag(raw){ return String(raw||'').toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,16); }
@@ -1361,7 +1481,7 @@ function syncHome(){
   document.getElementById('home-gems').innerHTML=`${profile.crystals} <span class="gem-ico" style="color:#00F0FF;"><svg viewBox="0 0 24 24" fill="none"><polygon points="12,1 19,12 12,23 5,12" fill="url(#gCrys)" stroke="#A5F3FC" stroke-width="1.4"/><polygon points="12,1 15,12 12,23 9,12" fill="rgba(255,255,255,0.32)"/><defs><linearGradient id="gCrys" x1="5" y1="1" x2="19" y2="23" gradientUnits="userSpaceOnUse"><stop stop-color="#00F0FF"/><stop offset="1" stop-color="#0284C7"/></linearGradient></defs></svg></span> • ${profile.gems} <span class="gem-ico" style="color:#E879F9;"><svg viewBox="0 0 24 24" fill="none"><polygon points="12,2 21,9 12,22 3,9" fill="url(#gGem)" stroke="#F5D0FE" stroke-width="1.4"/><polygon points="12,2 16,9 12,22 8,9" fill="rgba(255,255,255,0.28)"/><line x1="3" y1="9" x2="21" y2="9" stroke="#F5D0FE" stroke-width="1.2"/><defs><linearGradient id="gGem" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#38BDF8"/><stop offset="0.5" stop-color="#A855F7"/><stop offset="1" stop-color="#F43F5E"/></linearGradient></defs></svg></span>`;
   document.getElementById('home-streak').textContent=profile.streak+(profile.streak===1?' DAY':' DAYS');
   document.getElementById('home-best').textContent='$'+profile.bestVault.toLocaleString();
-  const lit=CORE_DEFS.filter(c=>(profile.cores[c.id]||0)>=100).length;
+  const lit=CORE_DEFS.filter(c=>isTierUnlocked(c.tierIdx)&&(profile.cores[c.id]||0)>=100).length;
   document.getElementById('cores-lit-count').textContent=`${lit} / 6 MASTERY CORES IGNITED`;
   renderTiers();
   renderCores('home-cores-grid');
@@ -1447,8 +1567,10 @@ function renderReviewCase(idx) {
     </div>
     <div class="doc-meta">${metaHtml}</div>
     <div class="doc-content ${c.isSms?'sms-style':''}" style="margin-bottom:12px;">${c.body}</div>
-    <div style="background:rgba(0,240,255,0.08);border:1px solid rgba(0,240,255,0.3);border-radius:10px;padding:12px;margin-bottom:12px;font-size:0.9rem;color:#EFF6FF;">
-      <strong>DIRECTOR VANCE DEBRIEF:</strong> ${c.win}
+    <div style="background:${st==='fail'?'rgba(255,46,77,0.12)':'rgba(0,240,255,0.08)'};border:1px solid ${st==='fail'?'rgba(255,46,77,0.45)':'rgba(0,240,255,0.3)'};border-radius:10px;padding:12px;margin-bottom:12px;font-size:0.9rem;color:#EFF6FF;line-height:1.5;">
+      ${st==='fail'
+        ? `<strong style="color:#FF8FA1;">WHY YOU MISSED IT:</strong> ${c.fail}<br><strong style="color:#00F0FF;">HOW TO PASS:</strong> ${c.hint}`
+        : `<strong style="color:#4ADE80;">WHY THIS IS ${c.ans.toUpperCase()}:</strong> ${c.win}`}
     </div>
     <div class="evidence-locker">${findingsHtml}</div>
   `;
@@ -1505,10 +1627,14 @@ function saveAndGoHome(){
   syncHome(); showScreen('screen-home');
 }
 
+const COMIC_POS = ['pos-tl','pos-tr','pos-bl','pos-br','pos-c'];
+let comicPosIdx = 0;
 function showComic(k,m){
   const el=document.getElementById('comic-splash');
   document.getElementById('comic-kicker').textContent=k; document.getElementById('comic-main').textContent=m;
-  el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+  el.classList.remove('show',...COMIC_POS);
+  el.classList.add(COMIC_POS[comicPosIdx++ % COMIC_POS.length]);
+  void el.offsetWidth; el.classList.add('show');
 }
 
 function setComms(speaker,text,isNull=false){
@@ -1726,14 +1852,14 @@ function submitVerdict(choice){
     SFX.win(run.streak); triggerFxFlash(run.streak>=3?'amber':'emerald');
     st.className='stamp-banner'; st.textContent=c.ans==='scam'?'BREACH BLOCKED':'SIGNAL VERIFIED';
     dl.style.color='#22C55E'; dl.textContent=`🪙 $${c.stakes.toLocaleString()} PROTECTED • +30% RIG • +20% ${tierCore.toUpperCase()} CORE`;
-    document.getElementById('verdict-explain').textContent=c.win;
+    document.getElementById('verdict-explain').innerHTML=`<strong style="color:#4ADE80;">CELEBRATE &amp; LEARN:</strong> ${c.win}`;
     chargeCore(tierCore,20);
   } else {
     run.streak=0; run.vault=Math.max(0,run.vault-c.stakes); run.energy=Math.min(100,run.energy+25);
     SFX.fail(); triggerFxFlash('crimson');
     st.className='stamp-banner fail'; st.textContent=choice==='timeout'?'LOCKDOWN BREACHED':'VAULT COMPROMISED';
     dl.style.color='#FF2E4D'; dl.textContent=`-$${c.stakes.toLocaleString()} DRAINED`;
-    document.getElementById('verdict-explain').textContent=c.fail;
+    document.getElementById('verdict-explain').innerHTML=`<strong>WHAT HAPPENED:</strong> ${c.fail}<br><br><strong style="color:#00F0FF;">HOW TO PASS NEXT TIME:</strong> ${c.hint} (Correct verdict: <strong>${c.ans.toUpperCase()}</strong>)`;
   }
   persistShiftState(); document.getElementById('verdict-overlay').classList.add('active'); updateHUD();
 }
@@ -2054,11 +2180,11 @@ function downloadScorecardPNG() {
   const tier = TIER_DEFS[run.tierIdx] || TIER_DEFS[0];
 
   ctx.fillStyle = '#060A11'; ctx.fillRect(0, 0, 1200, 675);
-  ctx.strokeStyle = '#00F0FF'; ctx.lineWidth = 4; ctx.strokeRect(20, 20, 1160, 635);
+  ctx.strokeStyle = '#FACC15'; ctx.lineWidth = 6; ctx.strokeRect(18, 18, 1164, 639); ctx.strokeStyle = '#00F0FF'; ctx.lineWidth = 2; ctx.strokeRect(28, 28, 1144, 619);
   drawOfficialSigil(ctx, 110, 105, 56, '#00F0FF', '#FFB020', 1);
 
   ctx.fillStyle = '#FFB020'; ctx.font = '700 20px "JetBrains Mono", monospace';
-  ctx.fillText(`OFFICIAL COMIC SCORECARD // TIER ${tier.id+1}: ${tier.name}`, 190, 82);
+  ctx.fillText(`COLLECTIBLE OPERATOR CARD // 2026 EDITION • TIER ${tier.id+1}: ${tier.name}`, 190, 82);
   ctx.fillStyle = '#FFFFFF'; ctx.font = '900 46px Orbitron, sans-serif';
   ctx.fillText('SIGNAL ZERO', 190, 134);
 
@@ -2105,6 +2231,80 @@ function downloadScorecardPNG() {
   document.getElementById('share-toast').textContent = '✔ OFFICIAL COMIC SCORECARD DOWNLOADED!';
 }
 
+
+const GAME_URL = 'https://signal-zero-game.nowjrock.workers.dev/';
+
+function buildShareText() {
+  if (hasFinishedDebrief) {
+    const clues = Object.keys(run.clues || {}).length;
+    const tier = TIER_DEFS[run.tierIdx] || TIER_DEFS[0];
+    const grade = document.getElementById('res-grade')?.textContent || 'S';
+    return `🚨 SIGNAL ZERO [T${tier.id+1}: ${tier.name}]\nGrade: ${grade} | 🪙 Vault: $${run.vault.toLocaleString()} | Cases: ${run.correct}/5 | Cognitive: ${run.bonusWins}/5 | 🕵️ NULL Clues: ${clues}/5\nCan you beat my score? Play free:\n${GAME_URL}`;
+  }
+  return `🚨 SIGNAL ZERO // Cyber Forensics Command\nMy Rank: ${getRank(profile.xp)} (${profile.xp} XP) | 🪙 Best Vault: $${(profile.bestVault||0).toLocaleString()} | Streak: ${profile.streak} Days\nThink you can stop NULL Syndicate? Play free:\n${GAME_URL}`;
+}
+
+function openShareModal() {
+  SFX.scan();
+  document.getElementById('share-preview-box').textContent = buildShareText();
+  document.getElementById('share-modal-status').textContent = '';
+  document.getElementById('share-modal').classList.add('open');
+}
+function closeShareModal() { document.getElementById('share-modal').classList.remove('open'); }
+
+async function nativeShareCard() {
+  const text = buildShareText();
+  const status = document.getElementById('share-modal-status');
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: 'SIGNAL ZERO // Cyber Forensics Command', text, url: GAME_URL });
+      status.textContent = '✔ SHARED SUCCESSFULLY!';
+      return;
+    } catch (_) {}
+  }
+  navigator.clipboard?.writeText(text);
+  status.textContent = '✔ COPIED TO CLIPBOARD — PASTE INTO ANY APP!';
+}
+
+function shareTo(platform) {
+  const text = buildShareText();
+  const encText = encodeURIComponent(text);
+  const encUrl = encodeURIComponent(GAME_URL);
+  const status = document.getElementById('share-modal-status');
+  SFX.scan();
+
+  if (platform === 'sms') {
+    window.location.href = `sms:?&body=${encText}`;
+    status.textContent = '✔ OPENING TEXT / SMS APP...';
+  } else if (platform === 'email') {
+    window.location.href = `mailto:?subject=${encodeURIComponent('Beat my SIGNAL ZERO Score!')}&body=${encText}`;
+    status.textContent = '✔ OPENING EMAIL APP...';
+  } else if (platform === 'x') {
+    openSafeExternal(`https://twitter.com/intent/tweet?text=${encText}`);
+    status.textContent = '✔ OPENING X / TWITTER...';
+  } else if (platform === 'whatsapp') {
+    openSafeExternal(`https://api.whatsapp.com/send?text=${encText}`);
+    status.textContent = '✔ OPENING WHATSAPP...';
+  } else if (platform === 'facebook') {
+    openSafeExternal(`https://www.facebook.com/sharer/sharer.php?u=${encUrl}&quote=${encText}`);
+    status.textContent = '✔ OPENING FACEBOOK...';
+  } else if (platform === 'linkedin') {
+    openSafeExternal(`https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}`);
+    status.textContent = '✔ OPENING LINKEDIN...';
+  } else if (platform === 'reddit') {
+    openSafeExternal(`https://www.reddit.com/submit?url=${encUrl}&title=${encodeURIComponent('SIGNAL ZERO — Can you beat my Cyber Forensics score?')}`);
+    status.textContent = '✔ OPENING REDDIT...';
+  } else if (platform === 'telegram') {
+    openSafeExternal(`https://t.me/share/url?url=${encUrl}&text=${encText}`);
+    status.textContent = '✔ OPENING TELEGRAM...';
+  } else {
+    navigator.clipboard?.writeText(text);
+    if (hasFinishedDebrief) downloadScorecardPNG();
+    const label = platform === 'discord' ? 'DISCORD' : platform === 'tiktok' ? 'TIKTOK' : platform === 'instagram' ? 'INSTAGRAM' : 'KICK / YOUTUBE';
+    status.textContent = `✔ CAPTION COPIED${hasFinishedDebrief ? ' & PNG CARD SAVED' : ''} — READY TO DROP ON ${label}!`;
+  }
+}
+
 function copyChallenge(){
   const clues = Object.keys(run.clues || {}).length;
   const tier = TIER_DEFS[run.tierIdx] || TIER_DEFS[0];
@@ -2142,6 +2342,27 @@ function closeAssetVault(){ document.getElementById('asset-modal').classList.rem
 function dlCanvas(id,name){ const a=document.createElement('a'); a.download=name; a.href=document.getElementById(id).toDataURL('image/png'); a.click(); }
 
 if (!isTierUnlocked(profile.selectedTier)) { profile.selectedTier = 0; CASES = TIER_CASES[0]; }
+
+function startMidnightCountdown() {
+  const el = document.getElementById('midnight-countdown');
+  if (!el) return;
+  function tick() {
+    const now = new Date();
+    const estNow = new Date(now.toLocaleString('en-US', { timeZone: 'America/New_York' }));
+    const nextMid = new Date(estNow);
+    nextMid.setHours(24, 0, 0, 0);
+    const diff = Math.max(0, Math.floor((nextMid - estNow) / 1000));
+    const h = String(Math.floor(diff / 3600)).padStart(2, '0');
+    const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+    const s = String(diff % 60).padStart(2, '0');
+    el.textContent = `NEXT RESET: ${h}:${m}:${s} EST`;
+  }
+  tick();
+  setInterval(tick, 1000);
+}
+sanitizeClearedTiers();
+startMidnightCountdown();
+
 renderCast();
 syncHome();
 detectCastImage();
