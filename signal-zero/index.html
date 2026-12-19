@@ -401,6 +401,52 @@
     .squad-row.row-cmd { grid-template-columns:repeat(2,1fr); }
   }
 
+
+  /* 6 UNIQUE TIER ENVIRONMENTS */
+  body.tier-env-0 { --accent:#00F0FF; }
+  body.tier-env-1 { --accent:#A855F7; }
+  body.tier-env-2 { --accent:#FFB020; }
+  body.tier-env-3 { --accent:#10B981; }
+  body.tier-env-4 { --accent:#38BDF8; }
+  body.tier-env-5 { --accent:#FF2E4D; }
+  body.tier-env-5::after { content:''; position:fixed; inset:0; pointer-events:none; z-index:2; box-shadow:inset 0 0 120px rgba(255,46,77,0.22); }
+
+  /* 3D CASE FOLDER OPENING ANIMATION */
+  .evidence-shell { perspective:1200px; cursor:crosshair; }
+  @keyframes folderUnseal3D {
+    0% { opacity:0; transform:rotateX(-18deg) scale(0.95) translateY(14px); filter:brightness(1.4); }
+    60% { opacity:1; transform:rotateX(3deg) scale(1.01) translateY(-2px); filter:brightness(1.08); }
+    100% { opacity:1; transform:rotateX(0deg) scale(1) translateY(0); filter:none; }
+  }
+  .doc-body.unsealing { animation:folderUnseal3D .48s cubic-bezier(.22,.8,.36,1); transform-origin:top center; }
+  .folder-tab-bar { display:flex; align-items:center; justify-content:space-between; padding:6px 14px; background:rgba(0,240,255,0.08); border-bottom:1px solid rgba(220,230,242,0.12); font-family:var(--f-mono); font-size:0.68rem; color:var(--amber); letter-spacing:0.1em; }
+
+  /* DYNAMIC TOOL CURSORS */
+  .tool-btn { cursor:cell; }
+  .tool-btn.jammed { border-color:#FF2E4D !important; background:rgba(255,46,77,0.16) !important; opacity:0.75; cursor:not-allowed; }
+  .sig-badge { font-family:var(--f-mono); font-size:0.64rem; font-weight:800; padding:2px 6px; border-radius:4px; }
+  .sig-high { background:rgba(16,185,129,0.22); color:#4ADE80; border:1px solid rgba(16,185,129,0.5); }
+  .sig-low  { background:rgba(255,176,32,0.2); color:#FDE047; border:1px solid rgba(255,176,32,0.5); }
+  .sig-dead { background:rgba(255,46,77,0.22); color:#FF8FA1; border:1px solid rgba(255,46,77,0.5); }
+
+  /* VISCERAL RED BREACH ALARM */
+  @keyframes breachAlarm {
+    0%,100% { box-shadow:inset 0 0 0 rgba(255,46,77,0); }
+    20%,60% { box-shadow:inset 0 0 160px rgba(255,46,77,0.88); }
+    40%,80% { box-shadow:inset 0 0 60px rgba(255,46,77,0.35); }
+  }
+  .breach-alarm-active { animation:breachAlarm 1.1s ease; }
+  .breach-impact-box { background:rgba(255,46,77,0.18); border:1.5px solid #FF2E4D; border-radius:10px; padding:10px 14px; margin:8px 0 12px; max-width:520px; font-family:var(--f-mono); font-size:0.78rem; color:#FECDD3; text-align:left; line-height:1.45; }
+
+  /* GRAND CAMPAIGN VICTORY BANNER */
+  .grand-victory { display:none; background:linear-gradient(135deg,rgba(250,204,21,0.22),rgba(0,240,255,0.16),rgba(16,185,129,0.2)); border:2.5px solid #FACC15; border-radius:14px; padding:18px; margin-bottom:14px; text-align:center; box-shadow:0 0 36px rgba(250,204,21,0.35); }
+  .grand-victory.show { display:block; animation:fadeIn .4s ease; }
+
+  /* LEADERBOARD TIER FILTER TABS */
+  .lb-filter-row { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 10px; }
+  .lb-tab { background:rgba(7,11,18,0.85); border:1px solid rgba(220,230,242,0.2); color:var(--muted); font-family:var(--f-mono); font-size:0.68rem; font-weight:700; padding:5px 10px; border-radius:6px; cursor:pointer; }
+  .lb-tab.active { border-color:var(--accent); color:var(--accent); background:rgba(0,240,255,0.14); }
+
 </style>
 </head>
 <body>
@@ -525,6 +571,7 @@
           <div class="boss-bar-bg"><div class="boss-bar-fill" id="boss-bar-fill"></div></div>
         </div>
 
+        <div class="folder-tab-bar" id="folder-tab-bar"><span>📁 CLASSIFIED FOLDER // UNSEALED</span><span id="env-location-tag">SECTOR: RECRUIT DESK</span></div>
         <div class="doc-body" id="doc-body"></div>
 
         <div class="interrupt-overlay" id="interrupt-overlay">
@@ -579,6 +626,13 @@
           <h2 style="font-family:var(--f-disp);font-size:1.35rem;letter-spacing:0.1em;">OPERATION DEBRIEF &amp; COMIC BRIEFING</h2>
         </div>
         <div class="grade-circle" id="res-grade">S</div>
+      </div>
+
+      
+      <div class="grand-victory" id="grand-victory-banner">
+        <div style="font-family:var(--f-mono);font-size:0.75rem;color:#FDE047;letter-spacing:0.16em;">🏆 OPERATION SIGNAL ZERO // FULL 6-TIER CAMPAIGN CONQUERED</div>
+        <div style="font-family:var(--f-disp);font-size:clamp(1.2rem,3.5vw,1.7rem);font-weight:900;color:#FFF;margin:6px 0;">YOU SAVED MILLIONS IN WEALTH, INFRASTRUCTURE &amp; LIVES!</div>
+        <p style="font-size:0.9rem;color:#E2ECF8;max-width:680px;margin:0 auto;line-height:1.5;">You dismantled <strong>NULL Syndicate's Glass Harbor</strong> raid across all 6 Tiers—from home Smart TVs and Discord accounts to executive vaults and cloud servers. Your name belongs at the top of the Global Leaderboard.</p>
       </div>
 
       <!-- INTERACTIVE COMIC-BOOK OPERATOR CARD -->
@@ -680,6 +734,15 @@
         </div>
       </div>
       <p style="font-size:0.84rem;color:#B4C5DC;margin-bottom:10px;">Top 10 verified shifts ranked by Vault Protected, then fastest Clear Time. Anonymous tags only—no personal data displayed.</p>
+      <div class="lb-filter-row" id="lb-filter-tabs">
+        <button class="lb-tab active" onclick="setLbFilter('ALL')">ALL TIERS (BEST)</button>
+        <button class="lb-tab" onclick="setLbFilter('T1')">TIER 1</button>
+        <button class="lb-tab" onclick="setLbFilter('T2')">TIER 2</button>
+        <button class="lb-tab" onclick="setLbFilter('T3')">TIER 3</button>
+        <button class="lb-tab" onclick="setLbFilter('T4')">TIER 4</button>
+        <button class="lb-tab" onclick="setLbFilter('T5')">TIER 5</button>
+        <button class="lb-tab" onclick="setLbFilter('T6')">TIER 6</button>
+      </div>
       <table class="lb-table">
         <thead><tr><th>#</th><th>Operator</th><th>Grade</th><th>🪙 Vault</th><th>Time</th></tr></thead>
         <tbody id="lb-standalone-body"><tr><td colspan="5">Loading live standings...</td></tr></tbody>
@@ -1292,7 +1355,16 @@ const SFX={
   scan(){ playBell(880,0.5,0.12,0); },
   win(s){ const b=523.25+Math.min(s,5)*26; playBell(b,0.75,0.14,0); playBell(b*1.25,0.85,0.13,0.1); playBell(b*1.5,1.0,0.14,0.2); },
   core(){ [523.25,659.25,783.99,1046.5].forEach((f,i)=>playBell(f,1.1,0.13,i*0.09)); },
-  fail(){ playBell(196,0.7,0.15,0); playBell(174.6,0.85,0.15,0.16); },
+  fail(){
+    if(isMuted) return; initAudio();
+    const now=audioCtx.currentTime;
+    [0,0.22,0.44].forEach(d=>{
+      const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+      o.type='sawtooth'; o.frequency.setValueAtTime(220,now+d); o.frequency.linearRampToValueAtTime(110,now+d+0.18);
+      g.gain.setValueAtTime(0.11,now+d); g.gain.exponentialRampToValueAtTime(0.0001,now+d+0.2);
+      o.connect(g); g.connect(audioCtx.destination); o.start(now+d); o.stop(now+d+0.21);
+    });
+  },
   alert(){ playBell(587.3,0.45,0.14,0); playBell(440,0.5,0.14,0.14); }
 };
 
@@ -1685,11 +1757,11 @@ let lastScoreSubmitted = false;
 let hasFinishedDebrief = false;
 let run={tierIdx:0,idx:0,vault:50000,energy:100,streak:0,maxMult:1,correct:0,bonusWins:0,hints:2,startTime:0,elapsed:0,active:false,solved:{},usedTools:{},clues:{},clockT:null,bossT:null,intT:null,bonusT:null,intActive:false,bonusDone:false};
 const RANKS=[
-  {min:0,ovr:75,n:'ANALYST I',desc:'Entry-level cyber recruit mastering SMS traps, Smart TV hijacks, and sender header inspection.',how:'Starting Rank (0 XP) — Deploy Tier 1 to begin earning XP.',unlock:'Unlocks: Obsidian Cyan Rig + Tier 1 (Beginner)'},
-  {min:250,ovr:82,n:'FIELD INVESTIGATOR',desc:'Proven responder catching homoglyphs, Evil Twin Wi-Fi theft, and cloud root lures under pressure.',how:'Achieve at 250 XP (~1 cleared shift + cognitive drills).',unlock:'Unlocks: Amber Command Rig Skin (150 XP)'},
-  {min:650,ovr:88,n:'CYBER FORENSICS LEAD',desc:'Tactical specialist defeating rogue Bluetooth trackers, OAuth traps, thread hijacks, and AI voice clones.',how:'Achieve at 650 XP (~2–3 shifts + NULL Clues).',unlock:'Unlocks: Neon Overdrive Rig Skin (350 XP)'},
-  {min:1300,ovr:94,n:'CHIEF SIGNAL OFFICER',desc:'Executive defender safeguarding M&A wires, treasury vaults, and air-gapped fiber/private servers.',how:'Achieve at 1,300 XP (~4–5 shifts + Mastery Cores).',unlock:'Unlocks: Elite Executive Status on Collector Card'},
-  {min:2500,ovr:99,n:'APEX COMMANDER',desc:'Max OVR 99 Signal Zero legend. Dismantles Punycode stealth wires, BitB popups, and NULL Syndicate apex raids.',how:'Achieve at 2,500 XP (Full campaign + Syndicate Clues).',unlock:'Unlocks: OVR 99 Apex Collector Badge'}
+  {min:0,ovr:75,n:'ANALYST I',desc:'Entry-level cyber recruit mastering SMS traps, Smart TV hijacks, and sender header inspection.',how:'Starting Rank (0 XP) — Clear Tier 1 to begin climbing.',unlock:'Unlocks: Obsidian Cyan Rig + Tier 1 (Beginner)'},
+  {min:1000,ovr:81,n:'FIELD INVESTIGATOR',desc:'Proven responder catching homoglyphs, Evil Twin Wi-Fi theft, and cloud root lures under pressure.',how:'Achieve at 1,000 XP (~2–3 strong shifts + cognitive drills).',unlock:'Unlocks: Amber Command Rig Skin (150 XP)'},
+  {min:3000,ovr:87,n:'CYBER FORENSICS LEAD',desc:'Tactical specialist defeating rogue Bluetooth trackers, OAuth traps, thread hijacks, and AI voice clones.',how:'Achieve at 3,000 XP (~5–6 high-grade shifts + NULL Clues).',unlock:'Unlocks: Neon Overdrive Rig Skin (350 XP)'},
+  {min:6500,ovr:93,n:'CHIEF SIGNAL OFFICER',desc:'Executive defender safeguarding M&A wires, treasury vaults, and air-gapped fiber/private servers.',how:'Achieve at 6,500 XP (Sustained multi-tier mastery + ignited Cores).',unlock:'Unlocks: Elite Executive Status on Collector Card'},
+  {min:12000,ovr:99,n:'APEX COMMANDER',desc:'Max OVR 99 Signal Zero legend. Reserved for elite defenders who conquer Tier 6 Mastery & NULL Syndicate.',how:'Achieve at 12,000 XP (Mastery grind + full Syndicate intel).',unlock:'Unlocks: OVR 99 Apex Collector Badge'}
 ];
 const getRank=xp=>RANKS.reduce((a,r)=>xp>=r.min?r.n:a,RANKS[0].n);
 function saveProfile(){ localStorage.setItem(STORE_KEY,JSON.stringify(profile)); syncHome(); }
@@ -1893,14 +1965,41 @@ async function loadStandaloneLeaderboard() {
   try {
     const res = await fetch(API_ENDPOINT + '/leaderboard');
     const rows = res.ok ? await res.json() : [];
-    renderRowsToTbody(tbody, Array.isArray(rows) ? rows : [], profile.tag);
+    cachedLbRows = Array.isArray(rows) ? rows : [];
+    setLbFilter(lbFilter);
   } catch (_) {
     renderRowsToTbody(tbody, [], profile.tag);
   }
 }
 
+
+let lbFilter = 'ALL';
+let cachedLbRows = [];
+
+function dedupeLeaderboard(rows) {
+  const bestByTag = new Map();
+  rows.forEach(r => {
+    const key = String(r.t || 'ANON').toUpperCase().replace(/\s*\(PREVIEW\)$/,'');
+    const prev = bestByTag.get(key);
+    const v = Number(r.v || 0), tm = Number(r.tm || 9999);
+    if (!prev || v > Number(prev.v || 0) || (v === Number(prev.v || 0) && tm < Number(prev.tm || 9999))) {
+      bestByTag.set(key, r);
+    }
+  });
+  return [...bestByTag.values()].sort((a,b)=>(Number(b.v||0)-Number(a.v||0))||(Number(a.tm||0)-Number(b.tm||0)));
+}
+
+function setLbFilter(f) {
+  lbFilter = f;
+  document.querySelectorAll('#lb-filter-tabs .lb-tab').forEach(b => {
+    b.classList.toggle('active', b.textContent.startsWith(f === 'ALL' ? 'ALL' : 'TIER ' + f.slice(1)));
+  });
+  const filtered = f === 'ALL' ? cachedLbRows : cachedLbRows.filter(r => String(r.g||'').toUpperCase().startsWith(f));
+  renderRowsToTbody(document.getElementById('lb-standalone-body'), filtered, profile.tag);
+}
+
 function renderRowsToTbody(tbody, rows, highlightTag) {
-  const list = rows.length ? rows : [
+  const list = rows.length ? dedupeLeaderboard(rows) : [
     {t:'JASIRI_DOMAIN',g:'S+',v:62500,tm:68.4},
     {t:'VANCE_ACTUAL',g:'S+',v:60000,tm:74.1},
     {t:'CIPHER_RDU',g:'S',v:55000,tm:82.2}
@@ -1943,8 +2042,19 @@ function showComic(k,m){
 function setComms(speaker,text,isNull=false){
   document.getElementById('comms-strip').classList.toggle('null-mode',isNull);
   const av=document.getElementById('comms-avatar');
-  av.style.setProperty('--p-col',isNull?'#FF2E4D':'#00F0FF');
-  applyAvatar(av,isNull?'nullOps':'vance');
+  let key = isNull ? 'nullOps' : 'vance';
+  const up = String(speaker||'').toUpperCase();
+  if (!isNull) {
+    if (up.includes('CLAIRE')) key='claire';
+    else if (up.includes('ELENA')) key='elena';
+    else if (up.includes('MAYA')) key='maya';
+    else if (up.includes('RAJ')) key='raj';
+    else if (up.includes('KAI')) key='kai';
+    else if (up.includes('DEVON')) key='devon';
+  }
+  const col = CAST_DOSSIERS[key]?.c || (isNull?'#FF2E4D':'#00F0FF');
+  av.style.setProperty('--p-col', col);
+  applyAvatar(av, key);
   document.getElementById('comms-speaker').textContent=speaker;
   document.getElementById('comms-text').textContent=text;
 }
@@ -1994,6 +2104,16 @@ function loadCase(index){
   const c=CASES[index], isSolved=!!run.solved[index];
   if(!run.usedTools[index]) run.usedTools[index]=[];
   document.documentElement.style.setProperty('--case-col',c.col);
+  document.body.classList.remove('tier-env-0','tier-env-1','tier-env-2','tier-env-3','tier-env-4','tier-env-5');
+  document.body.classList.add('tier-env-' + (run.tierIdx || 0));
+  const locEl = document.getElementById('env-location-tag');
+  if (locEl) locEl.textContent = TIER_SCENES[run.tierIdx || 0] || TIER_SCENES[0];
+  // On Tier 3+, NULL can jam 1 non-clue tool to raise the stakes!
+  run.jammedTool = null;
+  if (!isSolved && (run.tierIdx || 0) >= 2 && c.ans === 'scam') {
+    const candidates = [1,2,3,4,5,6,7].filter(s => s !== c.clueSlot);
+    run.jammedTool = candidates[Math.floor(Math.random() * candidates.length)];
+  }
   SFX.open(); persistShiftState();
 
   document.getElementById('btn-prev').disabled=(index===0);
@@ -2026,7 +2146,8 @@ function loadCase(index){
   setOrbState(c.isBoss?'crimson':'cyan', `Case 0${index+1} Tip: ${c.hint}`);
   updateHUD();
 
-  const nullAmbush = !isSolved && !c.isBoss && c.ans==='scam' && (c.hasInterrupt || Math.random() < 0.35);
+  const ambushChance = 0.2 + ((run.tierIdx || 0) * 0.12);
+  const nullAmbush = !isSolved && !c.isBoss && c.ans==='scam' && (c.hasInterrupt || Math.random() < ambushChance);
   if(nullAmbush){ const delay = 1800 + Math.floor(Math.random()*2600); setTimeout(()=>{ if(run.active&&run.idx===index&&!run.solved[index]&&!run.intActive) triggerInterrupt(); }, delay); }
   const bw=document.getElementById('boss-timer-wrap');
   if(c.isBoss&&!isSolved){
@@ -2039,6 +2160,62 @@ function loadCase(index){
       if(rem<=0){ clearInterval(run.bossT); submitVerdict('timeout'); }
     },100);
   } else bw.classList.remove('active');
+}
+
+
+const TIER_SCENES = [
+  'SECTOR 01 // RECRUIT TRIAGE DESK',
+  'SECTOR 02 // WIRE-ROOM FORENSICS LAB',
+  'SECTOR 03 // THREAT-HUNTER NEURAL OPS',
+  'SECTOR 04 // CAPITAL DEFENSE VAULT',
+  'SECTOR 05 // ORBITAL CLOUD SOVEREIGN',
+  'SECTOR 06 // GLASS HARBOR APEX WAR ROOM'
+];
+
+const TOOL_OPERATORS = {
+  1: { k:'vance',  n:'DIRECTOR MARCUS VANCE // X-RAY HEADER' },
+  2: { k:'claire', n:'CLAIRE BENNETT // LINK & PAYLOAD' },
+  3: { k:'elena',  n:'ELENA ROSTOVA // INTEL DIRECTORY' },
+  4: { k:'maya',   n:'DR. MAYA BROOKS // AI & VOICE CHECK' },
+  5: { k:'raj',    n:'RAJ PATEL // GEO-IP & DOMAIN AGE' },
+  6: { k:'kai',    n:'KAI MERCER // RF, WI-FI & FIBER SWEEP' },
+  7: { k:'devon',  n:'DEVON "GLITCH" COLE // TOKEN SANDBOX' }
+};
+
+function getToolEffectiveness(c, slot) {
+  // Always ensure the case's clueSlot is OPTIMAL so clues are always findable!
+  if (c.clueSlot === slot) return 'optimal';
+  const ch = (c.ch || '').toUpperCase();
+  // Realistic vector-based tool laws:
+  if (ch.includes('SMS') || ch.includes('MOBILE')) {
+    if ([1,2,5].includes(slot)) return 'optimal';
+    if ([4,6].includes(slot)) return 'partial';
+    return 'dead'; // Intel directory or token sandbox often blind on raw SMS
+  }
+  if (ch.includes('WI-FI') || ch.includes('BLE') || ch.includes('SMART TV') || ch.includes('PRIVATE SERVER')) {
+    if ([6,7,2].includes(slot)) return 'optimal';
+    if ([3,5].includes(slot)) return 'partial';
+    return 'dead'; // Email header/AI voice check don't apply to hardware/RF
+  }
+  if (ch.includes('GAMING') || ch.includes('WEB') || ch.includes('SAAS')) {
+    if ([7,2,1].includes(slot)) return 'optimal';
+    if ([4,5].includes(slot)) return 'partial';
+    return 'dead';
+  }
+  if (ch.includes('CLOUD') || ch.includes('DEVOPS')) {
+    if ([5,2,3].includes(slot)) return 'optimal';
+    if ([1,7].includes(slot)) return 'partial';
+    return 'dead';
+  }
+  if (ch.includes('FINANCE') || ch.includes('WIRE') || ch.includes('INTERNAL')) {
+    if ([1,3,2].includes(slot)) return 'optimal';
+    if ([4,5].includes(slot)) return 'partial';
+    return 'dead';
+  }
+  // Boss raids: 1,2,4,5 optimal; 3 partial; 6,7 dead unless clueSlot
+  if ([1,2,4,5].includes(slot)) return 'optimal';
+  if (slot === 3) return 'partial';
+  return 'dead';
 }
 
 function appendFinding(c,slot,isNew=true){
@@ -2054,9 +2231,20 @@ function appendFinding(c,slot,isNew=true){
   };
   const t = c.tools[slot] || defaultExtra[slot];
   const locker=document.getElementById('evidence-locker');
+  const eff = getToolEffectiveness(c, slot);
+  const opInfo = TOOL_OPERATORS[slot];
   const card=document.createElement('div');
-  card.className='finding-card'; card.style.setProperty('--f-col',cols[slot]);
-  card.innerHTML=`<div class="finding-head"><span>🔍 ${names[slot]}</span><span>LOGGED</span></div><div class="finding-val">${t.v}</div><div class="finding-note">${t.n}</div>`;
+  card.className='finding-card'; card.style.setProperty('--f-col', eff==='dead' ? '#FF2E4D' : cols[slot]);
+  if (eff === 'dead') {
+    card.innerHTML=`<div class="finding-head"><span>🔍 ${names[slot]}</span><span class="sig-badge sig-dead">NO SIGNAL 0%</span></div><div class="finding-val" style="color:#FF8FA1;">NO TELEMETRY ON THIS VECTOR</div><div class="finding-note">Wrong forensic tool for a ${c.ch} case — energy burned with zero evidence. Pick a tool that matches the attack surface!</div>`;
+    if (isNew && opInfo) setComms(opInfo.n, `Dead end on ${names[slot]}—this ${c.ch} vector doesn't leave traces here. Try a different scanner!`, false);
+  } else if (eff === 'partial') {
+    card.innerHTML=`<div class="finding-head"><span>🔍 ${names[slot]}</span><span class="sig-badge sig-low">LOW SIGNAL 38%</span></div><div class="finding-val">${t.v}</div><div class="finding-note"><em>Partial read — corroborate with a primary scanner before stamping!</em></div>`;
+    if (isNew && opInfo) setComms(opInfo.n, `Weak signal on ${names[slot]} (38%). Cross-check with another tool before locking your verdict.`, false);
+  } else {
+    card.innerHTML=`<div class="finding-head"><span>🔍 ${names[slot]}</span><span class="sig-badge sig-high">STRONG SIGNAL 98%</span></div><div class="finding-val">${t.v}</div><div class="finding-note">${t.n}</div>`;
+    if (isNew && opInfo) setComms(opInfo.n, `Clean lock! ${names[slot]} pulled high-confidence forensic evidence.`, false);
+  }
   locker.appendChild(card);
 
   if (c.clueSlot === slot && c.clueText) {
@@ -2092,9 +2280,10 @@ function updateHUD(){
 
   const costs={1:15,2:20,3:25,4:15,5:15,6:15,7:15}, used=run.usedTools[run.idx]||[];
   [1,2,3,4,5,6,7].forEach(n=>{
-    const b=document.getElementById('tool-'+n), isU=used.includes(n);
+    const b=document.getElementById('tool-'+n), isU=used.includes(n), isJ=(run.jammedTool===n && !run.solved[run.idx]);
     b.classList.toggle('used',isU);
-    b.disabled=isU||(!profile.proActive && run.energy<costs[n])||!!run.solved[run.idx];
+    b.classList.toggle('jammed',isJ);
+    b.disabled=isU||isJ||(!profile.proActive && run.energy<costs[n])||!!run.solved[run.idx];
   });
 }
 
@@ -2171,9 +2360,11 @@ function submitVerdict(choice){
   } else {
     run.streak=0; run.vault=Math.max(0,run.vault-c.stakes); run.energy=Math.min(100,run.energy+25);
     SFX.fail(); triggerFxFlash('crimson');
-    st.className='stamp-banner fail'; st.textContent=choice==='timeout'?'LOCKDOWN BREACHED':'VAULT COMPROMISED';
-    dl.style.color='#FF2E4D'; dl.textContent=`-$${c.stakes.toLocaleString()} DRAINED`;
-    document.getElementById('verdict-explain').innerHTML=`<strong>WHAT HAPPENED:</strong> ${c.fail}<br><br><strong style="color:#00F0FF;">HOW TO PASS NEXT TIME:</strong> ${c.hint} (Correct verdict: <strong>${c.ans.toUpperCase()}</strong>)`;
+    document.body.classList.remove('breach-alarm-active'); void document.body.offsetWidth; document.body.classList.add('breach-alarm-active');
+    document.getElementById('evidence-shell').classList.add('shake'); setTimeout(()=>document.getElementById('evidence-shell').classList.remove('shake'),380);
+    st.className='stamp-banner fail'; st.textContent=choice==='timeout'?'⚠ SYSTEM BREACHED':'⚠ CRITICAL DATA BREACH';
+    dl.style.color='#FF2E4D'; dl.textContent=`🚨 -$${c.stakes.toLocaleString()} STOLEN • SENSITIVE DATA EXPOSED`;
+    document.getElementById('verdict-explain').innerHTML=`<div class="breach-impact-box"><strong>🚨 BREACH IMPACT REPORT:</strong> ${c.fail}</div><strong style="color:#00F0FF;">HOW TO STOP IT NEXT TIME:</strong> ${c.hint} (Correct verdict: <strong>${c.ans.toUpperCase()}</strong>)`;
   }
   persistShiftState(); document.getElementById('verdict-overlay').classList.add('active'); updateHUD();
 }
@@ -2404,6 +2595,8 @@ function finishShift(){
   document.getElementById('res-gems-earned').textContent=`+${crystalsEarned} 💠 • +${gemsEarned} 💎`;
   document.getElementById('res-xp').textContent=`+${xp} XP • ${clueCount}/5`;
   document.getElementById('syndicate-reveal').classList.toggle('unlocked', clueCount === 5);
+  document.getElementById('grand-victory-banner').classList.toggle('show', wonTier && tIdx === 5);
+  if (wonTier && tIdx === 5) { SFX.core(); showComic('CAMPAIGN CONQUERED!', 'WORLD VAULT & LIVES PROTECTED!'); }
 
   renderCores('res-cores-grid');
   const badges=[];
@@ -2436,7 +2629,7 @@ function renderLB(tag, grade, liveRows=null, alreadyInServer=false){
       if (!marked && r.t === safeTag && Number(r.v) === run.vault) { r.me = true; marked = true; }
     });
   }
-  rows.sort((a,b)=>(Number(b.v||0)-Number(a.v||0))||(Number(a.tm||0)-Number(b.tm||0)));
+  rows = dedupeLeaderboard(rows);
   const tbody=document.getElementById('lb-body'); tbody.innerHTML='';
   rows.slice(0, 10).forEach((r,i)=>{
     const tr=document.createElement('tr'); if(r.me) tr.className='me';
@@ -2469,7 +2662,7 @@ async function claimLeaderboard(){
   if(lastScoreSubmitted){ msg.style.color='#10B981'; msg.textContent=`✔ ALREADY LOCKED FOR THIS SHIFT AS ${t}.`; return; }
 
   profile.tag=t; if(e && e.includes('@')) profile.email=e; saveProfile(); SFX.win(5);
-  const grade=document.getElementById('res-grade').textContent;
+  const grade=`T${(run.tierIdx||0)+1} ${document.getElementById('res-grade').textContent}`;
   lastScoreSubmitted = true;
 
   if(API_ENDPOINT){
