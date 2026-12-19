@@ -24,6 +24,12 @@
   body { display:flex; flex-direction:column; min-height:100dvh; padding-bottom:44px; position:relative; }
 
   #electric-bg { position:fixed; inset:0; width:100vw; height:100vh; z-index:0; pointer-events:none; }
+  #fx-flash { position:fixed; inset:0; z-index:90; pointer-events:none; opacity:0; transition:opacity .12s ease; }
+  #fx-flash.cyan { box-shadow:inset 0 0 90px rgba(0,240,255,0.55); background:rgba(0,240,255,0.06); opacity:1; }
+  #fx-flash.crimson { box-shadow:inset 0 0 110px rgba(255,46,77,0.7); background:rgba(255,46,77,0.1); opacity:1; }
+  #fx-flash.emerald { box-shadow:inset 0 0 90px rgba(16,185,129,0.55); background:rgba(16,185,129,0.07); opacity:1; }
+  #fx-flash.amber { box-shadow:inset 0 0 100px rgba(255,176,32,0.65); background:rgba(255,176,32,0.08); opacity:1; }
+
   .topbar,.stage,.ticker-bar,.legal-footer { position:relative; z-index:10; }
   @keyframes shake { 0%,100%{transform:translate(0)} 25%{transform:translate(-6px,3px)} 50%{transform:translate(6px,-3px)} 75%{transform:translate(-4px,2px)} }
   .shake { animation:shake .35s ease; }
@@ -34,7 +40,7 @@
   .wordmark { font-family:var(--f-disp); font-weight:800; letter-spacing:0.14em; font-size:1rem; }
   .wordmark span { color:var(--accent); }
   .topbar-controls { display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end; }
-  .pill-btn { background:rgba(16,24,39,0.92); border:1px solid rgba(220,230,242,0.2); color:var(--text); font-family:var(--f-mono); font-size:0.69rem; font-weight:700; padding:6px 9px; border-radius:6px; cursor:pointer; }
+  .pill-btn { background:rgba(16,24,39,0.92); border:1px solid rgba(220,230,242,0.2); color:var(--text); font-family:var(--f-mono); font-size:0.69rem; font-weight:700; padding:6px 9px; border-radius:6px; cursor:pointer; transition:border-color .15s,background .15s; }
   .pill-btn:hover,.pill-btn.active { border-color:var(--accent); color:var(--accent); background:rgba(0,240,255,0.12); }
   .pill-btn.hub-btn { border-color:rgba(255,176,32,0.55); color:var(--amber); background:rgba(255,176,32,0.1); }
   .pill-btn.pro-btn { border-color:rgba(168,85,247,0.7); color:#E9D5FF; background:linear-gradient(135deg,rgba(168,85,247,0.28),rgba(0,240,255,0.15)); }
@@ -49,19 +55,21 @@
   .av.sm { width:56px; height:56px; border-radius:11px; }
   .av svg { width:100%; height:100%; display:block; }
 
-  .hero-card { background:linear-gradient(160deg,rgba(14,22,38,0.85),rgba(6,10,17,0.9)); backdrop-filter:blur(8px); border:1px solid rgba(0,240,255,0.3); border-radius:16px; padding:22px 20px; text-align:center; box-shadow:0 24px 60px rgba(0,0,0,0.65); }
+  .hero-card { background:linear-gradient(160deg,rgba(14,22,38,0.86),rgba(6,10,17,0.92)); backdrop-filter:blur(8px); border:1px solid rgba(0,240,255,0.3); border-radius:16px; padding:22px 20px; text-align:center; box-shadow:0 24px 60px rgba(0,0,0,0.65); }
   .hero-kicker { font-family:var(--f-mono); font-size:0.72rem; letter-spacing:0.18em; color:var(--amber); margin-bottom:5px; }
   .hero-title { font-family:var(--f-disp); font-weight:900; font-size:clamp(1.9rem,5vw,2.8rem); letter-spacing:0.14em; margin-bottom:6px; }
   .hero-title span { color:var(--accent); }
-  .hero-sub { max-width:680px; margin:0 auto 14px; color:#B4C5DC; font-size:0.9rem; line-height:1.5; }
+  .hero-sub { max-width:680px; margin:0 auto 14px; color:#B4C5DC; font-size:0.94rem; line-height:1.55; }
 
   .cast-poster-wrap { display:none; max-width:880px; margin:0 auto 14px; border-radius:12px; overflow:hidden; border:1px solid rgba(0,240,255,0.4); box-shadow:0 0 30px rgba(0,240,255,0.2); }
   .cast-poster-wrap img { width:100%; max-height:240px; object-fit:cover; object-position:center 22%; display:block; }
 
   .cast-strip { display:grid; grid-template-columns:repeat(6,1fr); gap:10px; max-width:880px; margin:0 auto 16px; }
-  .cast-card { background:linear-gradient(180deg,rgba(18,28,48,0.88),rgba(7,11,18,0.92)); border:1px solid color-mix(in srgb,var(--p-col) 50%,transparent); border-radius:12px; padding:10px 6px; display:flex; flex-direction:column; align-items:center; gap:5px; }
+  .cast-card { background:linear-gradient(180deg,rgba(18,28,48,0.9),rgba(7,11,18,0.94)); border:1px solid color-mix(in srgb,var(--p-col) 50%,transparent); border-radius:12px; padding:10px 6px; display:flex; flex-direction:column; align-items:center; gap:5px; cursor:pointer; transition:transform .16s ease, box-shadow .16s ease; }
+  .cast-card:hover { transform:translateY(-3px); box-shadow:0 0 22px color-mix(in srgb,var(--p-col) 45%,transparent); border-color:var(--p-col); }
   .cast-name { font-family:var(--f-disp); font-size:0.64rem; font-weight:800; color:#FFF; }
   .cast-role { font-family:var(--f-mono); font-size:0.58rem; color:var(--p-col); }
+  .cast-tap { font-family:var(--f-mono); font-size:0.54rem; color:var(--muted); margin-top:2px; }
 
   .stat-strip { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; max-width:880px; margin:0 auto 14px; }
   .stat-box { background:rgba(7,11,18,0.78); border:1px solid rgba(220,230,242,0.14); border-radius:10px; padding:9px 8px; }
@@ -89,7 +97,7 @@
   .btn-b2b { background:linear-gradient(135deg,#10B981,#047857); color:#FFFFFF; border:none; border-radius:8px; font-family:var(--f-disp); font-weight:800; font-size:0.8rem; letter-spacing:0.09em; padding:13px 20px; cursor:pointer; box-shadow:0 0 20px rgba(16,185,129,0.3); }
   .btn-secondary { background:rgba(16,24,39,0.92); color:var(--text); border:1px solid rgba(220,230,242,0.26); border-radius:8px; font-family:var(--f-disp); font-weight:700; font-size:0.76rem; letter-spacing:0.1em; padding:12px 16px; cursor:pointer; }
 
-  .hud-top { display:grid; grid-template-columns:1.2fr 1fr 1fr 1fr; gap:10px; margin-bottom:10px; }
+  .hud-top { display:grid; grid-template-columns:1.1fr 1fr 0.9fr 1fr 0.9fr; gap:10px; margin-bottom:10px; }
   .hud-tile { background:rgba(14,22,38,0.88); backdrop-filter:blur(8px); border:1px solid rgba(220,230,242,0.16); border-radius:10px; padding:9px 12px; }
   .hud-label { font-family:var(--f-mono); font-size:0.62rem; color:var(--muted); letter-spacing:0.1em; }
   .hud-value { font-family:var(--f-mono); font-size:1.05rem; font-weight:700; margin-top:2px; font-variant-numeric:tabular-nums; }
@@ -103,48 +111,49 @@
   .step-pill.act-a { border-color:var(--amber); color:#FFF; background:rgba(255,176,32,0.16); } .step-pill.act-a .step-num { background:var(--amber); color:#04101A; }
   .step-pill.act-g { border-color:var(--emerald); color:#FFF; background:rgba(16,185,129,0.16); } .step-pill.act-g .step-num { background:var(--emerald); color:#04101A; }
 
-  .comms-strip { display:flex; align-items:center; gap:12px; background:linear-gradient(90deg,rgba(0,240,255,0.14),rgba(14,22,38,0.9)); border:1px solid rgba(0,240,255,0.3); border-left:5px solid var(--cyan); border-radius:12px; padding:9px 12px; margin-bottom:12px; }
+  .comms-strip { display:flex; align-items:center; gap:12px; background:linear-gradient(90deg,rgba(0,240,255,0.14),rgba(14,22,38,0.9)); border:1px solid rgba(0,240,255,0.3); border-left:5px solid var(--cyan); border-radius:12px; padding:10px 14px; margin-bottom:12px; }
   .comms-strip.null-mode { background:linear-gradient(90deg,rgba(255,46,77,0.22),rgba(14,22,38,0.94)); border-color:rgba(255,46,77,0.5); border-left-color:var(--crimson); }
-  .comms-badge { font-family:var(--f-disp); font-size:0.68rem; font-weight:800; letter-spacing:0.1em; color:var(--cyan); }
+  .comms-badge { font-family:var(--f-disp); font-size:0.7rem; font-weight:800; letter-spacing:0.1em; color:var(--cyan); }
   .comms-strip.null-mode .comms-badge { color:var(--crimson); }
-  .comms-text { font-size:0.86rem; color:#EFF6FF; line-height:1.4; margin-top:2px; }
+  .comms-text { font-size:0.9rem; color:#EFF6FF; line-height:1.45; margin-top:2px; }
 
-  .case-workspace { display:grid; grid-template-columns:1fr 310px; gap:14px; align-items:start; }
-  .evidence-shell { background:rgba(14,22,38,0.9); border:2px solid color-mix(in srgb,var(--case-col) 55%,#1E293B); border-radius:14px; position:relative; overflow:hidden; }
-  .scan-beam { position:absolute; left:0; right:0; height:4px; top:-10px; background:linear-gradient(90deg,transparent,var(--case-col),#FFF,var(--case-col),transparent); opacity:0; pointer-events:none; z-index:15; }
+  .case-workspace { display:grid; grid-template-columns:1fr 315px; gap:14px; align-items:start; }
+  .evidence-shell { background:rgba(14,22,38,0.92); border:2px solid color-mix(in srgb,var(--case-col) 55%,#1E293B); border-radius:14px; position:relative; overflow:hidden; }
+  .scan-beam { position:absolute; left:0; right:0; height:5px; top:-10px; background:linear-gradient(90deg,transparent,var(--case-col),#FFF,var(--case-col),transparent); opacity:0; pointer-events:none; z-index:15; }
   .scan-beam.firing { animation:beamSweep .55s ease; }
   @keyframes beamSweep { 0%{top:0;opacity:1} 100%{top:100%;opacity:0} }
 
-  .case-slate-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; padding:10px 14px; background:linear-gradient(90deg,color-mix(in srgb,var(--case-col) 22%,#070B12),rgba(7,11,18,0.92)); border-bottom:1px solid color-mix(in srgb,var(--case-col) 40%,transparent); }
+  .case-slate-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; padding:11px 14px; background:linear-gradient(90deg,color-mix(in srgb,var(--case-col) 22%,#070B12),rgba(7,11,18,0.92)); border-bottom:1px solid color-mix(in srgb,var(--case-col) 40%,transparent); }
   .nav-group { display:flex; align-items:center; gap:6px; }
-  .nav-btn { background:rgba(7,11,18,0.85); border:1px solid rgba(220,230,242,0.26); color:#FFF; font-family:var(--f-mono); font-size:0.7rem; font-weight:700; padding:5px 9px; border-radius:6px; cursor:pointer; }
+  .nav-btn { background:rgba(7,11,18,0.85); border:1px solid rgba(220,230,242,0.26); color:#FFF; font-family:var(--f-mono); font-size:0.72rem; font-weight:700; padding:6px 10px; border-radius:6px; cursor:pointer; }
   .nav-btn:disabled { opacity:0.35; cursor:not-allowed; }
-  .case-id { font-family:var(--f-disp); font-size:0.75rem; font-weight:800; letter-spacing:0.1em; color:var(--case-col); }
-  .case-stakes { font-family:var(--f-mono); font-size:0.73rem; font-weight:700; color:var(--amber); background:rgba(255,176,32,0.14); padding:4px 8px; border-radius:5px; }
+  .case-id { font-family:var(--f-disp); font-size:0.78rem; font-weight:800; letter-spacing:0.1em; color:var(--case-col); }
+  .case-stakes { font-family:var(--f-mono); font-size:0.75rem; font-weight:700; color:var(--amber); background:rgba(255,176,32,0.14); padding:4px 9px; border-radius:5px; }
 
   .boss-timer-wrap { display:none; background:rgba(255,46,77,0.16); border-bottom:1px solid rgba(255,46,77,0.45); padding:8px 14px; }
   .boss-timer-wrap.active { display:block; }
-  .boss-timer-row { display:flex; justify-content:space-between; font-family:var(--f-mono); font-size:0.76rem; font-weight:700; color:var(--crimson); margin-bottom:4px; }
+  .boss-timer-row { display:flex; justify-content:space-between; font-family:var(--f-mono); font-size:0.78rem; font-weight:700; color:var(--crimson); margin-bottom:4px; }
   .boss-bar-bg { height:7px; background:#070B12; border-radius:4px; overflow:hidden; }
   .boss-bar-fill { height:100%; width:100%; background:linear-gradient(90deg,var(--amber),var(--crimson)); transition:width .1s linear; }
 
-  .doc-body { padding:16px; position:relative; min-height:300px; }
-  .contact-row { display:flex; align-items:center; gap:11px; padding:9px 12px; border-radius:10px; background:color-mix(in srgb,var(--case-col) 10%,rgba(7,11,18,0.88)); border:1px solid color-mix(in srgb,var(--case-col) 35%,transparent); margin-bottom:11px; }
-  .channel-pill { margin-left:auto; font-family:var(--f-mono); font-size:0.65rem; font-weight:700; padding:4px 9px; border-radius:999px; border:1px solid var(--case-col); color:var(--case-col); }
-  .doc-meta { background:rgba(7,11,18,0.75); border:1px solid rgba(220,230,242,0.1); border-radius:8px; padding:9px 12px; margin-bottom:11px; font-family:var(--f-mono); font-size:0.76rem; line-height:1.6; }
-  .doc-meta span.k { color:var(--muted); display:inline-block; min-width:68px; }
-  .doc-content { font-size:0.92rem; line-height:1.58; color:#EEF4FC; background:rgba(7,11,18,0.58); border-radius:10px; padding:13px; border:1px solid rgba(220,230,242,0.09); }
+  .doc-body { padding:18px; position:relative; min-height:310px; }
+  .contact-row { display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:10px; background:color-mix(in srgb,var(--case-col) 10%,rgba(7,11,18,0.88)); border:1px solid color-mix(in srgb,var(--case-col) 35%,transparent); margin-bottom:12px; }
+  .channel-pill { margin-left:auto; font-family:var(--f-mono); font-size:0.68rem; font-weight:700; padding:4px 9px; border-radius:999px; border:1px solid var(--case-col); color:var(--case-col); }
+  .doc-meta { background:rgba(7,11,18,0.8); border:1px solid rgba(220,230,242,0.12); border-radius:8px; padding:10px 13px; margin-bottom:12px; font-family:var(--f-mono); font-size:0.84rem; line-height:1.65; }
+  .doc-meta span.k { color:var(--muted); display:inline-block; min-width:74px; }
+  .doc-content { font-size:1.02rem; line-height:1.65; color:#F1F5F9; background:rgba(7,11,18,0.65); border-radius:10px; padding:15px; border:1px solid rgba(220,230,242,0.12); }
   .doc-content.sms-style { background:linear-gradient(145deg,rgba(20,184,166,0.18),rgba(7,11,18,0.88)); border-color:rgba(20,184,166,0.45); border-radius:16px 16px 16px 4px; }
-  .doc-content p+p { margin-top:9px; }
-  .chat-ping { margin-top:11px; padding:10px 12px; border-radius:8px; background:rgba(255,46,77,0.12); border:1px solid rgba(255,46,77,0.45); font-size:0.83rem; }
+  .doc-content p+p { margin-top:10px; }
+  .chat-ping { margin-top:12px; padding:11px 13px; border-radius:8px; background:rgba(255,46,77,0.14); border:1px solid rgba(255,46,77,0.45); font-size:0.9rem; }
 
-  .evidence-locker { margin-top:12px; display:flex; flex-direction:column; gap:7px; }
-  .finding-card { background:rgba(6,12,22,0.95); border:1px solid color-mix(in srgb,var(--f-col) 55%,transparent); border-left:4px solid var(--f-col); border-radius:8px; padding:9px 11px; animation:fadeIn .2s ease; }
-  .finding-head { display:flex; justify-content:space-between; font-family:var(--f-disp); font-size:0.66rem; color:var(--f-col); margin-bottom:3px; }
-  .finding-val { font-family:var(--f-mono); font-size:0.82rem; font-weight:700; color:#FFF; margin-bottom:2px; }
+  .evidence-locker { margin-top:14px; display:flex; flex-direction:column; gap:8px; }
+  .finding-card { background:rgba(6,12,22,0.95); border:1px solid color-mix(in srgb,var(--f-col) 55%,transparent); border-left:4px solid var(--f-col); border-radius:8px; padding:10px 12px; animation:fadeIn .2s ease; }
+  .finding-card.clue-card { border-color:rgba(255,46,77,0.75); border-left:4px solid var(--crimson); background:linear-gradient(90deg,rgba(255,46,77,0.16),rgba(168,85,247,0.1)); }
+  .finding-head { display:flex; justify-content:space-between; font-family:var(--f-disp); font-size:0.68rem; color:var(--f-col); margin-bottom:4px; }
+  .finding-val { font-family:var(--f-mono); font-size:0.86rem; font-weight:700; color:#FFF; margin-bottom:3px; }
   .finding-val mark { background:rgba(255,46,77,0.35); color:#FF94A6; padding:0 4px; border-radius:3px; }
   .finding-val mark.safe { background:rgba(16,185,129,0.28); color:#6EE7B7; }
-  .finding-note { font-size:0.79rem; color:#B8C7DC; }
+  .finding-note { font-size:0.84rem; color:#C4D3E6; line-height:1.45; }
 
   .interrupt-overlay,.verdict-overlay { display:none; position:absolute; inset:0; z-index:25; background:rgba(7,11,18,0.95); backdrop-filter:blur(6px); padding:20px; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
   .interrupt-overlay { background:rgba(18,4,10,0.95); border:2px solid var(--crimson); }
@@ -155,14 +164,14 @@
   .tactical-dock { display:flex; flex-direction:column; gap:10px; }
   .dock-card { background:rgba(14,22,38,0.9); border:1px solid rgba(220,230,242,0.15); border-radius:12px; padding:11px; }
   .dock-title { font-family:var(--f-disp); font-size:0.67rem; letter-spacing:0.12em; color:var(--muted); margin-bottom:8px; display:flex; justify-content:space-between; }
-  .tool-btn { width:100%; text-align:left; background:rgba(7,11,18,0.85); border:1px solid rgba(220,230,242,0.15); border-left:4px solid var(--t-col); border-radius:8px; padding:8px 10px; margin-bottom:7px; cursor:pointer; color:var(--text); display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .tool-btn { width:100%; text-align:left; background:rgba(7,11,18,0.85); border:1px solid rgba(220,230,242,0.15); border-left:4px solid var(--t-col); border-radius:8px; padding:9px 10px; margin-bottom:7px; cursor:pointer; color:var(--text); display:flex; align-items:center; justify-content:space-between; gap:8px; }
   .tool-btn:last-child { margin-bottom:0; }
   .tool-btn.used { border-color:rgba(16,185,129,0.55); background:rgba(16,185,129,0.08); }
   .tool-btn:disabled { opacity:0.45; cursor:not-allowed; }
   .tool-key { font-family:var(--f-mono); font-size:0.68rem; font-weight:700; background:color-mix(in srgb,var(--t-col) 22%,transparent); color:var(--t-col); padding:2px 6px; border-radius:4px; margin-right:5px; }
-  .tool-name { font-family:var(--f-disp); font-size:0.71rem; font-weight:700; }
-  .tool-sub { font-size:0.67rem; color:var(--muted); margin-top:1px; }
-  .tool-cost { font-family:var(--f-mono); font-size:0.69rem; color:var(--amber); }
+  .tool-name { font-family:var(--f-disp); font-size:0.72rem; font-weight:700; }
+  .tool-sub { font-size:0.69rem; color:var(--muted); margin-top:2px; }
+  .tool-cost { font-family:var(--f-mono); font-size:0.7rem; color:var(--amber); }
 
   .verdict-btn-grid { display:grid; gap:8px; }
   .btn-lockdown { background:linear-gradient(135deg,#FF2E4D,#B8142E); color:#FFF; border:none; border-radius:8px; padding:12px; font-family:var(--f-disp); font-weight:800; font-size:0.82rem; letter-spacing:0.1em; cursor:pointer; }
@@ -209,22 +218,39 @@
   .grade-circle { width:72px; height:72px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-family:var(--f-disp); font-size:1.9rem; font-weight:900; background:rgba(0,240,255,0.12); border:2px solid var(--accent); color:var(--accent); }
   .badge-shelf { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
   .badge-chip { font-family:var(--f-mono); font-size:0.72rem; font-weight:700; padding:5px 10px; border-radius:999px; background:rgba(255,176,32,0.14); border:1px solid rgba(255,176,32,0.45); color:var(--amber); }
+  .syndicate-reveal { display:none; background:linear-gradient(135deg,rgba(255,46,77,0.18),rgba(168,85,247,0.16)); border:1.5px solid var(--crimson); border-radius:12px; padding:14px; margin:12px 0; text-align:left; }
+  .syndicate-reveal.unlocked { display:block; }
+
   .funnel-row { display:grid; grid-template-columns:1fr 1.3fr auto; gap:8px; margin-top:10px; }
   .redeem-row { display:grid; grid-template-columns:1fr auto; gap:8px; margin-top:8px; }
   .consent-row { display:flex; align-items:flex-start; gap:8px; margin-top:10px; font-size:0.74rem; color:#A6B7CE; text-align:left; line-height:1.4; }
   .consent-row a { color:var(--cyan); text-decoration:underline; cursor:pointer; }
-  .sz-input { background:#0B1220; border:1px solid rgba(220,230,242,0.22); border-radius:7px; padding:10px; color:#FFF; font-family:var(--f-mono); font-size:0.8rem; width:100%; }
-  .lb-table { width:100%; border-collapse:collapse; margin-top:10px; font-family:var(--f-mono); font-size:0.76rem; }
-  .lb-table th,.lb-table td { padding:7px 9px; text-align:left; border-bottom:1px solid rgba(220,230,242,0.09); }
+  .sz-input { background:#0B1220; border:1px solid rgba(220,230,242,0.22); border-radius:7px; padding:10px; color:#FFF; font-family:var(--f-mono); font-size:0.82rem; width:100%; }
+  .sz-input:-webkit-autofill,.sz-input:-webkit-autofill:hover,.sz-input:-webkit-autofill:focus {
+    -webkit-box-shadow:0 0 0 1000px #0B1220 inset !important;
+    -webkit-text-fill-color:#FFFFFF !important;
+    caret-color:#FFFFFF;
+  }
+
+  .lb-table { width:100%; border-collapse:collapse; margin-top:10px; font-family:var(--f-mono); font-size:0.78rem; }
+  .lb-table th,.lb-table td { padding:8px 9px; text-align:left; border-bottom:1px solid rgba(220,230,242,0.09); }
   .lb-table tr.me { background:rgba(0,240,255,0.1); color:var(--accent); font-weight:700; }
+
+  .review-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+  .review-tab { background:rgba(7,11,18,0.85); border:1px solid rgba(220,230,242,0.2); color:var(--text); font-family:var(--f-mono); font-size:0.74rem; font-weight:700; padding:8px 12px; border-radius:8px; cursor:pointer; }
+  .review-tab.active { border-color:var(--accent); color:var(--accent); background:rgba(0,240,255,0.14); }
 
   .modal-panel { width:100%; max-width:780px; background:#0C1322; border:1px solid var(--accent); border-radius:16px; padding:20px; max-height:90vh; overflow-y:auto; }
   .store-grid,.asset-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:12px 0; }
   .store-card,.asset-card { background:#070B12; border:1px solid rgba(220,230,242,0.18); border-radius:12px; padding:14px; text-align:left; }
   .asset-card { text-align:center; }
   .asset-card canvas { width:100%; height:auto; border-radius:6px; margin-bottom:8px; }
-  .legal-copy { font-size:0.82rem; color:#C7D5E8; line-height:1.55; display:grid; gap:10px; margin-top:12px; text-align:left; }
+  .legal-copy { font-size:0.84rem; color:#C7D5E8; line-height:1.58; display:grid; gap:10px; margin-top:12px; text-align:left; }
   .legal-copy h4 { font-family:var(--f-disp); font-size:0.78rem; color:var(--cyan); margin-top:4px; }
+  .bio-grid { display:grid; gap:10px; margin-top:14px; text-align:left; }
+  .bio-box { background:#070B12; border:1px solid rgba(220,230,242,0.14); border-radius:10px; padding:12px; }
+  .bio-lbl { font-family:var(--f-disp); font-size:0.68rem; letter-spacing:0.12em; color:var(--amber); margin-bottom:4px; }
+  .bio-txt { font-size:0.88rem; color:#E2ECF8; line-height:1.55; }
 
   .legal-footer { text-align:center; padding:8px 16px 26px; font-family:var(--f-mono); font-size:0.66rem; color:var(--muted); }
   .legal-footer a { color:var(--cyan); text-decoration:none; margin:0 6px; cursor:pointer; }
@@ -253,6 +279,7 @@
 <body>
 
 <canvas id="electric-bg"></canvas>
+<div id="fx-flash"></div>
 
 <header class="topbar">
   <div class="brand-mini" onclick="saveAndGoHome()" title="Save & Return to Command Hub">
@@ -261,6 +288,7 @@
   </div>
   <div class="topbar-controls">
     <button class="pill-btn hub-btn" onclick="saveAndGoHome()">🏠 HUB</button>
+    <button class="pill-btn" onclick="openReviewScreen(0)">📁 REVIEW</button>
     <button class="pill-btn" onclick="openLeaderboardScreen()">🏆 RANKS</button>
     <button class="pill-btn pro-btn" id="proTopBtn" onclick="openStoreModal()">⚡ PRO PASS</button>
     <button class="pill-btn" onclick="openAssetVault()">⬇ ASSETS</button>
@@ -273,9 +301,9 @@
 <main class="stage">
   <section id="screen-home" class="screen active">
     <div class="hero-card">
-      <div class="hero-kicker" id="pack-kicker">DAILY SHIFT // 5 TOOLS • 6 CORES • PRO AGENCY PASS</div>
+      <div class="hero-kicker" id="pack-kicker">DAILY SHIFT // 5 CASES • 5 NULL CLUES • 6 CORES</div>
       <h1 class="hero-title">SIGNAL <span>ZERO</span></h1>
-      <p class="hero-sub">Lead the cyber-forensics squad with <strong>Director Marcus Vance</strong>, train with <strong>Dr. Maya Brooks</strong> in 15-second cognitive drills, and save/resume your shift anytime.</p>
+      <p class="hero-sub">Lead the cyber-forensics squad with <strong>Director Marcus Vance</strong>, uncover hidden <strong>NULL Syndicate Clues</strong>, and train with <strong>Dr. Maya Brooks</strong>. Tap any squad member below to read their dossier.</p>
 
       <div class="cast-poster-wrap" id="cast-poster-wrap"><img id="cast-poster-img" alt="SIGNAL ZERO Official Cast" /></div>
       <div class="cast-strip" id="home-cast-strip"></div>
@@ -295,6 +323,7 @@
       <div class="cta-row">
         <button class="btn-resume" id="btn-resume-shift" onclick="resumeSavedShift()">▶ RESUME SAVED SHIFT</button>
         <button class="btn-primary" onclick="startShift()">▶ DEPLOY DAILY SHIFT</button>
+        <button class="btn-secondary" onclick="openReviewScreen(0)">📁 CASE STUDY ARCHIVE</button>
         <button class="btn-secondary" onclick="openLeaderboardScreen()">🏆 LEADERBOARD</button>
         <button class="btn-b2b" onclick="bookTeamDrill()">🏢 BOOK TEAM SECURITY DRILL</button>
       </div>
@@ -310,13 +339,14 @@
     <div class="hud-top">
       <div class="hud-tile" id="tile-vault"><div class="hud-label">VAULT PROTECTED</div><div class="hud-value" style="color:var(--emerald)" id="hud-vault">$50,000</div></div>
       <div class="hud-tile"><div class="hud-label">RIG ENERGY CORE</div><div class="hud-value" id="hud-energy-txt">100%</div><div class="energy-bar-bg"><div class="energy-bar-fill" id="hud-energy-bar"></div></div></div>
-      <div class="hud-tile"><div class="hud-label">STREAK MULTIPLIER</div><div class="hud-value" style="color:var(--amber)" id="hud-mult">1x</div></div>
-      <div class="hud-tile"><div class="hud-label">SHIFT CLOCK / SOLVED</div><div class="hud-value" id="hud-case-clock">0/5 • 0.0s</div></div>
+      <div class="hud-tile"><div class="hud-label">STREAK MULT</div><div class="hud-value" style="color:var(--amber)" id="hud-mult">1x</div></div>
+      <div class="hud-tile"><div class="hud-label">NULL CLUES</div><div class="hud-value" style="color:var(--crimson)" id="hud-clues">0 / 5</div></div>
+      <div class="hud-tile"><div class="hud-label">SHIFT CLOCK</div><div class="hud-value" id="hud-case-clock">0/5 • 0.0s</div></div>
     </div>
 
     <div class="step-guide">
-      <div class="step-pill act-c" id="step-1"><span class="step-num">1</span><span>RUN 5 FORENSIC TOOLS [1–5]</span></div>
-      <div class="step-pill" id="step-2"><span class="step-num">2</span><span>CHECK EVIDENCE LOCKER</span></div>
+      <div class="step-pill act-c" id="step-1"><span class="step-num">1</span><span>RUN FORENSIC TOOLS [1–5]</span></div>
+      <div class="step-pill" id="step-2"><span class="step-num">2</span><span>FIND RED FLAGS &amp; NULL CLUE</span></div>
       <div class="step-pill" id="step-3"><span class="step-num">3</span><span>STAMP LOCKDOWN OR CLEAR</span></div>
     </div>
 
@@ -359,7 +389,7 @@
           <div class="av lg" id="verdict-avatar" style="--p-col:#00F0FF"></div>
           <div class="stamp-banner" id="verdict-stamp">BREACH BLOCKED</div>
           <div style="font-family:var(--f-mono);font-size:0.88rem;font-weight:700;margin-bottom:8px;" id="verdict-delta"></div>
-          <div style="max-width:500px;font-size:0.85rem;color:#C7D5E8;margin-bottom:14px;" id="verdict-explain"></div>
+          <div style="max-width:500px;font-size:0.9rem;color:#C7D5E8;margin-bottom:14px;" id="verdict-explain"></div>
           <button class="btn-primary" id="next-case-btn" onclick="launchBonusRound()">🧠 DR. MAYA'S 15s COGNITIVE TEST ▶</button>
         </div>
       </div>
@@ -397,7 +427,7 @@
           <div>
             <div class="hero-kicker" style="text-align:left;margin-bottom:3px;">SHIFT COMPLETE // CLASSIFIED DOSSIER</div>
             <h2 style="font-family:var(--f-disp);font-size:1.35rem;letter-spacing:0.1em;">OPERATION DEBRIEF</h2>
-            <p id="res-null-taunt" style="font-size:0.8rem;color:#FF8FA1;margin-top:4px;font-family:var(--f-mono);"></p>
+            <p id="res-null-taunt" style="font-size:0.82rem;color:#FF8FA1;margin-top:4px;font-family:var(--f-mono);"></p>
           </div>
         </div>
         <div class="grade-circle" id="res-grade">S</div>
@@ -407,7 +437,12 @@
         <div class="stat-box"><div class="stat-lbl">Vault Saved</div><div class="stat-val cyan" id="res-vault">$50,000</div></div>
         <div class="stat-box"><div class="stat-lbl">Cases / Bonus</div><div class="stat-val" id="res-acc">5/5 • 5/5</div></div>
         <div class="stat-box"><div class="stat-lbl">Clear Time</div><div class="stat-val amber" id="res-time">40.0s</div></div>
-        <div class="stat-box"><div class="stat-lbl">XP Earned</div><div class="stat-val" id="res-xp">+720 XP</div></div>
+        <div class="stat-box"><div class="stat-lbl">XP / Clues</div><div class="stat-val" id="res-xp">+720 XP</div></div>
+      </div>
+
+      <div class="syndicate-reveal" id="syndicate-reveal">
+        <div style="font-family:var(--f-disp);font-size:0.78rem;color:var(--crimson);letter-spacing:0.12em;">🕵️ SECRET SYNDICATE INTEL UNLOCKED (5/5 NULL CLUES)</div>
+        <p style="font-size:0.88rem;color:#F1F5F9;margin-top:6px;line-height:1.5;"><strong>INTERCEPT DECODED:</strong> All 5 burner domains trace back to a single offshore relay codenamed <strong>"GLASS HARBOR"</strong>. NULL is rehearsing a synchronized executive-impersonation raid for the Midnight Shift. <strong>+250 BONUS XP AWARDED.</strong></p>
       </div>
 
       <div class="cores-section" style="max-width:none;margin-bottom:12px;">
@@ -434,12 +469,32 @@
       <table class="lb-table"><thead><tr><th>#</th><th>Operator</th><th>Grade</th><th>Vault</th><th>Time</th></tr></thead><tbody id="lb-body"></tbody></table>
 
       <div class="cta-row" style="margin-top:16px;margin-bottom:0;">
-        <button class="btn-primary" onclick="openLeaderboardScreen()">🏆 FULL LEADERBOARD</button>
-        <button class="btn-secondary" onclick="copyChallenge()">📋 COPY CHALLENGE CARD</button>
+        <button class="btn-primary" onclick="downloadScorecardPNG()">⬇ DOWNLOAD SCORECARD (PNG)</button>
+        <button class="btn-secondary" onclick="openReviewScreen(0)">📁 REVIEW ANSWERS</button>
+        <button class="btn-secondary" onclick="openLeaderboardScreen()">🏆 FULL LEADERBOARD</button>
+        <button class="btn-secondary" onclick="copyChallenge()">📋 COPY TEXT</button>
         <button class="btn-b2b" onclick="bookTeamDrill()">🏢 BOOK TEAM DRILL</button>
-        <button class="btn-secondary" onclick="startShift()">↻ PLAY NEW SHIFT</button>
+        <button class="btn-secondary" onclick="startShift()">↻ NEW SHIFT</button>
       </div>
       <div id="share-toast" style="text-align:center;font-family:var(--f-mono);font-size:0.75rem;color:var(--accent);margin-top:8px;"></div>
+    </div>
+  </section>
+
+  <section id="screen-review" class="screen">
+    <div class="dossier-card">
+      <div class="dossier-head">
+        <div>
+          <div class="hero-kicker" style="text-align:left;margin-bottom:3px;">AFTER-ACTION STUDY LAB // LEARN EVERY RED FLAG</div>
+          <h2 style="font-family:var(--f-disp);font-size:1.35rem;letter-spacing:0.1em;">📁 CASE FILE ARCHIVE &amp; ANSWERS</h2>
+        </div>
+        <button class="pill-btn" onclick="saveAndGoHome()">🏠 BACK TO HUB</button>
+      </div>
+      <div class="review-tabs" id="review-tabs"></div>
+      <div id="review-body"></div>
+      <div class="cta-row" style="margin-top:18px;margin-bottom:0;">
+        <button class="btn-primary" onclick="startShift()">▶ DEPLOY DAILY SHIFT</button>
+        <button class="btn-secondary" onclick="openLeaderboardScreen()">🏆 LEADERBOARD</button>
+      </div>
     </div>
   </section>
 
@@ -452,13 +507,14 @@
         </div>
         <button class="pill-btn" onclick="loadStandaloneLeaderboard()">↻ REFRESH RANKS</button>
       </div>
-      <p style="font-size:0.82rem;color:#B4C5DC;margin-bottom:10px;">Top 10 verified shifts ranked by Vault Protected, then fastest Clear Time. Anonymous tags only—no personal data displayed.</p>
+      <p style="font-size:0.84rem;color:#B4C5DC;margin-bottom:10px;">Top 10 verified shifts ranked by Vault Protected, then fastest Clear Time. Anonymous tags only—no personal data displayed.</p>
       <table class="lb-table">
         <thead><tr><th>#</th><th>Operator</th><th>Grade</th><th>Vault</th><th>Time</th></tr></thead>
         <tbody id="lb-standalone-body"><tr><td colspan="5">Loading live standings...</td></tr></tbody>
       </table>
       <div class="cta-row" style="margin-top:18px;margin-bottom:0;">
         <button class="btn-primary" onclick="startShift()">▶ DEPLOY DAILY SHIFT</button>
+        <button class="btn-secondary" onclick="openReviewScreen(0)">📁 CASE ARCHIVE</button>
         <button class="btn-secondary" onclick="saveAndGoHome()">🏠 BACK TO HUB</button>
       </div>
     </div>
@@ -476,11 +532,31 @@
     <span style="font-family:var(--f-disp);font-size:0.74rem;color:var(--orb-c1);letter-spacing:0.12em;">✦ SIGNAL ORB // CO-PILOT</span>
     <button class="pill-btn" style="padding:2px 7px;" onclick="toggleOrbDrawer()">✕</button>
   </div>
-  <p id="orb-whisper" style="font-size:0.8rem;color:#DCE6F2;line-height:1.45;margin-bottom:10px;">Orb synced. Your shift auto-saves every move.</p>
+  <p id="orb-whisper" style="font-size:0.82rem;color:#DCE6F2;line-height:1.45;margin-bottom:10px;">Orb synced. Your shift auto-saves every move.</p>
   <div style="display:grid;gap:7px;">
     <button class="pill-btn hub-btn" style="justify-content:center;padding:8px;" onclick="workStealthSave()">🕶 WORK STEALTH: MUTE &amp; SAVE TO HUB</button>
     <button class="pill-btn pro-btn" style="justify-content:center;padding:8px;" onclick="openStoreModal()">⚡ PRO PASS &amp; REDEEM CODE</button>
     <button class="pill-btn" style="justify-content:center;padding:8px;border-color:var(--emerald);color:var(--emerald);" onclick="bookTeamDrill()">🏢 BOOK TEAM SECURITY DRILL</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="cast-modal">
+  <div class="modal-panel" style="max-width:600px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="av lg" id="cast-modal-av"></div>
+        <div>
+          <div style="font-family:var(--f-disp);font-size:1.1rem;font-weight:900;color:#FFF;" id="cast-modal-name"></div>
+          <div style="font-family:var(--f-mono);font-size:0.75rem;color:var(--cyan);" id="cast-modal-role"></div>
+        </div>
+      </div>
+      <button class="pill-btn" onclick="closeCastModal()">✕ CLOSE</button>
+    </div>
+    <div class="bio-grid">
+      <div class="bio-box"><div class="bio-lbl">OPERATIONAL BIO &amp; HISTORY</div><div class="bio-txt" id="cast-modal-bio"></div></div>
+      <div class="bio-box"><div class="bio-lbl">SIGNATURE SKILLS</div><div class="bio-txt" id="cast-modal-skills"></div></div>
+      <div class="bio-box" style="border-color:rgba(0,240,255,0.35);"><div class="bio-lbl" style="color:var(--cyan);">FIELD WISDOM</div><div class="bio-txt" id="cast-modal-wisdom" style="font-style:italic;"></div></div>
+    </div>
   </div>
 </div>
 
@@ -495,7 +571,11 @@
       STATUS: STANDARD OPERATOR (2 Free Hints / Shift)
     </div>
 
-    <div style="margin-top:12px;padding:12px;border-radius:10px;background:#070B12;border:1px solid rgba(168,85,247,0.45);">
+    <div style="margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.3);font-size:0.78rem;color:#D1FAE5;line-height:1.45;">
+      <strong>HOW UNLOCKING WORKS:</strong> 1) Complete checkout via Stripe below → 2) Check your email for your instant unlock code (<code>SZ-...</code>) or Pro Pass confirmation → 3) Paste your code or Pro email below and click <strong>ACTIVATE</strong>.
+    </div>
+
+    <div style="margin-top:10px;padding:12px;border-radius:10px;background:#070B12;border:1px solid rgba(168,85,247,0.45);">
       <div style="font-family:var(--f-disp);font-size:0.75rem;color:#E9D5FF;">🔑 REDEEM UNLOCK CODE OR SYNC PRO EMAIL</div>
       <div class="redeem-row">
         <input class="sz-input" id="redeem-input" placeholder="Enter SZ-7H-XXXXXX code or Pro Pass email" />
@@ -543,7 +623,7 @@
       <h4>3. Billing, Renewals &amp; Refunds</h4>
       <p><strong>Pro Agency Pass ($4.99/mo):</strong> Auto-renews monthly until canceled via the Stripe Customer Portal. <strong>Hint Packs:</strong> One-time digital consumables valid for 7 or 14 days from activation; unused hints expire automatically and are final sale once redeemed. Purchasers must be 18+ or have parent/guardian consent.</p>
       <h4>4. Acceptable Use &amp; IP</h4>
-      <p>Automated scraping, leaderboard tampering, or attempts to disrupt our Cloudflare infrastructure are prohibited and rate-limited. All artwork, code, and scenarios © Signal Over Static Media. Contact: arond@signaloverstaticmedia.com</p>
+      <p>Automated scraping, leaderboard tampering, or attempts to disrupt our Cloudflare infrastructure are prohibited and rate-limited. All artwork, code, and scenarios © Signal Over Static Media. Website: signaloverstaticmedia.com</p>
     </div>
   </div>
 </div>
@@ -554,7 +634,7 @@
       <div class="av lg" id="maya-avatar" style="--p-col:#A855F7"></div>
       <div>
         <div style="font-family:var(--f-disp);font-size:0.74rem;font-weight:800;color:#E9D5FF;">DR. MAYA BROOKS // COGNITIVE SPECIALIST</div>
-        <div id="maya-quote" style="font-size:0.82rem;color:#F3E8FF;margin-top:3px;">"Lock in, Operator."</div>
+        <div id="maya-quote" style="font-size:0.84rem;color:#F3E8FF;margin-top:3px;">"Lock in, Operator."</div>
       </div>
     </div>
     <div style="display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:0.75rem;margin-bottom:6px;">
@@ -563,9 +643,9 @@
     </div>
     <div class="boss-bar-bg" style="margin-bottom:10px;"><div class="boss-bar-fill" id="bonus-timer-fill" style="background:linear-gradient(90deg,var(--violet),var(--amber));"></div></div>
     <div style="font-family:var(--f-disp);font-size:1.08rem;font-weight:900;margin-bottom:4px;" id="bonus-title">4×4 MATRIX</div>
-    <div style="font-size:0.83rem;color:#B8C7DC;" id="bonus-prompt"></div>
+    <div style="font-size:0.85rem;color:#B8C7DC;" id="bonus-prompt"></div>
     <div class="bonus-arena" id="bonus-arena"></div>
-    <div id="bonus-result" style="font-family:var(--f-mono);font-size:0.82rem;min-height:20px;"></div>
+    <div id="bonus-result" style="font-family:var(--f-mono);font-size:0.84rem;min-height:20px;"></div>
     <button class="btn-primary" id="bonus-continue-btn" style="display:none;margin-top:10px;" onclick="closeBonusAndAdvance()">CONTINUE ▶</button>
   </div>
 </div>
@@ -583,6 +663,8 @@
   </div>
 </div>
 
+<canvas id="scorecard-cv" width="1200" height="675" style="display:none;"></canvas>
+
 <div class="comic-splash" id="comic-splash">
   <div style="font-family:var(--f-mono);font-size:0.72rem;color:#FFE49E;" id="comic-kicker">MASTERY CORE</div>
   <div style="font-family:var(--f-disp);font-size:1.3rem;font-weight:900;color:#FFF;" id="comic-main">CORE IGNITED!</div>
@@ -592,9 +674,9 @@
   <div class="ticker-live">LIVE OPS</div>
   <div class="ticker-viewport">
     <div class="ticker-track" id="ticker-track">
+      <span>// <b>HUNT NULL</b>: FIND ALL 5 HIDDEN SYNDICATE CLUES TO UNLOCK THE SECRET INTEL REVEAL (+250 XP)</span>
       <span>// <b>PRO AGENCY PASS ($4.99/MO)</b>: UNLIMITED HINTS &amp; INFINITE RIG OVERCHARGE</span>
-      <span>// <b>B2B TEAMS</b>: BOOK A CUSTOM-BRANDED MONTHLY SECURITY DRILL FOR YOUR STAFF</span>
-      <span>// <b>SIGNAL ORB</b>: CLICK THE PHASING ENERGY BALL ANYTIME FOR WORK-STEALTH SAVE</span>
+      <span>// <b>B2B TEAMS</b>: BOOK A CUSTOM-BRANDED SECURITY DRILL AT SIGNALOVERSTATICMEDIA.COM</span>
     </div>
   </div>
 </div>
@@ -605,20 +687,72 @@ const STRIPE_PRO_LINK    = 'https://buy.stripe.com/cNi4gy8sZ65U0WmbIP4Rq07';
 const STRIPE_HINT7_LINK  = 'https://buy.stripe.com/9B67sKeRn65UfRgcMT4Rq06';
 const STRIPE_HINT15_LINK = 'https://buy.stripe.com/bJeaEWfVr2TI48ycMT4Rq05';
 const STRIPE_PORTAL_LINK = 'https://billing.stripe.com/p/login/8x2dR8cJf65UgVk4gn4Rq00';
-const TEAM_DRILL_MAIL    = 'mailto:arond@signaloverstaticmedia.com?subject=SIGNAL%20ZERO%20Team%20Security%20Drill%20Booking&body=Hi%20Arond%2C%0A%0AWe%20want%20to%20book%20a%20custom%20SIGNAL%20ZERO%20Team%20Security%20Drill%20for%20our%20staff.%0A%0ACompany%20Name%3A%0ATeam%20Size%3A';
+const TEAM_DRILL_URL     = 'https://signaloverstaticmedia.com/';
 
 function openSafeExternal(url) {
-  if (!url || url.includes('YOUR_')) {
-    alert('Payment link not configured yet. Please paste your live Stripe URL in index.html.');
-    return;
-  }
+  if (!url) return;
   window.open(url, '_blank', 'noopener,noreferrer');
 }
-function bookTeamDrill() { SFX.scan(); window.open(TEAM_DRILL_MAIL, '_blank', 'noopener,noreferrer'); }
+function bookTeamDrill() { SFX.scan(); openSafeExternal(TEAM_DRILL_URL); }
 function openStoreModal() { SFX.scan(); document.getElementById('orb-drawer').classList.remove('open'); updatePassUI(); document.getElementById('store-modal').classList.add('open'); }
 function closeStoreModal() { document.getElementById('store-modal').classList.remove('open'); }
 function openLegalModal() { document.getElementById('legal-modal').classList.add('open'); }
 function closeLegalModal() { document.getElementById('legal-modal').classList.remove('open'); }
+function closeCastModal() { document.getElementById('cast-modal').classList.remove('open'); }
+
+const CAST_DOSSIERS = {
+  vance: {
+    n:'DIRECTOR MARCUS VANCE', r:'Lead Forensics Handler • Cyber Command', c:'#00F0FF',
+    bio:'Former federal incident-response commander who built the Signal Zero rapid-triage unit after watching mid-sized companies lose millions to 30-second wire spoofs.',
+    skills:'Header Forensics • Executive Threat Triage • Zero-Trust Verification',
+    wisdom:'"Urgency is the attacker\'s favorite weapon. Slow down for five seconds, verify the domain letter by letter, and you beat 95% of modern scams."'
+  },
+  maya: {
+    n:'DR. MAYA BROOKS', r:'Cognitive Performance Specialist', c:'#A855F7',
+    bio:'Cognitive neuroscientist who designs 15-second pattern, chess, Go, and auditory drills to keep analysts sharp when adrenaline spikes during a live breach.',
+    skills:'Pattern Recognition • Tactical Pressure Drills • Signal-to-Noise Filtering',
+    wisdom:'"A tired brain skims. Train your eyes to spot the single broken pixel in the grid, and you\'ll spot the fake character in a million-dollar wire."'
+  },
+  claire: {
+    n:'CLAIRE BENNETT', r:'Accounts Payable Lead • Finance Desk', c:'#F59E0B',
+    bio:'Twelve-year corporate finance veteran who manages high-value vendor settlements and serves as the front line against Business Email Compromise (BEC).',
+    skills:'Wire Verification • Vendor Master Audits • Invoice Anomaly Detection',
+    wisdom:'"No legitimate vendor ever gets mad when you call a known phone number to confirm a bank routing change. Always verify out-of-band."'
+  },
+  raj: {
+    n:'RAJ PATEL', r:'Principal CloudOps Engineer', c:'#6366F1',
+    bio:'Architects zero-downtime cloud clusters across AWS and Cloudflare. Specializes in catching session-cookie hijackers and spoofed root-key alerts.',
+    skills:'Cloud IAM Security • DNS & Geo-IP Tracing • Session Token Defense',
+    wisdom:'"Never click a panic link inside a security alert. Open your bookmarked cloud console directly—if there\'s a real fire, it\'ll be on your dashboard."'
+  },
+  elena: {
+    n:'ELENA ROSTOVA, CFO', r:'Chief Financial Officer • MeridianOps', c:'#10B981',
+    bio:'Oversees global payroll and treasury operations. Teaches operators that real security isn\'t paranoia—it\'s knowing how to verify legitimate signals without freezing the business.',
+    skills:'Treasury Controls • Cryptographic Auth (SPF/DKIM) • Executive Governance',
+    wisdom:'"False alarms cost money too. When every cryptographic check and internal schedule lines up green, trust your data and clear the signal."'
+  },
+  nullOps: {
+    n:'NULL // SYNDICATE', r:'Adversarial Threat Actor • Ghost Proxy', c:'#FF2E4D',
+    bio:'An elusive cyber-syndicate combining AI-polished lures, lookalike domains, and live chat MFA social engineering. Leaves hidden fragments inside every raid.',
+    skills:'Homoglyph Spoofing • Dual-Channel MFA Raids • Automated Phishing Kits',
+    wisdom:'"I don\'t hack firewalls—I hack impatience. Every time you skip a scanner to save two seconds, you open the vault for me."'
+  }
+};
+
+function openCastModal(key) {
+  const d = CAST_DOSSIERS[key]; if (!d) return;
+  SFX.scan();
+  const av = document.getElementById('cast-modal-av');
+  av.style.setProperty('--p-col', d.c);
+  applyAvatar(av, key);
+  document.getElementById('cast-modal-name').textContent = d.n;
+  document.getElementById('cast-modal-role').textContent = d.r;
+  document.getElementById('cast-modal-role').style.color = d.c;
+  document.getElementById('cast-modal-bio').textContent = d.bio;
+  document.getElementById('cast-modal-skills').textContent = d.skills;
+  document.getElementById('cast-modal-wisdom').textContent = d.wisdom;
+  document.getElementById('cast-modal').classList.add('open');
+}
 
 let CAST_IMG_URL = null;
 const CAST_CROPS = {
@@ -661,7 +795,14 @@ function applyAvatar(el, key) {
 }
 
 let fxEnabled = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function toggleFx() { fxEnabled = !fxEnabled; document.getElementById('fxBtn').textContent = fxEnabled ? '⚡ FX: ON' : '⚡ FX: OFF'; }
+function toggleFx() { fxEnabled = !fxEnabled; document.getElementById('fxBtn').textContent = fxEnabled ? '⚡ FX: ON' : '⚡ FX: OFF'; if (fxEnabled) triggerFxFlash('cyan'); }
+function triggerFxFlash(color) {
+  if (!fxEnabled) return;
+  const el = document.getElementById('fx-flash');
+  el.className = color;
+  clearTimeout(el._t);
+  el._t = setTimeout(() => { el.className = ''; }, 240);
+}
 
 function drawOfficialSigil(ctx, cx, cy, r, accent = '#00F0FF', node = '#FFB020', alpha = 1) {
   const hex = (rad) => { ctx.beginPath(); for (let i = 0; i < 6; i++) { const a = (Math.PI / 3) * i - Math.PI / 2; const x = cx + rad * Math.cos(a), y = cy + rad * Math.sin(a); i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.closePath(); };
@@ -682,28 +823,25 @@ function drawOfficialSigil(ctx, cx, cy, r, accent = '#00F0FF', node = '#FFB020',
   window.addEventListener('resize', resize); resize();
   const bolts = Array.from({ length: 6 }, (_, i) => ({ ang: (Math.PI * 2 / 6) * i, phase: i * 1.1 }));
   function drawBolt(x1, y1, x2, y2, col, alpha) {
-    ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 14; ctx.lineWidth = 1.8;
+    ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 16; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(x1, y1);
     for (let i = 1; i < 7; i++) ctx.lineTo(x1 + (x2 - x1) * (i / 7) + (Math.random() - 0.5) * 26, y1 + (y2 - y1) * (i / 7) + (Math.random() - 0.5) * 26);
     ctx.lineTo(x2, y2); ctx.stroke(); ctx.restore();
   }
   function frame() {
     ctx.fillStyle = '#060A11'; ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = 'rgba(0,240,255,0.035)'; ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(0,240,255,0.04)'; ctx.lineWidth = 1;
     for (let x = 0; x < w; x += 44) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
     for (let y = 0; y < h; y += 44) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
     const cx = w * 0.5, cy = h * 0.5, rad = Math.min(w, h) * 0.28;
-    const pulse = fxEnabled ? (0.14 + Math.sin(t * 2.2) * 0.04) : 0.14;
+    const pulse = fxEnabled ? (0.16 + Math.sin(t * 2.2) * 0.05) : 0.14;
     if (fxEnabled) {
       t += 0.016;
       bolts.forEach((b, idx) => {
-        if (Math.sin(t * 3 + b.phase) > 0.25) drawBolt(cx + Math.cos(b.ang - Math.PI / 2) * rad, cy + Math.sin(b.ang - Math.PI / 2) * rad, cx + Math.cos(b.ang - Math.PI / 2) * Math.max(w, h) * 0.65, cy + Math.sin(b.ang - Math.PI / 2) * Math.max(w, h) * 0.65, idx % 2 === 0 ? '#00F0FF' : '#FFB020', 0.22);
+        if (Math.sin(t * 3 + b.phase) > 0.2) drawBolt(cx + Math.cos(b.ang - Math.PI / 2) * rad, cy + Math.sin(b.ang - Math.PI / 2) * rad, cx + Math.cos(b.ang - Math.PI / 2) * Math.max(w, h) * 0.65, cy + Math.sin(b.ang - Math.PI / 2) * Math.max(w, h) * 0.65, idx % 2 === 0 ? '#00F0FF' : '#FFB020', 0.28);
       });
     }
     drawOfficialSigil(ctx, cx, cy - 22, rad, '#00F0FF', '#FFB020', pulse);
-    ctx.save(); ctx.globalAlpha = pulse * 0.9; ctx.textAlign = 'center';
-    ctx.font = `900 ${Math.max(26, Math.round(rad * 0.26))}px Orbitron, sans-serif`;
-    ctx.fillStyle = '#DCE6F2'; ctx.fillText('SIGNAL ZERO', cx, cy + rad + 26); ctx.restore();
     requestAnimationFrame(frame);
   }
   document.getElementById('fxBtn').textContent = fxEnabled ? '⚡ FX: ON' : '⚡ FX: OFF';
@@ -753,7 +891,8 @@ const CORE_DEFS=[
 ];
 
 let CASES=[
-  { id:1, col:'#14B8A6', isSms:true, contact:{p:'devon',n:'Agent Devon Cole',r:'Field Fraud Desk • Flagged SMS'},
+  { id:1, col:'#14B8A6', isSms:true, clueSlot:5, clueText:'FRAGMENT #1: Offshore registrar shares ASN #44901 ("GLASS HARBOR").',
+    contact:{p:'devon',n:'Agent Devon Cole',r:'Field Fraud Desk • Flagged SMS'},
     slate:'CASE 01 // SMS FRAUD INTERCEPT', ch:'MOBILE SMS', stakes:10000, ans:'scam',
     intro:'Warm-up file, Operator. Fire X-Ray [1], Link Trace [2], or Geo-IP [5] to build your case.',
     hint:'Real U.S. banks never text disposable .co login links from VoIP numbers.',
@@ -769,7 +908,8 @@ let CASES=[
     win:'Clean catch! Burner VoIP numbers + brand-new .co links are classic bank traps.',
     fail:'Vault hit! That spoofed .co page stole live credentials and drained $10,000.'
   },
-  { id:2, col:'#F59E0B', contact:{p:'claire',n:'Claire Bennett',r:'Accounts Payable Lead • Wire Queue'},
+  { id:2, col:'#F59E0B', clueSlot:1, clueText:'FRAGMENT #2: Homoglyph kit signed with NULL key fingerprint 0x9F2A.',
+    contact:{p:'claire',n:'Claire Bennett',r:'Accounts Payable Lead • Wire Queue'},
     slate:'CASE 02 // VENDOR WIRE UPDATE', ch:'FINANCE EMAIL', stakes:18500, ans:'scam',
     intro:'Claire escalated this wire change from Apex Logistics. Check the sender letters closely.',
     hint:'Run X-Ray Header [1] — notice the lowercase L swapped inside apex-loglstics.com.',
@@ -785,7 +925,8 @@ let CASES=[
     win:'Ice cold! You nailed the lowercase-L homoglyph (loglstics) that tricked 79% of players.',
     fail:'That swapped letter (loglstics) slipped through and wired $18,500 to a mule.'
   },
-  { id:3, col:'#6366F1', hasInterrupt:true, contact:{p:'raj',n:'Raj Patel',r:'CloudOps Lead • Cluster Alert'},
+  { id:3, col:'#6366F1', hasInterrupt:true, clueSlot:2, clueText:'FRAGMENT #3: Token stealer beacons back to Glass Harbor C2 node.',
+    contact:{p:'raj',n:'Raj Patel',r:'CloudOps Lead • Cluster Alert'},
     slate:'CASE 03 // CLOUD SECURITY ALERT', ch:'CLOUD CONSOLE', stakes:15000, ans:'scam',
     intro:'Raj forwarded a critical root alert — NULL is active here. Stay ready to hit ISOLATE [E]!',
     hint:'Trace Link [2] or Geo-IP [5] — it redirects to a shady .xyz cookie stealer.',
@@ -801,7 +942,8 @@ let CASES=[
     win:'Threat neutralized! Checking real console logs beats panic links every time.',
     fail:'Clicking that masked link leaked root session cookies — costing $15,000.'
   },
-  { id:4, col:'#10B981', contact:{p:'elena',n:'Elena Rostova, CFO',r:'Verified Internal Finance • Payroll'},
+  { id:4, col:'#10B981', clueSlot:3, clueText:'FRAGMENT #4: Audit log reveals NULL probed MeridianOps HR 40 minutes ago.',
+    contact:{p:'elena',n:'Elena Rostova, CFO',r:'Verified Internal Finance • Payroll'},
     slate:'CASE 04 // EXECUTIVE PAYROLL SIGN-OFF', ch:'INTERNAL PORTAL', stakes:20000, ans:'legit',
     intro:'Slow down and verify ALL signals. Not every urgent email is a scam — check Elena\'s batch.',
     hint:'Every scanner returns GREEN/VERIFIED. Do not falsely lock down a real payroll!',
@@ -817,7 +959,8 @@ let CASES=[
     win:'Pro-level discipline! You verified every green signal and kept payroll moving.',
     fail:'False alarm! Locking down a verified CFO payroll cost $20,000 in penalties.'
   },
-  { id:5, col:'#FF2E4D', isBoss:true, bossSec:16, contact:{p:'tasha',n:'Tasha Kim',r:'IT Security Lead • Dual-Channel Raid'},
+  { id:5, col:'#FF2E4D', isBoss:true, bossSec:16, clueSlot:4, clueText:'FRAGMENT #5: Voice-clone watermark confirms NULL Syndicate Midnight Raid.',
+    contact:{p:'tasha',n:'Tasha Kim',r:'IT Security Lead • Dual-Channel Raid'},
     slate:'CASE 05 // BOSS RAID: WIRE + MFA HEIST', ch:'BOSS RAID', stakes:25000, ans:'scam',
     intro:'BOSS ALERT! Tasha flagged a dual-channel raid from NULL. Spot the spoof before time zeroes!',
     hint:'Zero-for-O domain spoof (meridian0ps.com) + external guest asking for your 6-digit MFA code!',
@@ -845,8 +988,9 @@ const MAYA_QUOTES=[
 
 const STORE_KEY='signal_zero_stage1_profile';
 const SAVE_RUN_KEY='signal_zero_saved_shift';
-let profile=JSON.parse(localStorage.getItem(STORE_KEY)||'null')||{xp:0,streak:0,bestVault:0,skin:'default',tag:'',email:'',proActive:false,bonusHints:0,bonusHintsExp:0,cores:{signal:0,logic:0,strategy:0,capital:0,cloud:0,synthesis:0}};
+let profile=JSON.parse(localStorage.getItem(STORE_KEY)||'null')||{xp:0,streak:0,bestVault:0,skin:'default',tag:'',email:'',proActive:false,bonusHints:0,bonusHintsExp:0,lastSolved:{},cores:{signal:0,logic:0,strategy:0,capital:0,cloud:0,synthesis:0}};
 if(!profile.cores) profile.cores={signal:0,logic:0,strategy:0,capital:0,cloud:0,synthesis:0};
+if(!profile.lastSolved) profile.lastSolved={};
 
 function getAvailablePaidHints() {
   if (profile.proActive) return Infinity;
@@ -895,14 +1039,14 @@ async function redeemCodeOrEmail() {
     if (data.proActive) {
       profile.proActive = true;
       saveProfile();
-      SFX.core();
+      SFX.core(); triggerFxFlash('amber');
       msg.style.color = '#10B981';
       msg.textContent = '✔ PRO AGENCY PASS SYNCED! Unlimited Hints & Infinite Rig Energy active.';
     } else {
       profile.bonusHints = (getAvailablePaidHints() === Infinity ? 0 : getAvailablePaidHints()) + Number(data.credits || 0);
       profile.bonusHintsExp = Math.max(profile.bonusHintsExp || 0, Number(data.expiresAt || 0));
       saveProfile();
-      SFX.win(5);
+      SFX.win(5); triggerFxFlash('emerald');
       msg.style.color = '#10B981';
       msg.textContent = `✔ +${data.credits} VANCE HINTS ACTIVATED!`;
     }
@@ -919,7 +1063,7 @@ async function loadDailyCases() {
   const params = new URLSearchParams(window.location.search);
   const team = (params.get('team') || 'default').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32) || 'default';
   if (team !== 'default') {
-    document.getElementById('pack-kicker').textContent = `TEAM DRILL: ${team.toUpperCase()} // 5 TOOLS • 6 CORES`;
+    document.getElementById('pack-kicker').textContent = `TEAM DRILL: ${team.toUpperCase()} // 5 CASES • 6 CORES`;
   }
   try {
     const res = await fetch(`${API_ENDPOINT}/cases/today?team=${encodeURIComponent(team)}`);
@@ -927,13 +1071,14 @@ async function loadDailyCases() {
     const data = await res.json();
     if (Array.isArray(data?.cases) && data.cases.length === 5) {
       CASES = data.cases;
-      if (data.label) document.getElementById('pack-kicker').textContent = `${data.label} // 5 TOOLS • 6 CORES`;
+      if (data.label) document.getElementById('pack-kicker').textContent = `${data.label} // 5 CASES • 6 CORES`;
     }
   } catch (_) {}
 }
 
 let lastChessIdx=-1;
-let run={idx:0,vault:50000,energy:100,streak:0,maxMult:1,correct:0,bonusWins:0,hints:2,startTime:0,elapsed:0,active:false,solved:{},usedTools:{},clockT:null,bossT:null,intT:null,bonusT:null,intActive:false,bonusDone:false};
+let lastScoreSubmitted = false;
+let run={idx:0,vault:50000,energy:100,streak:0,maxMult:1,correct:0,bonusWins:0,hints:2,startTime:0,elapsed:0,active:false,solved:{},usedTools:{},clues:{},clockT:null,bossT:null,intT:null,bonusT:null,intActive:false,bonusDone:false};
 const RANKS=[{min:0,n:'ANALYST I'},{min:250,n:'FIELD INVESTIGATOR'},{min:650,n:'CYBER FORENSICS LEAD'},{min:1300,n:'CHIEF SIGNAL OFFICER'}];
 const getRank=xp=>RANKS.reduce((a,r)=>xp>=r.min?r.n:a,RANKS[0].n);
 function saveProfile(){ localStorage.setItem(STORE_KEY,JSON.stringify(profile)); syncHome(); }
@@ -941,7 +1086,9 @@ function sanitizeTag(raw){ return String(raw||'').toUpperCase().replace(/[^A-Z0-
 
 function persistShiftState() {
   if (!run.active) return;
-  localStorage.setItem(SAVE_RUN_KEY, JSON.stringify({ idx:run.idx, vault:run.vault, energy:run.energy, streak:run.streak, maxMult:run.maxMult, correct:run.correct, bonusWins:run.bonusWins, hints:run.hints, elapsed:run.elapsed, solved:run.solved, usedTools:run.usedTools }));
+  const hasProgress = Object.keys(run.solved || {}).length > 0 || Object.values(run.usedTools || {}).some(arr => arr.length > 0);
+  if (!hasProgress) { localStorage.removeItem(SAVE_RUN_KEY); return; }
+  localStorage.setItem(SAVE_RUN_KEY, JSON.stringify({ idx:run.idx, vault:run.vault, energy:run.energy, streak:run.streak, maxMult:run.maxMult, correct:run.correct, bonusWins:run.bonusWins, hints:run.hints, elapsed:run.elapsed, solved:run.solved, usedTools:run.usedTools, clues:run.clues }));
 }
 
 function renderCast(){
@@ -953,7 +1100,7 @@ function renderCast(){
     {k:'elena',n:'ELENA R.',r:'Verified CFO',c:'#10B981'},
     {k:'nullOps',n:'NULL',r:'Syndicate',c:'#FF2E4D'}
   ];
-  document.getElementById('home-cast-strip').innerHTML=cast.map(x=>`<div class="cast-card" style="--p-col:${x.c}"><div class="av sm" id="cast-av-${x.k}" style="--p-col:${x.c}"></div><div class="cast-name">${x.n}</div><div class="cast-role">${x.r}</div></div>`).join('');
+  document.getElementById('home-cast-strip').innerHTML=cast.map(x=>`<div class="cast-card" style="--p-col:${x.c}" onclick="openCastModal('${x.k}')"><div class="av sm" id="cast-av-${x.k}" style="--p-col:${x.c}"></div><div class="cast-name">${x.n}</div><div class="cast-role">${x.r}</div><div class="cast-tap">VIEW BIO</div></div>`).join('');
   cast.forEach(x=>applyAvatar(document.getElementById('cast-av-'+x.k),x.k));
 }
 
@@ -969,7 +1116,7 @@ function chargeCore(id,d){
   const def=CORE_DEFS.find(c=>c.id===id); if(!def||!def.active) return;
   const b=profile.cores[id]||0, a=Math.min(100,b+d);
   profile.cores[id]=a; saveProfile();
-  if(b<100&&a>=100){ SFX.core(); showComic('MASTERY CORE IGNITED',def.name+' CORE AT 100%!'); }
+  if(b<100&&a>=100){ SFX.core(); triggerFxFlash('amber'); showComic('MASTERY CORE IGNITED',def.name+' CORE AT 100%!'); }
 }
 
 function syncHome(){
@@ -990,9 +1137,11 @@ function syncHome(){
 
   const saved = JSON.parse(localStorage.getItem(SAVE_RUN_KEY) || 'null');
   const rBtn = document.getElementById('btn-resume-shift');
-  if (saved && Object.keys(saved.solved || {}).length < 5) {
+  const solvedCount = Object.keys(saved?.solved || {}).length;
+  const scannedAny = Object.values(saved?.usedTools || {}).some(arr => arr.length > 0);
+  if (saved && solvedCount < 5 && (solvedCount > 0 || scannedAny)) {
     rBtn.style.display = 'inline-block';
-    rBtn.textContent = `▶ RESUME SHIFT (${Object.keys(saved.solved).length}/5 SOLVED)`;
+    rBtn.textContent = `▶ RESUME SHIFT (${solvedCount}/5 SOLVED)`;
   } else rBtn.style.display = 'none';
 }
 
@@ -1005,10 +1154,56 @@ function setSkin(s){
 function showScreen(id, pushHash = true){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id)?.classList.add('active');
-  if (pushHash && (id === 'screen-home' || id === 'screen-leaderboard')) {
-    const hash = id === 'screen-leaderboard' ? '#leaderboard' : '#home';
+  if (pushHash && (id === 'screen-home' || id === 'screen-leaderboard' || id === 'screen-review')) {
+    const hash = id === 'screen-leaderboard' ? '#leaderboard' : id === 'screen-review' ? '#review' : '#home';
     if (window.location.hash !== hash) history.replaceState(null, '', hash);
   }
+}
+
+function openReviewScreen(caseIdx = 0) {
+  if (run.active) persistShiftState();
+  clearTimers(); run.active = false;
+  document.getElementById('bonus-modal').classList.remove('open');
+  showScreen('screen-review');
+  renderReviewCase(caseIdx);
+}
+
+function renderReviewCase(idx) {
+  const tabs = document.getElementById('review-tabs');
+  tabs.innerHTML = CASES.map((c, i) => {
+    const st = profile.lastSolved?.[i];
+    const mark = st === 'win' ? ' ✔' : st === 'fail' ? ' ✕' : '';
+    return `<button class="review-tab ${i === idx ? 'active' : ''}" onclick="renderReviewCase(${i})">CASE 0${i+1}${mark}</button>`;
+  }).join('');
+
+  const c = CASES[idx];
+  const st = profile.lastSolved?.[idx];
+  const statusBadge = st === 'win'
+    ? '<span style="color:#10B981;font-family:var(--f-mono);font-weight:700;">✔ YOU CAUGHT THIS</span>'
+    : st === 'fail'
+      ? '<span style="color:#FF2E4D;font-family:var(--f-mono);font-weight:700;">✕ MISSED LAST SHIFT</span>'
+      : '<span style="color:var(--muted);font-family:var(--f-mono);">STUDY MODE</span>';
+
+  const names={1:'X-RAY HEADER',2:'LINK & PAYLOAD',3:'INTEL DIRECTORY',4:'AI / VOICE CHECK',5:'GEO-IP & AGE'};
+  const cols={1:'#00F0FF',2:'#FFB020',3:'#10B981',4:'#A855F7',5:'#38BDF8'};
+  const findingsHtml = [1,2,3,4,5].map(slot => {
+    const t = c.tools[slot];
+    return `<div class="finding-card" style="--f-col:${cols[slot]}"><div class="finding-head"><span>🔍 ${names[slot]}</span><span>EVIDENCE</span></div><div class="finding-val">${t.v}</div><div class="finding-note">${t.n}</div></div>`;
+  }).join('');
+
+  const metaHtml = c.meta.map(m => `<div><span class="k">${m.k}</span>${m.h}</div>`).join('');
+  document.getElementById('review-body').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+      <div style="font-family:var(--f-disp);font-size:0.95rem;color:${c.col};font-weight:800;">${c.slate} — VERDICT: ${c.ans.toUpperCase()}</div>
+      ${statusBadge}
+    </div>
+    <div class="doc-meta">${metaHtml}</div>
+    <div class="doc-content ${c.isSms?'sms-style':''}" style="margin-bottom:12px;">${c.body}</div>
+    <div style="background:rgba(0,240,255,0.08);border:1px solid rgba(0,240,255,0.3);border-radius:10px;padding:12px;margin-bottom:12px;font-size:0.9rem;color:#EFF6FF;">
+      <strong>DIRECTOR VANCE DEBRIEF:</strong> ${c.win}
+    </div>
+    <div class="evidence-locker">${findingsHtml}</div>
+  `;
 }
 
 function openLeaderboardScreen() {
@@ -1084,7 +1279,8 @@ function beginClockLoop(prior=0){
 
 function startShift(){
   initAudio(); clearTimers(); localStorage.removeItem(SAVE_RUN_KEY);
-  run={idx:0,vault:50000,energy:100,streak:0,maxMult:1,correct:0,bonusWins:0,hints:2,startTime:0,elapsed:0,active:true,solved:{},usedTools:{},clockT:null,bossT:null,intT:null,bonusT:null,intActive:false,bonusDone:false};
+  lastScoreSubmitted = false;
+  run={idx:0,vault:50000,energy:100,streak:0,maxMult:1,correct:0,bonusWins:0,hints:2,startTime:0,elapsed:0,active:true,solved:{},usedTools:{},clues:{},clockT:null,bossT:null,intT:null,bonusT:null,intActive:false,bonusDone:false};
   showScreen('screen-play', false); beginClockLoop(0); loadCase(0);
 }
 
@@ -1092,7 +1288,8 @@ function resumeSavedShift(){
   const s=JSON.parse(localStorage.getItem(SAVE_RUN_KEY)||'null');
   if(!s) return startShift();
   initAudio(); clearTimers();
-  run={...s, active:true, clockT:null, bossT:null, intT:null, bonusT:null, intActive:false, bonusDone:false};
+  lastScoreSubmitted = false;
+  run={clues:{}, ...s, active:true, clockT:null, bossT:null, intT:null, bonusT:null, intActive:false, bonusDone:false};
   showScreen('screen-play', false); beginClockLoop(s.elapsed||0); loadCase(s.idx||0);
 }
 
@@ -1125,7 +1322,7 @@ function loadCase(index){
   document.getElementById('doc-body').innerHTML=`
     <div class="contact-row">
       <div class="av sm" id="case-contact-av" style="--p-col:${c.col}"></div>
-      <div><div style="font-family:var(--f-disp);font-size:0.8rem;font-weight:800;">${c.contact.n}</div><div style="font-family:var(--f-mono);font-size:0.68rem;color:${c.col};">${c.contact.r}</div></div>
+      <div><div style="font-family:var(--f-disp);font-size:0.84rem;font-weight:800;">${c.contact.n}</div><div style="font-family:var(--f-mono);font-size:0.7rem;color:${c.col};">${c.contact.r}</div></div>
       <span class="channel-pill">${c.ch}</span>
     </div>
     <div class="doc-meta">${metaHtml}</div>
@@ -1134,7 +1331,7 @@ function loadCase(index){
   `;
   applyAvatar(document.getElementById('case-contact-av'), c.contact.p);
 
-  run.usedTools[index].forEach(slot=>appendFinding(c,slot));
+  run.usedTools[index].forEach(slot=>appendFinding(c,slot,false));
   updateSteps(run.usedTools[index].length?3:1);
   setComms('DIRECTOR MARCUS VANCE // LEAD HANDLER',isSolved?'Case resolved — use ◀ PREV / NEXT ▶ to move to an open case.':c.intro,false);
   setOrbState(c.isBoss?'crimson':'cyan', `Case 0${index+1} Tip: ${c.hint}`);
@@ -1154,13 +1351,26 @@ function loadCase(index){
   } else bw.classList.remove('active');
 }
 
-function appendFinding(c,slot){
+function appendFinding(c,slot,isNew=true){
   const names={1:'X-RAY HEADER',2:'LINK & PAYLOAD',3:'INTEL DIRECTORY',4:'AI / VOICE CHECK',5:'GEO-IP & AGE'};
   const cols={1:'#00F0FF',2:'#FFB020',3:'#10B981',4:'#A855F7',5:'#38BDF8'};
-  const t=c.tools[slot], card=document.createElement('div');
+  const t=c.tools[slot], locker=document.getElementById('evidence-locker');
+  const card=document.createElement('div');
   card.className='finding-card'; card.style.setProperty('--f-col',cols[slot]);
   card.innerHTML=`<div class="finding-head"><span>🔍 ${names[slot]}</span><span>LOGGED</span></div><div class="finding-val">${t.v}</div><div class="finding-note">${t.n}</div>`;
-  document.getElementById('evidence-locker').appendChild(card);
+  locker.appendChild(card);
+
+  if (c.clueSlot === slot && c.clueText) {
+    if (!run.clues[run.idx] && isNew) {
+      run.clues[run.idx] = true;
+      SFX.core(); triggerFxFlash('amber');
+      showComic('NULL CLUE FOUND', `${Object.keys(run.clues).length} / 5 SYNDICATE FRAGMENTS`);
+    }
+    const clueCard = document.createElement('div');
+    clueCard.className = 'finding-card clue-card';
+    clueCard.innerHTML = `<div class="finding-head" style="color:#FF8FA1;"><span>🕵️ HIDDEN NULL SYNDICATE CLUE</span><span>LOGGED</span></div><div class="finding-note" style="color:#FFF;">${c.clueText}</div>`;
+    locker.appendChild(clueCard);
+  }
 }
 
 function updateHUD(){
@@ -1170,6 +1380,7 @@ function updateHUD(){
   const mult=run.streak>=4?7:run.streak>=3?5:run.streak>=2?3:1;
   run.maxMult=Math.max(run.maxMult,mult);
   document.getElementById('hud-mult').textContent=mult+'x'+(mult>=5?' OVERDRIVE':'');
+  document.getElementById('hud-clues').textContent=`${Object.keys(run.clues||{}).length} / 5`;
   if(mult>=5) setOrbState('amber',`OVERDRIVE ${mult}x ACTIVE! Keep your streak clean.`);
 
   const paidHints = getAvailablePaidHints();
@@ -1193,9 +1404,9 @@ function fireScanner(slot){
   const costs={1:15,2:20,3:25,4:15,5:15}, used=run.usedTools[run.idx];
   if(used.includes(slot)||(!profile.proActive && run.energy<costs[slot])) return;
   if(!profile.proActive) run.energy=Math.max(0,run.energy-costs[slot]);
-  used.push(slot); SFX.scan();
+  used.push(slot); SFX.scan(); triggerFxFlash('cyan');
   const beam=document.getElementById('scan-beam'); beam.classList.remove('firing'); void beam.offsetWidth; beam.classList.add('firing');
-  appendFinding(CASES[run.idx],slot);
+  appendFinding(CASES[run.idx],slot,true);
   updateSteps(used.length>=2?3:2);
   persistShiftState(); updateHUD();
 }
@@ -1218,7 +1429,8 @@ function useHint(){
 }
 
 function triggerInterrupt(){
-  run.intActive=true; SFX.alert(); setOrbState('crimson','NULL IS SCRAMBLING YOUR RIG! Press E or click ISOLATE SIGNAL!');
+  run.intActive=true; SFX.alert(); triggerFxFlash('crimson');
+  setOrbState('crimson','NULL IS SCRAMBLING YOUR RIG! Press E or click ISOLATE SIGNAL!');
   applyAvatar(document.getElementById('null-interrupt-avatar'),'nullOps');
   const ov=document.getElementById('interrupt-overlay'); ov.classList.add('active');
   let rem=4.5;
@@ -1227,7 +1439,7 @@ function triggerInterrupt(){
     if(rem<=0){
       clearInterval(run.intT); run.intActive=false; ov.classList.remove('active');
       if(!profile.proActive) run.energy=Math.max(0,run.energy-15);
-      SFX.fail();
+      SFX.fail(); triggerFxFlash('crimson');
       document.getElementById('evidence-shell').classList.add('shake'); setTimeout(()=>document.getElementById('evidence-shell').classList.remove('shake'),360);
       setComms('NULL // SYNDICATE','Too slow. Siphoned 15% from your Rig Core.',true); updateHUD();
     }
@@ -1237,7 +1449,7 @@ function counterInterrupt(){
   if(!run.intActive) return;
   clearInterval(run.intT); run.intActive=false;
   document.getElementById('interrupt-overlay').classList.remove('active');
-  run.energy=Math.min(100,run.energy+15); SFX.win(4);
+  run.energy=Math.min(100,run.energy+15); SFX.win(4); triggerFxFlash('emerald');
   showComic('COUNTER-MEASURE','NULL ISOLATED • +15% RIG POWER');
   setOrbState('cyan','Ghost Proxy neutralized! Continue your scan.'); updateHUD();
 }
@@ -1251,13 +1463,15 @@ function submitVerdict(choice){
   const st=document.getElementById('verdict-stamp'), dl=document.getElementById('verdict-delta');
   if(ok){
     run.correct++; run.streak++; run.energy=Math.min(100,run.energy+30);
-    SFX.win(run.streak); st.className='stamp-banner'; st.textContent=c.ans==='scam'?'BREACH BLOCKED':'SIGNAL VERIFIED';
+    SFX.win(run.streak); triggerFxFlash(run.streak>=3?'amber':'emerald');
+    st.className='stamp-banner'; st.textContent=c.ans==='scam'?'BREACH BLOCKED':'SIGNAL VERIFIED';
     dl.style.color='#10B981'; dl.textContent=`$${c.stakes.toLocaleString()} PROTECTED • +30% RIG • +20% SIGNAL CORE`;
     document.getElementById('verdict-explain').textContent=c.win;
     chargeCore('signal',20);
   } else {
     run.streak=0; run.vault=Math.max(0,run.vault-c.stakes); run.energy=Math.min(100,run.energy+25);
-    SFX.fail(); st.className='stamp-banner fail'; st.textContent=choice==='timeout'?'LOCKDOWN BREACHED':'VAULT COMPROMISED';
+    SFX.fail(); triggerFxFlash('crimson');
+    st.className='stamp-banner fail'; st.textContent=choice==='timeout'?'LOCKDOWN BREACHED':'VAULT COMPROMISED';
     dl.style.color='#FF2E4D'; dl.textContent=`-$${c.stakes.toLocaleString()} DRAINED`;
     document.getElementById('verdict-explain').textContent=c.fail;
   }
@@ -1296,9 +1510,10 @@ function finishBonus(won,msg,coreId,amt){
   const el=document.getElementById('bonus-result');
   if(won){
     run.bonusWins++; run.vault=Math.min(62500,run.vault+2500); run.energy=Math.min(100,run.energy+25);
-    SFX.win(5); el.style.color='#10B981'; el.textContent=`✔ ${msg} (+$2,500 VAULT • +${amt}% ${coreId.toUpperCase()} CORE)`;
+    SFX.win(5); triggerFxFlash('emerald');
+    el.style.color='#10B981'; el.textContent=`✔ ${msg} (+$2,500 VAULT • +${amt}% ${coreId.toUpperCase()} CORE)`;
     chargeCore(coreId,amt);
-  } else { SFX.fail(); el.style.color='#FF2E4D'; el.textContent='✕ '+msg; }
+  } else { SFX.fail(); triggerFxFlash('crimson'); el.style.color='#FF2E4D'; el.textContent='✕ '+msg; }
   persistShiftState(); updateHUD();
   const btn=document.getElementById('bonus-continue-btn');
   const nextOpen=CASES.findIndex((_,i)=>!run.solved[i]);
@@ -1412,40 +1627,56 @@ function bWave(arena){
 
 function finishShift(){
   clearTimers(); run.active=false; localStorage.removeItem(SAVE_RUN_KEY);
+  const clueCount = Object.keys(run.clues || {}).length;
   const grade=run.correct===5&&run.bonusWins>=4?'S+':run.correct===5?'S':run.correct===4?'A':run.correct===3?'B':'C';
-  const xp=Math.round(run.correct*90+run.bonusWins*75+run.vault/500+run.maxMult*20);
-  profile.xp+=xp; profile.streak=Math.max(1,profile.streak+1); profile.bestVault=Math.max(profile.bestVault,run.vault); saveProfile();
+  const xp=Math.round(run.correct*90+run.bonusWins*75+run.vault/500+run.maxMult*20+(clueCount===5?250:0));
+  profile.xp+=xp; profile.streak=Math.max(1,profile.streak+1); profile.bestVault=Math.max(profile.bestVault,run.vault);
+  profile.lastSolved = { ...run.solved };
+  saveProfile();
+
   applyAvatar(document.getElementById('res-vance-avatar'),'vance');
   document.getElementById('res-grade').textContent=grade;
   document.getElementById('res-vault').textContent='$'+run.vault.toLocaleString();
   document.getElementById('res-acc').textContent=`${run.correct}/5 • ${run.bonusWins}/5`;
   document.getElementById('res-time').textContent=run.elapsed.toFixed(1)+'s';
-  document.getElementById('res-xp').textContent='+'+xp+' XP';
+  document.getElementById('res-xp').textContent=`+${xp} XP • ${clueCount}/5`;
   document.getElementById('res-null-taunt').textContent=run.correct===5?'NULL: "Clean sweep. Midnight shift escalates."':'NULL: "Left a crack in the vault. Rematch at midnight."';
+  document.getElementById('syndicate-reveal').classList.toggle('unlocked', clueCount === 5);
+
   renderCores('res-cores-grid');
   const badges=[];
+  if(clueCount===5) badges.push('🕵️ SYNDICATE HUNTER (5/5 CLUES)');
   if(['signal','logic','strategy'].every(k=>(profile.cores[k]||0)>=100)) badges.push('💎 TRI-CORE IGNITED');
   if(run.correct===5) badges.push('🛡 ZERO-BREACH SWEEP');
   if(run.bonusWins===5) badges.push('🧠 5/5 DR. MAYA COGNITIVE');
   if(!badges.length) badges.push('🎯 ACTIVE OPERATIVE');
   document.getElementById('res-badges').innerHTML=badges.map(b=>`<span class="badge-chip">${b}</span>`).join('');
   if (profile.tag) document.getElementById('op-tag').value = profile.tag;
-  renderLB(profile.tag||'YOU_GUEST',grade);
   loadLiveLeaderboard(grade);
-  setOrbState('cyan','Operation complete! Lock your score or open the Full Leaderboard.');
+  setOrbState('cyan','Operation complete! Download your PNG Scorecard or review answers.');
   showScreen('screen-results', false);
 }
 
-function renderLB(tag,grade,liveRows=null){
+function renderLB(tag, grade, liveRows=null, alreadyInServer=false){
   const safeTag = sanitizeTag(tag) || 'YOU_GUEST';
   const baseRows = Array.isArray(liveRows) && liveRows.length
     ? liveRows
     : [{t:'JASIRI_DOMAIN',g:'S+',v:62500,tm:68.4},{t:'VANCE_ACTUAL',g:'S+',v:60000,tm:74.1},{t:'CIPHER_RDU',g:'S',v:55000,tm:82.2}];
-  const rows=[...baseRows,{t:safeTag,g:grade,v:run.vault,tm:Number(run.elapsed.toFixed(1)),me:true}].sort((a,b)=>(b.v-a.v)||(a.tm-b.tm));
+
+  let rows = baseRows.map(r => ({ ...r }));
+  if (!alreadyInServer) {
+    rows.push({ t:safeTag, g:grade, v:run.vault, tm:Number(run.elapsed.toFixed(1)), me:true });
+  } else {
+    let marked = false;
+    rows.forEach(r => {
+      if (!marked && r.t === safeTag && Number(r.v) === run.vault) { r.me = true; marked = true; }
+    });
+  }
+  rows.sort((a,b)=>(Number(b.v||0)-Number(a.v||0))||(Number(a.tm||0)-Number(b.tm||0)));
   const tbody=document.getElementById('lb-body'); tbody.innerHTML='';
-  rows.forEach((r,i)=>{
+  rows.slice(0, 10).forEach((r,i)=>{
     const tr=document.createElement('tr'); if(r.me) tr.className='me';
-    ['#'+(i+1), r.t, r.g, '$'+Number(r.v||0).toLocaleString(), Number(r.tm||0).toFixed(1)+'s'].forEach(val=>{
+    ['#'+(i+1), String(r.t||'ANON'), String(r.g||'T1'), '$'+Number(r.v||0).toLocaleString(), Number(r.tm||0).toFixed(1)+'s'].forEach(val=>{
       const td=document.createElement('td'); td.textContent=val; tr.appendChild(td);
     });
     tbody.appendChild(tr);
@@ -1453,13 +1684,13 @@ function renderLB(tag,grade,liveRows=null){
 }
 
 async function loadLiveLeaderboard(grade){
-  if(!API_ENDPOINT) return;
+  if(!API_ENDPOINT) { renderLB(profile.tag||'YOU_GUEST', grade, null, false); return; }
   try {
     const res = await fetch(API_ENDPOINT+'/leaderboard');
-    if(!res.ok) return;
+    if(!res.ok) { renderLB(profile.tag||'YOU_GUEST', grade, null, false); return; }
     const rows = await res.json();
-    renderLB(profile.tag||'YOU_GUEST', grade, rows);
-  } catch(_){}
+    renderLB(profile.tag||'YOU_GUEST', grade, rows, lastScoreSubmitted);
+  } catch(_){ renderLB(profile.tag||'YOU_GUEST', grade, null, false); }
 }
 
 async function claimLeaderboard(){
@@ -1467,21 +1698,87 @@ async function claimLeaderboard(){
   const consent=document.getElementById('age-consent').checked, msg=document.getElementById('funnel-msg');
   if(!consent){ msg.style.color='#FFB020'; msg.textContent='Please agree to the Terms of Service & Privacy Policy.'; return; }
   if(!t||t.length<2){ msg.style.color='#FFB020'; msg.textContent='Enter a valid Operator Tag (2–16 letters/numbers).'; return; }
+  if(lastScoreSubmitted){ msg.style.color='#10B981'; msg.textContent=`✔ ALREADY LOCKED FOR THIS SHIFT AS ${t}.`; return; }
+
   profile.tag=t; if(e && e.includes('@')) profile.email=e; saveProfile(); SFX.win(5);
   const grade=document.getElementById('res-grade').textContent;
-  renderLB(t,grade);
+  lastScoreSubmitted = true;
+
   if(API_ENDPOINT){
     try {
       const res = await fetch(API_ENDPOINT+'/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tag:t,grade,vault:run.vault,time:Number(run.elapsed.toFixed(1))})});
       const data = await res.json().catch(()=>null);
-      if(res.ok && data && Array.isArray(data.top10)) renderLB(t,grade,data.top10);
-    } catch(_){}
+      if(res.ok && data && Array.isArray(data.top10)) {
+        renderLB(t, grade, data.top10, true);
+      } else {
+        renderLB(t, grade, null, false);
+      }
+    } catch(_){ renderLB(t, grade, null, false); }
   }
   msg.style.color='#10B981'; msg.textContent=`✔ SCORE LOCKED AS ${t}!`;
 }
 
+function downloadScorecardPNG() {
+  const cv = document.getElementById('scorecard-cv'), ctx = cv.getContext('2d');
+  const tag = sanitizeTag(document.getElementById('op-tag').value || profile.tag) || 'OPERATOR';
+  const grade = document.getElementById('res-grade').textContent;
+  const clues = Object.keys(run.clues || {}).length;
+
+  ctx.fillStyle = '#060A11'; ctx.fillRect(0, 0, 1200, 675);
+  ctx.strokeStyle = '#00F0FF'; ctx.lineWidth = 4; ctx.strokeRect(20, 20, 1160, 635);
+  drawOfficialSigil(ctx, 110, 105, 56, '#00F0FF', '#FFB020', 1);
+
+  ctx.fillStyle = '#FFB020'; ctx.font = '700 20px "JetBrains Mono", monospace';
+  ctx.fillText('OFFICIAL OPERATION SCORECARD // SIGNAL OVER STATIC MEDIA', 190, 82);
+  ctx.fillStyle = '#FFFFFF'; ctx.font = '900 46px Orbitron, sans-serif';
+  ctx.fillText('SIGNAL ZERO', 190, 134);
+
+  ctx.fillStyle = '#00F0FF'; ctx.font = '700 24px "JetBrains Mono", monospace';
+  ctx.fillText(`OPERATOR: ${tag}   |   RANK: ${getRank(profile.xp)}`, 60, 210);
+
+  ctx.fillStyle = '#0D1726'; ctx.fillRect(960, 60, 180, 140);
+  ctx.strokeStyle = '#00F0FF'; ctx.lineWidth = 3; ctx.strokeRect(960, 60, 180, 140);
+  ctx.fillStyle = '#7A8CA5'; ctx.font = '700 16px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+  ctx.fillText('FINAL GRADE', 1050, 95);
+  ctx.fillStyle = '#00F0FF'; ctx.font = '900 68px Orbitron, sans-serif';
+  ctx.fillText(grade, 1050, 172); ctx.textAlign = 'left';
+
+  const stats = [
+    ['VAULT SAVED', '$' + run.vault.toLocaleString(), '#10B981'],
+    ['CASES / COGNITIVE', `${run.correct}/5  •  ${run.bonusWins}/5`, '#FFFFFF'],
+    ['CLEAR TIME', run.elapsed.toFixed(1) + 's', '#FFB020'],
+    ['NULL CLUES', `${clues} / 5`, '#FF2E4D']
+  ];
+  stats.forEach((s, i) => {
+    const x = 60 + i * 275;
+    ctx.fillStyle = '#0D1726'; ctx.fillRect(x, 240, 255, 100);
+    ctx.strokeStyle = 'rgba(220,230,242,0.2)'; ctx.lineWidth = 1.5; ctx.strokeRect(x, 240, 255, 100);
+    ctx.fillStyle = '#7A8CA5'; ctx.font = '700 15px "JetBrains Mono", monospace'; ctx.fillText(s[0], x + 18, 274);
+    ctx.fillStyle = s[2]; ctx.font = '800 28px Orbitron, sans-serif'; ctx.fillText(s[1], x + 18, 318);
+  });
+
+  ctx.fillStyle = '#DCE6F2'; ctx.font = '700 18px "JetBrains Mono", monospace';
+  ctx.fillText('CASE-BY-CASE FORENSIC BREAKDOWN:', 60, 392);
+  CASES.forEach((c, i) => {
+    const y = 428 + i * 38;
+    const won = run.solved[i] === 'win';
+    ctx.fillStyle = won ? '#10B981' : '#FF2E4D';
+    ctx.font = '700 18px "JetBrains Mono", monospace';
+    ctx.fillText(won ? '✔ CLEARED' : '✕ BREACHED', 60, y);
+    ctx.fillStyle = '#E2ECF8';
+    ctx.fillText(`${c.slate}  (${c.ans.toUpperCase()})`, 210, y);
+  });
+
+  ctx.fillStyle = '#7A8CA5'; ctx.font = '600 16px "JetBrains Mono", monospace';
+  ctx.fillText('PLAY DAILY AT: https://signal-zero-game.nowjrock.workers.dev/', 60, 632);
+
+  dlCanvas('scorecard-cv', `signal-zero-scorecard-${tag.toLowerCase()}.png`);
+  document.getElementById('share-toast').textContent = '✔ OFFICIAL PNG SCORECARD DOWNLOADED!';
+}
+
 function copyChallenge(){
-  const txt=`SIGNAL ZERO // Grade: ${document.getElementById('res-grade').textContent} | Vault: $${run.vault.toLocaleString()} | Cases: ${run.correct}/5 | Cognitive: ${run.bonusWins}/5`;
+  const clues = Object.keys(run.clues || {}).length;
+  const txt=`SIGNAL ZERO // Grade: ${document.getElementById('res-grade').textContent} | Vault: $${run.vault.toLocaleString()} | Cases: ${run.correct}/5 | Cognitive: ${run.bonusWins}/5 | NULL Clues: ${clues}/5 — https://signal-zero-game.nowjrock.workers.dev/`;
   navigator.clipboard?.writeText(txt).then(()=>document.getElementById('share-toast').textContent='✔ CHALLENGE CARD COPIED!');
 }
 
@@ -1521,6 +1818,8 @@ loadDailyCases();
 
 if (window.location.hash === '#leaderboard') {
   openLeaderboardScreen();
+} else if (window.location.hash === '#review') {
+  openReviewScreen(0);
 }
 </script>
 </body>
