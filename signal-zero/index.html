@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://signal-zero-api.nowjrock.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self';" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
-<title>SIGNAL ZERO // Cyber Forensics Command</title>
+<title>SIGNAL ZERO // 6-Tier Cyber Forensics Command</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
@@ -20,6 +20,8 @@
   }
   body.skin-amber { --accent:#FFB020; --glow:rgba(255,176,32,0.34); }
   body.skin-overdrive { --accent:#00FFAA; --glow:rgba(0,255,170,0.34); }
+  body.skin-crimson { --accent:#FF2E4D; --glow:rgba(255,46,77,0.38); }
+  body.skin-gold { --accent:#FACC15; --glow:rgba(250,204,21,0.42); }
   * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
   html,body { height:100%; background:var(--bg); color:var(--text); font-family:var(--f-ui); overflow-x:hidden; }
   body { display:flex; flex-direction:column; min-height:100dvh; padding-bottom:44px; position:relative; }
@@ -55,7 +57,8 @@
   @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
 
   .av { width:58px; height:58px; border-radius:12px; flex-shrink:0; overflow:hidden; border:2px solid var(--p-col,var(--cyan)); background:#08101C; box-shadow:0 0 16px color-mix(in srgb,var(--p-col,var(--cyan)) 45%,transparent); background-repeat:no-repeat; }
-  .av.lg { width:76px; height:76px; border-radius:14px; }
+  .av.lg { width:78px; height:78px; border-radius:14px; }
+  .av.xl { width:92px; height:92px; border-radius:16px; }
   .av.sm { width:56px; height:56px; border-radius:11px; }
   .av svg { width:100%; height:100%; display:block; }
 
@@ -63,30 +66,43 @@
   .hero-kicker { font-family:var(--f-mono); font-size:0.72rem; letter-spacing:0.18em; color:var(--amber); margin-bottom:5px; }
   .hero-title { font-family:var(--f-disp); font-weight:900; font-size:clamp(1.9rem,5vw,2.8rem); letter-spacing:0.14em; margin-bottom:6px; }
   .hero-title span { color:var(--accent); }
-  .hero-sub { max-width:680px; margin:0 auto 14px; color:#B4C5DC; font-size:0.94rem; line-height:1.55; }
+  .hero-sub { max-width:720px; margin:0 auto 14px; color:#B4C5DC; font-size:0.94rem; line-height:1.55; }
 
-  .cast-poster-wrap { display:none; max-width:880px; margin:0 auto 14px; border-radius:12px; overflow:hidden; border:1px solid rgba(0,240,255,0.4); box-shadow:0 0 30px rgba(0,240,255,0.2); }
+  .cast-poster-wrap { display:none; max-width:920px; margin:0 auto 14px; border-radius:12px; overflow:hidden; border:1px solid rgba(0,240,255,0.4); box-shadow:0 0 30px rgba(0,240,255,0.2); }
   .cast-poster-wrap img { width:100%; max-height:240px; object-fit:cover; object-position:center 22%; display:block; }
 
-  .cast-strip { display:grid; grid-template-columns:repeat(6,1fr); gap:10px; max-width:880px; margin:0 auto 16px; }
+  .cast-strip { display:grid; grid-template-columns:repeat(6,1fr); gap:10px; max-width:920px; margin:0 auto 16px; }
   .cast-card { background:linear-gradient(180deg,rgba(18,28,48,0.9),rgba(7,11,18,0.94)); border:1px solid color-mix(in srgb,var(--p-col) 50%,transparent); border-radius:12px; padding:10px 6px; display:flex; flex-direction:column; align-items:center; gap:5px; cursor:pointer; transition:transform .16s ease, box-shadow .16s ease; }
   .cast-card:hover { transform:translateY(-3px); box-shadow:0 0 22px color-mix(in srgb,var(--p-col) 45%,transparent); border-color:var(--p-col); }
   .cast-name { font-family:var(--f-disp); font-size:0.64rem; font-weight:800; color:#FFF; }
   .cast-role { font-family:var(--f-mono); font-size:0.58rem; color:var(--p-col); }
   .cast-tap { font-family:var(--f-mono); font-size:0.54rem; color:var(--muted); margin-top:2px; }
 
-  .stat-strip { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; max-width:880px; margin:0 auto 14px; }
+  .stat-strip { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; max-width:920px; margin:0 auto 14px; }
   .stat-box { background:rgba(7,11,18,0.78); border:1px solid rgba(220,230,242,0.14); border-radius:10px; padding:9px 8px; }
-  .stat-box.vault-box { border-color:rgba(34,197,94,0.4); background:linear-gradient(180deg,rgba(34,197,94,0.1),rgba(7,11,18,0.86)); }
-  .stat-lbl { font-family:var(--f-mono); font-size:0.62rem; color:var(--muted); letter-spacing:0.1em; }
-  .stat-val { font-family:var(--f-disp); font-size:0.95rem; font-weight:700; margin-top:3px; }
+  .stat-box.vault-box { border-color:rgba(34,197,94,0.45); background:linear-gradient(180deg,rgba(34,197,94,0.12),rgba(7,11,18,0.86)); }
+  .stat-lbl { font-family:var(--f-mono); font-size:0.6rem; color:var(--muted); letter-spacing:0.09em; }
+  .stat-val { font-family:var(--f-disp); font-size:0.9rem; font-weight:700; margin-top:3px; }
   .stat-val.cyan { color:var(--accent); } .stat-val.amber { color:var(--amber); }
 
-  .cores-section { max-width:880px; margin:0 auto 16px; text-align:left; background:rgba(7,11,18,0.78); border:1px solid rgba(220,230,242,0.15); border-radius:12px; padding:12px; }
+  /* 6-TIER LEVEL SELECTOR */
+  .tiers-section { max-width:920px; margin:0 auto 16px; text-align:left; background:rgba(7,11,18,0.82); border:1px solid rgba(0,240,255,0.22); border-radius:12px; padding:13px; }
+  .tiers-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; }
+  .tier-card { background:rgba(16,24,39,0.88); border:1.5px solid rgba(220,230,242,0.16); border-radius:10px; padding:10px 7px; text-align:center; cursor:pointer; transition:transform .15s, border-color .15s, box-shadow .15s; position:relative; }
+  .tier-card:hover:not(.locked) { transform:translateY(-2px); border-color:var(--t-col); box-shadow:0 0 18px color-mix(in srgb,var(--t-col) 40%,transparent); }
+  .tier-card.selected { border-color:var(--t-col); background:color-mix(in srgb,var(--t-col) 18%,#0B1320); box-shadow:0 0 20px color-mix(in srgb,var(--t-col) 45%,transparent); }
+  .tier-card.locked { opacity:0.52; border-style:dashed; cursor:not-allowed; }
+  .tier-num { font-family:var(--f-mono); font-size:0.6rem; color:var(--t-col); font-weight:700; }
+  .tier-name { font-family:var(--f-disp); font-size:0.66rem; font-weight:800; color:#FFF; margin:3px 0; }
+  .tier-sub { font-family:var(--f-mono); font-size:0.56rem; color:var(--muted); }
+  .tier-badge { font-family:var(--f-mono); font-size:0.56rem; font-weight:700; margin-top:5px; padding:2px 5px; border-radius:4px; display:inline-block; background:rgba(255,255,255,0.08); color:#DCE6F2; }
+  .tier-card.cleared .tier-badge { background:rgba(16,185,129,0.2); color:#4ADE80; }
+
+  .cores-section { max-width:920px; margin:0 auto 16px; text-align:left; background:rgba(7,11,18,0.78); border:1px solid rgba(220,230,242,0.15); border-radius:12px; padding:12px; }
   .cores-head { display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; font-family:var(--f-disp); font-size:0.7rem; letter-spacing:0.12em; color:var(--muted); margin-bottom:9px; }
   .cores-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; }
-  .core-socket { background:rgba(16,24,39,0.86); border:1px solid rgba(220,230,242,0.14); border-radius:10px; padding:8px 5px; text-align:center; }
-  .core-socket.locked { opacity:0.48; border-style:dashed; }
+  .core-socket { background:rgba(16,24,39,0.86); border:1px solid rgba(220,230,242,0.16); border-radius:10px; padding:8px 5px; text-align:center; cursor:pointer; transition:transform .15s, border-color .15s; }
+  .core-socket:hover { transform:translateY(-2px); border-color:var(--c-col); }
   .core-socket.ignited { border-color:var(--c-col); box-shadow:0 0 16px color-mix(in srgb,var(--c-col) 45%,transparent); background:color-mix(in srgb,var(--c-col) 15%,#0B1320); }
   .core-gem { width:26px; height:26px; margin:0 auto 5px; border-radius:6px; transform:rotate(45deg); border:2px solid var(--c-col); background:#070B12; display:flex; align-items:center; justify-content:center; }
   .core-socket.ignited .core-gem { background:var(--c-col); }
@@ -95,6 +111,8 @@
   .core-pct { font-family:var(--f-mono); font-size:0.62rem; color:var(--muted); }
   .core-bar { height:4px; background:#070B12; border-radius:3px; margin-top:4px; overflow:hidden; }
   .core-fill { height:100%; background:var(--c-col); transition:width .3s ease; }
+
+  .sponsor-bar { max-width:920px; margin:14px auto 0; padding:10px 14px; border-radius:10px; background:linear-gradient(90deg,rgba(168,85,247,0.14),rgba(0,240,255,0.1)); border:1px solid rgba(168,85,247,0.35); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; text-align:left; }
 
   .cta-row { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:12px; }
   .btn-primary { background:linear-gradient(135deg,var(--accent),#0099CC); color:#04101A; border:none; border-radius:8px; font-family:var(--f-disp); font-weight:800; font-size:0.84rem; letter-spacing:0.1em; padding:13px 22px; cursor:pointer; box-shadow:0 0 24px var(--glow); }
@@ -183,6 +201,14 @@
   .btn-lockdown { background:linear-gradient(135deg,#FF2E4D,#B8142E); color:#FFF; border:none; border-radius:8px; padding:12px; font-family:var(--f-disp); font-weight:800; font-size:0.82rem; letter-spacing:0.1em; cursor:pointer; }
   .btn-clear { background:linear-gradient(135deg,#10B981,#047857); color:#FFF; border:none; border-radius:8px; padding:12px; font-family:var(--f-disp); font-weight:800; font-size:0.82rem; letter-spacing:0.1em; cursor:pointer; }
   .btn-hint { width:100%; background:rgba(255,176,32,0.12); border:1px solid rgba(255,176,32,0.45); color:var(--amber); border-radius:7px; padding:9px; font-family:var(--f-mono); font-size:0.72rem; font-weight:700; cursor:pointer; }
+
+  /* COMIC BOOK OPERATOR DEBRIEF CARD */
+  .comic-debrief { background:radial-gradient(circle at 12% 18%,rgba(0,240,255,0.16),rgba(9,14,26,0.98) 60%); border:3px solid var(--accent); box-shadow:6px 6px 0 rgba(0,240,255,0.3); border-radius:14px; padding:16px; margin-bottom:14px; display:flex; align-items:flex-start; gap:16px; position:relative; }
+  .comic-debrief.loss { border-color:var(--crimson); box-shadow:6px 6px 0 rgba(255,46,77,0.35); background:radial-gradient(circle at 12% 18%,rgba(255,46,77,0.2),rgba(14,8,16,0.98) 60%); }
+  .comic-bubble { flex:1; background:#070B12; border:2px solid rgba(220,230,242,0.28); border-radius:12px; padding:13px 15px; position:relative; text-align:left; }
+  .comic-kicker { font-family:var(--f-disp); font-size:0.72rem; font-weight:800; letter-spacing:0.12em; color:var(--amber); margin-bottom:4px; }
+  .comic-speech { font-size:0.95rem; color:#F8FAFC; line-height:1.55; font-weight:500; }
+  .comic-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
 
   .bonus-backdrop,.modal-backdrop { display:none; position:fixed; inset:0; z-index:70; background:rgba(4,7,14,0.92); backdrop-filter:blur(10px); padding:16px; align-items:center; justify-content:center; overflow-y:auto; }
   .bonus-backdrop.open,.modal-backdrop.open { display:flex; }
@@ -278,7 +304,8 @@
   @media (max-width:860px) {
     .case-workspace,.step-guide,.funnel-row,.redeem-row,.asset-grid,.store-grid { grid-template-columns:1fr; }
     .hud-top,.stat-strip { grid-template-columns:1fr 1fr; }
-    .cast-strip,.cores-grid { grid-template-columns:repeat(3,1fr); }
+    .cast-strip,.cores-grid,.tiers-grid { grid-template-columns:repeat(3,1fr); }
+    .comic-debrief { flex-direction:column; align-items:center; text-align:center; }
   }
 </style>
 </head>
@@ -307,9 +334,9 @@
 <main class="stage">
   <section id="screen-home" class="screen active">
     <div class="hero-card">
-      <div class="hero-kicker" id="pack-kicker">DAILY SHIFT // 5 CASES • 5 NULL CLUES • 6 CORES</div>
+      <div class="hero-kicker" id="pack-kicker">6-TIER CAMPAIGN // 30 UNIQUE CASES • 6 MASTERY CORES • NULL CLUES</div>
       <h1 class="hero-title">SIGNAL <span>ZERO</span></h1>
-      <p class="hero-sub">Lead the cyber-forensics squad with <strong>Director Marcus Vance</strong>, uncover hidden <strong>NULL Syndicate Clues</strong>, and train with <strong>Dr. Maya Brooks</strong>. Tap any squad member below to read their dossier.</p>
+      <p class="hero-sub">Advance from <strong>Beginner</strong> to <strong>Mastery</strong> across 6 forensic tiers with <strong>Director Marcus Vance</strong> &amp; <strong>Dr. Maya Brooks</strong>. Tap any squad member or Mastery Core to inspect details.</p>
 
       <div class="cast-poster-wrap" id="cast-poster-wrap"><img id="cast-poster-img" alt="SIGNAL ZERO Official Cast" /></div>
       <div class="cast-strip" id="home-cast-strip"></div>
@@ -317,18 +344,24 @@
       <div class="stat-strip">
         <div class="stat-box"><div class="stat-lbl">Operator Rank</div><div class="stat-val cyan" id="home-rank">ANALYST I</div></div>
         <div class="stat-box"><div class="stat-lbl">Career XP</div><div class="stat-val" id="home-xp">0 XP</div></div>
+        <div class="stat-box"><div class="stat-lbl">💠 Crystals / 💎 Gems</div><div class="stat-val" style="color:#E9D5FF;" id="home-gems">0 💠 • 0 💎</div></div>
         <div class="stat-box"><div class="stat-lbl">Daily Streak</div><div class="stat-val amber" id="home-streak">0 DAYS</div></div>
         <div class="stat-box vault-box"><div class="stat-lbl">🪙 Best Vault</div><div class="stat-val money-val" id="home-best">$0</div></div>
       </div>
 
+      <div class="tiers-section">
+        <div class="cores-head"><span>🎯 SELECT DIFFICULTY TIER (BEGINNER → MASTERY)</span><span id="selected-tier-lbl" style="color:var(--cyan)">TIER 1: BEGINNER SELECTED</span></div>
+        <div class="tiers-grid" id="home-tiers-grid"></div>
+      </div>
+
       <div class="cores-section">
-        <div class="cores-head"><span>💎 OPERATOR MASTERY CORES</span><span id="cores-lit-count" style="color:var(--amber)">0 / 3 STAGE 1 CORES IGNITED</span></div>
+        <div class="cores-head"><span>💎 ALL 6 OPERATOR MASTERY CORES (TAP ANY CORE TO INSPECT)</span><span id="cores-lit-count" style="color:var(--amber)">0 / 6 CORES IGNITED</span></div>
         <div class="cores-grid" id="home-cores-grid"></div>
       </div>
 
       <div class="cta-row">
         <button class="btn-resume" id="btn-resume-shift" onclick="resumeSavedShift()">▶ RESUME SAVED SHIFT</button>
-        <button class="btn-primary" onclick="startShift()">▶ DEPLOY DAILY SHIFT</button>
+        <button class="btn-primary" id="btn-deploy-tier" onclick="startShift()">▶ DEPLOY TIER 1: BEGINNER</button>
         <button class="btn-secondary" onclick="openReviewScreen(0)">📁 CASE STUDY ARCHIVE</button>
         <button class="btn-secondary" onclick="openLeaderboardScreen()">🏆 LEADERBOARD</button>
         <button class="btn-b2b" onclick="bookTeamDrill()">🏢 BOOK TEAM SECURITY DRILL</button>
@@ -337,6 +370,16 @@
         <button class="pill-btn active" id="skin-default" onclick="setSkin('default')">OBSIDIAN CYAN</button>
         <button class="pill-btn" id="skin-amber" onclick="setSkin('amber')">AMBER COMMAND (150 XP)</button>
         <button class="pill-btn" id="skin-overdrive" onclick="setSkin('overdrive')">NEON OVERDRIVE (350 XP)</button>
+        <button class="pill-btn" id="skin-crimson" onclick="setSkin('crimson')">CRIMSON SYNDICATE (5 💎)</button>
+        <button class="pill-btn" id="skin-gold" onclick="setSkin('gold')">SOVEREIGN GOLD (10 💎)</button>
+      </div>
+
+      <div class="sponsor-bar">
+        <div>
+          <div style="font-family:var(--f-disp);font-size:0.68rem;color:#E9D5FF;letter-spacing:0.12em;">📡 SIGNAL OVER STATIC MEDIA // BROADCAST &amp; PARTNER SPOTLIGHT</div>
+          <div style="font-size:0.8rem;color:#B4C5DC;margin-top:2px;">Watch official cyber-briefings, podcast drops, or sponsor a daily SIGNAL ZERO shift.</div>
+        </div>
+        <button class="pill-btn pro-btn" onclick="openSafeExternal(TEAM_DRILL_URL)">▶ VISIT SOSH HUB</button>
       </div>
     </div>
   </section>
@@ -347,7 +390,7 @@
       <div class="hud-tile"><div class="hud-label">RIG ENERGY CORE</div><div class="hud-value" id="hud-energy-txt">100%</div><div class="energy-bar-bg"><div class="energy-bar-fill" id="hud-energy-bar"></div></div></div>
       <div class="hud-tile"><div class="hud-label">STREAK MULT</div><div class="hud-value" style="color:var(--amber)" id="hud-mult">1x</div></div>
       <div class="hud-tile"><div class="hud-label">NULL CLUES</div><div class="hud-value" style="color:var(--crimson)" id="hud-clues">0 / 5</div></div>
-      <div class="hud-tile"><div class="hud-label">SHIFT CLOCK</div><div class="hud-value" id="hud-case-clock">0/5 • 0.0s</div></div>
+      <div class="hud-tile"><div class="hud-label" id="hud-tier-lbl">TIER 1 • CLOCK</div><div class="hud-value" id="hud-case-clock">0/5 • 0.0s</div></div>
     </div>
 
     <div class="step-guide">
@@ -428,27 +471,39 @@
   <section id="screen-results" class="screen">
     <div class="dossier-card">
       <div class="dossier-head">
-        <div style="display:flex;align-items:center;gap:14px;">
-          <div class="av lg" id="res-vance-avatar" style="--p-col:#00F0FF"></div>
-          <div>
-            <div class="hero-kicker" style="text-align:left;margin-bottom:3px;">SHIFT COMPLETE // CLASSIFIED DOSSIER</div>
-            <h2 style="font-family:var(--f-disp);font-size:1.35rem;letter-spacing:0.1em;">OPERATION DEBRIEF</h2>
-            <p id="res-null-taunt" style="font-size:0.82rem;color:#FF8FA1;margin-top:4px;font-family:var(--f-mono);"></p>
-          </div>
+        <div>
+          <div class="hero-kicker" style="text-align:left;margin-bottom:3px;" id="res-tier-kicker">TIER 1 COMPLETE // CLASSIFIED DOSSIER</div>
+          <h2 style="font-family:var(--f-disp);font-size:1.35rem;letter-spacing:0.1em;">OPERATION DEBRIEF &amp; COMIC BRIEFING</h2>
         </div>
         <div class="grade-circle" id="res-grade">S</div>
+      </div>
+
+      <!-- INTERACTIVE COMIC-BOOK OPERATOR CARD -->
+      <div class="comic-debrief" id="comic-debrief">
+        <div class="av xl" id="res-vance-avatar" style="--p-col:#00F0FF"></div>
+        <div class="comic-bubble">
+          <div class="comic-kicker" id="comic-speaker-lbl">DIRECTOR MARCUS VANCE // AFTER-ACTION BRIEF</div>
+          <div class="comic-speech" id="comic-speech-txt"></div>
+          <div class="comic-actions">
+            <button class="pill-btn hub-btn" onclick="cycleOperatorPrompt()">💬 ASK OPERATOR FOR TACTICAL TIP</button>
+            <button class="pill-btn" onclick="scrollToScoreboard()">🏆 JUMP TO SCOREBOARD</button>
+            <button class="pill-btn" onclick="openReviewScreen(0)">📁 INSPECT ANSWERS</button>
+            <button class="pill-btn pro-btn" id="btn-next-tier" style="display:none;" onclick="deployNextTier()">⚡ ADVANCE TO NEXT TIER ▶</button>
+          </div>
+        </div>
       </div>
 
       <div class="stat-strip" style="max-width:none;">
         <div class="stat-box vault-box"><div class="stat-lbl">🪙 Vault Saved</div><div class="stat-val money-val" id="res-vault">$50,000</div></div>
         <div class="stat-box"><div class="stat-lbl">Cases / Bonus</div><div class="stat-val" id="res-acc">5/5 • 5/5</div></div>
         <div class="stat-box"><div class="stat-lbl">Clear Time</div><div class="stat-val amber" id="res-time">40.0s</div></div>
+        <div class="stat-box"><div class="stat-lbl">💠 Crystals / 💎 Gems</div><div class="stat-val" style="color:#E9D5FF;" id="res-gems-earned">+5 💠 • +1 💎</div></div>
         <div class="stat-box"><div class="stat-lbl">XP / Clues</div><div class="stat-val" id="res-xp">+720 XP</div></div>
       </div>
 
       <div class="syndicate-reveal" id="syndicate-reveal">
         <div style="font-family:var(--f-disp);font-size:0.78rem;color:var(--crimson);letter-spacing:0.12em;">🕵️ SECRET SYNDICATE INTEL UNLOCKED (5/5 NULL CLUES)</div>
-        <p style="font-size:0.88rem;color:#F1F5F9;margin-top:6px;line-height:1.5;"><strong>INTERCEPT DECODED:</strong> All 5 burner domains trace back to a single offshore relay codenamed <strong>"GLASS HARBOR"</strong>. NULL is rehearsing a synchronized executive-impersonation raid for the Midnight Shift. <strong>+250 BONUS XP AWARDED.</strong></p>
+        <p style="font-size:0.88rem;color:#F1F5F9;margin-top:6px;line-height:1.5;"><strong>INTERCEPT DECODED:</strong> All 5 burner domains trace back to a single offshore relay codenamed <strong>"GLASS HARBOR"</strong>. NULL is rehearsing a synchronized executive-impersonation raid for the Midnight Shift. <strong>+250 BONUS XP &amp; +2 💎 GEMS AWARDED.</strong></p>
       </div>
 
       <div class="cores-section" style="max-width:none;margin-bottom:12px;">
@@ -458,7 +513,7 @@
 
       <div class="badge-shelf" id="res-badges"></div>
 
-      <div style="background:rgba(7,11,18,0.75);border:1px solid rgba(0,240,255,0.3);border-radius:12px;padding:14px;margin:14px 0;">
+      <div id="scoreboard-anchor" style="background:rgba(7,11,18,0.75);border:1px solid rgba(0,240,255,0.3);border-radius:12px;padding:14px;margin:14px 0;">
         <div style="font-family:var(--f-disp);font-size:0.8rem;color:var(--accent);">🏆 POST YOUR ANONYMOUS TAG TO THE GLOBAL LEADERBOARD</div>
         <div class="funnel-row">
           <input class="sz-input" id="op-tag" maxlength="16" placeholder="OPERATOR TAG (A–Z, 0–9)" />
@@ -475,12 +530,12 @@
       <table class="lb-table"><thead><tr><th>#</th><th>Operator</th><th>Grade</th><th>🪙 Vault</th><th>Time</th></tr></thead><tbody id="lb-body"></tbody></table>
 
       <div class="cta-row" style="margin-top:16px;margin-bottom:0;">
-        <button class="btn-primary" onclick="downloadScorecardPNG()">⬇ DOWNLOAD SCORECARD (PNG)</button>
+        <button class="btn-primary" onclick="downloadScorecardPNG()">⬇ DOWNLOAD COMIC SCORECARD (PNG)</button>
         <button class="btn-secondary" onclick="openReviewScreen(0)">📁 REVIEW ANSWERS</button>
         <button class="btn-secondary" onclick="openLeaderboardScreen()">🏆 FULL LEADERBOARD</button>
         <button class="btn-secondary" onclick="copyChallenge()">📋 COPY TEXT</button>
         <button class="btn-b2b" onclick="bookTeamDrill()">🏢 BOOK TEAM DRILL</button>
-        <button class="btn-secondary" onclick="startShift()">↻ NEW SHIFT</button>
+        <button class="btn-secondary" onclick="startShift()">↻ REPLAY TIER</button>
       </div>
       <div id="share-toast" style="text-align:center;font-family:var(--f-mono);font-size:0.75rem;color:var(--accent);margin-top:8px;"></div>
     </div>
@@ -490,7 +545,7 @@
     <div class="dossier-card">
       <div class="dossier-head">
         <div>
-          <div class="hero-kicker" style="text-align:left;margin-bottom:3px;">AFTER-ACTION STUDY LAB // LEARN EVERY RED FLAG</div>
+          <div class="hero-kicker" style="text-align:left;margin-bottom:3px;" id="review-tier-kicker">AFTER-ACTION STUDY LAB // LEARN EVERY RED FLAG</div>
           <h2 style="font-family:var(--f-disp);font-size:1.35rem;letter-spacing:0.1em;">📁 CASE FILE ARCHIVE &amp; ANSWERS</h2>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -498,11 +553,12 @@
           <button class="pill-btn" onclick="saveAndGoHome()">🏠 BACK TO HUB</button>
         </div>
       </div>
+      <div class="review-tabs" id="review-tier-tabs" style="margin-bottom:8px;"></div>
       <div class="review-tabs" id="review-tabs"></div>
       <div id="review-body"></div>
       <div class="cta-row" style="margin-top:18px;margin-bottom:0;">
         <button class="btn-secondary back-debrief-btn" style="display:none;" onclick="returnToDebrief()">◀ BACK TO DEBRIEF</button>
-        <button class="btn-primary" onclick="startShift()">▶ DEPLOY DAILY SHIFT</button>
+        <button class="btn-primary" onclick="startShift()">▶ DEPLOY SELECTED TIER</button>
         <button class="btn-secondary" onclick="openLeaderboardScreen()">🏆 LEADERBOARD</button>
       </div>
     </div>
@@ -574,6 +630,23 @@
   </div>
 </div>
 
+<div class="modal-backdrop" id="core-modal">
+  <div class="modal-panel" style="max-width:540px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="font-family:var(--f-disp);font-size:1.05rem;color:var(--cyan);" id="core-modal-title">💎 MASTERY CORE</h3>
+      <button class="pill-btn" onclick="closeCoreModal()">✕ CLOSE</button>
+    </div>
+    <div class="bio-grid">
+      <div class="bio-box"><div class="bio-lbl">CORE DISCIPLINE</div><div class="bio-txt" id="core-modal-desc"></div></div>
+      <div class="bio-box"><div class="bio-lbl">HOW TO CHARGE &amp; IGNITE</div><div class="bio-txt" id="core-modal-how"></div></div>
+      <div class="bio-box"><div class="bio-lbl">CURRENT MASTERY</div><div class="bio-txt" id="core-modal-pct" style="font-family:var(--f-mono);font-weight:700;color:var(--amber);"></div></div>
+    </div>
+    <div class="cta-row" style="margin-top:14px;margin-bottom:0;">
+      <button class="btn-primary" id="core-modal-play" onclick="deployCoreTier()">▶ DEPLOY THIS CORE'S TIER</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="store-modal">
   <div class="modal-panel">
     <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -602,7 +675,7 @@
       <div class="store-card" style="border-color:var(--violet);">
         <div style="font-family:var(--f-mono);font-size:0.68rem;color:var(--amber);">RECURRING MEMBERSHIP</div>
         <div style="font-family:var(--f-disp);font-size:1rem;font-weight:800;margin:4px 0;">PRO AGENCY PASS — $4.99/mo</div>
-        <p style="font-size:0.8rem;color:#B4C5DC;line-height:1.45;margin-bottom:10px;">Unlimited Vance Field Hints, Infinite Rig Energy, and early access to Phase 2 Cores.</p>
+        <p style="font-size:0.8rem;color:#B4C5DC;line-height:1.45;margin-bottom:10px;">Unlimited Vance Field Hints, Infinite Rig Energy, and instant unlock of all 6 Difficulty Tiers.</p>
         <p style="font-size:0.7rem;color:var(--muted);margin-bottom:10px;">Auto-renews monthly via Stripe. Cancel anytime in 1 click. Must be 18+ or have parent/guardian permission.</p>
         <div style="display:grid;gap:7px;">
           <button class="btn-primary" style="width:100%;padding:10px;font-size:0.76rem;" onclick="openSafeExternal(STRIPE_PRO_LINK)">UPGRADE VIA STRIPE ($4.99/MO)</button>
@@ -688,9 +761,9 @@
   <div class="ticker-live">LIVE OPS</div>
   <div class="ticker-viewport">
     <div class="ticker-track" id="ticker-track">
-      <span>// <b>HUNT NULL</b>: FIND ALL 5 HIDDEN SYNDICATE CLUES TO UNLOCK THE SECRET INTEL REVEAL (+250 XP)</span>
-      <span>// <b>PRO AGENCY PASS ($4.99/MO)</b>: UNLIMITED HINTS &amp; INFINITE RIG OVERCHARGE</span>
-      <span>// <b>B2B TEAMS</b>: BOOK A CUSTOM-BRANDED SECURITY DRILL AT SIGNALOVERSTATICMEDIA.COM</span>
+      <span>// <b>6 DIFFICULTY TIERS</b>: ADVANCE FROM BEGINNER TO MASTERY ACROSS 30 UNIQUE CASES</span>
+      <span>// <b>HUNT NULL</b>: FIND ALL 5 HIDDEN SYNDICATE CLUES TO UNLOCK +250 XP &amp; +2 💎 GEMS</span>
+      <span>// <b>PRO AGENCY PASS ($4.99/MO)</b>: UNLIMITED HINTS, INFINITE RIG ENERGY &amp; ALL 6 TIERS UNLOCKED</span>
     </div>
   </div>
 </div>
@@ -703,16 +776,14 @@ const STRIPE_HINT15_LINK = 'https://buy.stripe.com/bJeaEWfVr2TI48ycMT4Rq05';
 const STRIPE_PORTAL_LINK = 'https://billing.stripe.com/p/login/8x2dR8cJf65UgVk4gn4Rq00';
 const TEAM_DRILL_URL     = 'https://signaloverstaticmedia.com/';
 
-function openSafeExternal(url) {
-  if (!url) return;
-  window.open(url, '_blank', 'noopener,noreferrer');
-}
+function openSafeExternal(url) { if (url) window.open(url, '_blank', 'noopener,noreferrer'); }
 function bookTeamDrill() { SFX.scan(); openSafeExternal(TEAM_DRILL_URL); }
 function openStoreModal() { SFX.scan(); document.getElementById('orb-drawer').classList.remove('open'); updatePassUI(); document.getElementById('store-modal').classList.add('open'); }
 function closeStoreModal() { document.getElementById('store-modal').classList.remove('open'); }
 function openLegalModal() { document.getElementById('legal-modal').classList.add('open'); }
 function closeLegalModal() { document.getElementById('legal-modal').classList.remove('open'); }
 function closeCastModal() { document.getElementById('cast-modal').classList.remove('open'); }
+function closeCoreModal() { document.getElementById('core-modal').classList.remove('open'); }
 
 const CAST_DOSSIERS = {
   vance: {
@@ -896,100 +967,76 @@ function toggleOrbDrawer() { SFX.scan(); document.getElementById('orb-drawer').c
 function workStealthSave() { if (!isMuted) toggleMute(); document.getElementById('orb-drawer').classList.remove('open'); saveAndGoHome(); }
 
 const CORE_DEFS=[
-  {id:'signal',name:'SIGNAL',icon:'⚡',col:'#00F0FF',active:true},
-  {id:'logic',name:'LOGIC',icon:'◈',col:'#A855F7',active:true},
-  {id:'strategy',name:'STRATEGY',icon:'♜',col:'#FFB020',active:true},
-  {id:'capital',name:'CAPITAL',icon:'◆',col:'#10B981',active:false},
-  {id:'cloud',name:'CLOUD',icon:'☁',col:'#38BDF8',active:false},
-  {id:'synthesis',name:'SYNTHESIS',icon:'✦',col:'#F43F5E',active:false}
+  {id:'signal',name:'SIGNAL',icon:'⚡',col:'#00F0FF',tierIdx:0,desc:'Foundational phishing, SMS fraud, and header inspection.',how:'Charge by clearing cases in Tier 1 (Beginner) and daily shifts.'},
+  {id:'logic',name:'LOGIC',icon:'◈',col:'#A855F7',tierIdx:1,desc:'Anomaly detection, homoglyph spotting, and cognitive precision.',how:'Charge by clearing Tier 2 (Analyst) and Dr. Maya Logic drills.'},
+  {id:'strategy',name:'STRATEGY',icon:'♜',col:'#FFB020',tierIdx:2,desc:'Tactical threat hunting, OAuth/QR defense, and Chess/Go drills.',how:'Charge by clearing Tier 3 (Specialist) and Strategy drills.'},
+  {id:'capital',name:'CAPITAL',icon:'◆',col:'#10B981',tierIdx:3,desc:'Executive wire protection, M&A escrow defense, and treasury controls.',how:'Charge by clearing Tier 4 (Director — Capital Defense) cases.'},
+  {id:'cloud',name:'CLOUD',icon:'☁',col:'#38BDF8',tierIdx:4,desc:'AWS/Cloudflare IAM security, DNS hijacking, and session defense.',how:'Charge by clearing Tier 5 (Architect — Cloud Sovereign) cases.'},
+  {id:'synthesis',name:'SYNTHESIS',icon:'✦',col:'#F43F5E',tierIdx:5,desc:'Apex multi-channel AI-era defense against NULL Syndicate raids.',how:'Charge by clearing Tier 6 (Mastery — Signal Zero Apex) cases.'}
 ];
 
-let CASES=[
-  { id:1, col:'#14B8A6', isSms:true, clueSlot:5, clueText:'FRAGMENT #1: Offshore registrar shares ASN #44901 ("GLASS HARBOR").',
-    contact:{p:'devon',n:'Agent Devon Cole',r:'Field Fraud Desk • Flagged SMS'},
-    slate:'CASE 01 // SMS FRAUD INTERCEPT', ch:'MOBILE SMS', stakes:10000, ans:'scam',
-    intro:'Warm-up file, Operator. Fire X-Ray [1], Link Trace [2], or Geo-IP [5] to build your case.',
-    hint:'Real U.S. banks never text disposable .co login links from VoIP numbers.',
-    meta:[{k:'FROM:',h:'+1 (844) 555-0194'},{k:'TIME:',h:'08:14 EST • Priority SMS'}],
-    body:'<p><strong>FIRST NATIONAL ALERT:</strong> Unusual Zelle transfer of <strong class="money-val">$4,850.00</strong> from Raleigh, NC.</p><p>Freeze your vault in 10 minutes: <u>https://firstnatl-verify-alert.co/login</u></p>',
-    tools:{
-      1:{v:'+1 (844) 555-0194 <mark>[UNREGISTERED VOIP]</mark>',n:'Burner VoIP gateway routed overseas — not a 5-digit bank shortcode.'},
-      2:{v:'https://firstnatl-<mark>verify-alert.co</mark>/login',n:'Spoofed lookalike URL pointing to a credential-harvesting clone.'},
-      3:{v:'BANK DIRECTORY // <mark>MISMATCH</mark>',n:'First National only texts from shortcode 24273 and never includes login links.'},
-      4:{v:'AI SCRIPT SCORE: <mark>94% BOT KIT</mark>',n:'Automated panic-countdown template matched to active SMS phishing rings.'},
-      5:{v:'DOMAIN AGE: <mark>6 HOURS OLD</mark> • Offshore Host',n:'verify-alert.co was registered today via an anonymous proxy.'}
-    },
-    win:'Clean catch! Burner VoIP numbers + brand-new .co links are classic bank traps.',
-    fail:'Vault hit! That spoofed .co page stole live credentials and drained $10,000.'
-  },
-  { id:2, col:'#F59E0B', clueSlot:1, clueText:'FRAGMENT #2: Homoglyph kit signed with NULL key fingerprint 0x9F2A.',
-    contact:{p:'claire',n:'Claire Bennett',r:'Accounts Payable Lead • Wire Queue'},
-    slate:'CASE 02 // VENDOR WIRE UPDATE', ch:'FINANCE EMAIL', stakes:18500, ans:'scam',
-    intro:'Claire escalated this wire change from Apex Logistics. Check the sender letters closely.',
-    hint:'Run X-Ray Header [1] — notice the lowercase L swapped inside apex-loglstics.com.',
-    meta:[{k:'FROM:',h:'Billing Desk &lt;ar@apex-loglstics.com&gt;'},{k:'SUBJECT:',h:'UPDATED WIRE ROUTING — INVOICE #8841 ($18,500)'}],
-    body:'<p>Hi Claire &amp; Finance Team,</p><p>Our bank is under audit. Route today\'s <strong class="money-val">$18,500</strong> settlement to our temporary clearing account.</p><p>Attachment: <u>Updated_Wire_Instructions_8841.pdf</u> — confirm before noon.</p>',
-    tools:{
-      1:{v:'ar@apex-log<mark>l</mark>stics.com <mark>[LOWERCASE L SPOOF]</mark>',n:'Homoglyph swap! Real domain is apex-logistics.com.'},
-      2:{v:'New_Wire_PDF.exe <mark>[MASKED PAYLOAD]</mark>',n:'Altered routing sheet redirecting $18,500 to an offshore mule account.'},
-      3:{v:'VENDOR MASTER // <mark>UNVERIFIED</mark>',n:'Apex Logistics never changes bank routing by email without a CFO callback.'},
-      4:{v:'AI SCRIPT SCORE: <mark>88% LLM POLISHED</mark>',n:'Synthetic corporate tone paired with artificial noon deadline pressure.'},
-      5:{v:'DOMAIN AGE: <mark>2 DAYS OLD</mark> • Foreign Relay',n:'Real apex-logistics.com is 12 years old; this clone is 48 hours old.'}
-    },
-    win:'Ice cold! You nailed the lowercase-L homoglyph (loglstics) that tricked 79% of players.',
-    fail:'That swapped letter (loglstics) slipped through and wired $18,500 to a mule.'
-  },
-  { id:3, col:'#6366F1', hasInterrupt:true, clueSlot:2, clueText:'FRAGMENT #3: Token stealer beacons back to Glass Harbor C2 node.',
-    contact:{p:'raj',n:'Raj Patel',r:'CloudOps Lead • Cluster Alert'},
-    slate:'CASE 03 // CLOUD SECURITY ALERT', ch:'CLOUD CONSOLE', stakes:15000, ans:'scam',
-    intro:'Raj forwarded a critical root alert — NULL is active here. Stay ready to hit ISOLATE [E]!',
-    hint:'Trace Link [2] or Geo-IP [5] — it redirects to a shady .xyz cookie stealer.',
-    meta:[{k:'FROM:',h:'CloudOps Security &lt;security@cloud-shield-ops.com&gt;'},{k:'SUBJECT:',h:'CRITICAL: Root API Exposure — Purge in 15m'}],
-    body:'<p>Unauthorized root logins detected on your production cluster.</p><p>Rotate keys immediately or buckets will be purged: <u>[ROTATE ROOT API KEY NOW]</u></p>',
-    tools:{
-      1:{v:'Reply-To: no-reply@<mark>net-auth.ru [SPF FAIL]</mark>',n:'Display address is spoofed; headers fail DKIM and route externally.'},
-      2:{v:'https://auth-reset.<mark>cloud-verify-99.xyz</mark>/token',n:'Masked redirect built to steal active cloud admin session cookies.'},
-      3:{v:'CLOUD LOGS // <mark>ZERO ALERTS</mark>',n:'Direct check of your real Cloudflare &amp; AWS console shows zero intrusions.'},
-      4:{v:'AI SCRIPT SCORE: <mark>91% FEAR TEMPLATE</mark>',n:'Artificial 15-minute purge threat designed to bypass calm checks.'},
-      5:{v:'DOMAIN AGE: <mark>11 HOURS OLD</mark> • Flagged VPS',n:'cloud-verify-99.xyz sits on a known credential-theft proxy.'}
-    },
-    win:'Threat neutralized! Checking real console logs beats panic links every time.',
-    fail:'Clicking that masked link leaked root session cookies — costing $15,000.'
-  },
-  { id:4, col:'#10B981', clueSlot:3, clueText:'FRAGMENT #4: Audit log reveals NULL probed MeridianOps HR 40 minutes ago.',
-    contact:{p:'elena',n:'Elena Rostova, CFO',r:'Verified Internal Finance • Payroll'},
-    slate:'CASE 04 // EXECUTIVE PAYROLL SIGN-OFF', ch:'INTERNAL PORTAL', stakes:20000, ans:'legit',
-    intro:'Slow down and verify ALL signals. Not every urgent email is a scam — check Elena\'s batch.',
-    hint:'Every scanner returns GREEN/VERIFIED. Do not falsely lock down a real payroll!',
-    meta:[{k:'FROM:',h:'Elena Rostova, CFO &lt;e.rostova@meridianops.com&gt;'},{k:'SUBJECT:',h:'Bi-Weekly Payroll Batch #2026-25 — Standard Sign-Off'}],
-    body:'<p>Team — Q4 payroll cutoff is 4:00 PM EST today due to holiday processing.</p><p>Log in through your bookmarked HR dashboard (zero bank changes): <u>https://payroll.meridianops.com/batch/2026-25</u></p>',
-    tools:{
-      1:{v:'e.rostova@<mark class="safe">meridianops.com [SPF &amp; DKIM PASS]</mark>',n:'Cryptographic signature matches your real MeridianOps mail server.'},
-      2:{v:'https://payroll.<mark class="safe">meridianops.com</mark> [VALID TLS]',n:'Clean corporate subdomain with matching organization SSL certificate.'},
-      3:{v:'AUDIT CALENDAR // <mark class="safe">BATCH #2026-25 CONFIRMED</mark>',n:'Payroll batch is scheduled today with zero routing changes.'},
-      4:{v:'AI SCORE: <mark class="safe">12% — HUMAN INTERNAL STYLE</mark>',n:'Matches Elena Rostova\'s historic cadence with zero secret demands.'},
-      5:{v:'DOMAIN AGE: <mark class="safe">11 YEARS OLD</mark> • Raleigh HQ IP',n:'Originated directly from MeridianOps corporate headquarters.'}
-    },
-    win:'Pro-level discipline! You verified every green signal and kept payroll moving.',
-    fail:'False alarm! Locking down a verified CFO payroll cost $20,000 in penalties.'
-  },
-  { id:5, col:'#FF2E4D', isBoss:true, bossSec:16, clueSlot:4, clueText:'FRAGMENT #5: Voice-clone watermark confirms NULL Syndicate Midnight Raid.',
-    contact:{p:'tasha',n:'Tasha Kim',r:'IT Security Lead • Dual-Channel Raid'},
-    slate:'CASE 05 // BOSS RAID: WIRE + MFA HEIST', ch:'BOSS RAID', stakes:25000, ans:'scam',
-    intro:'BOSS ALERT! Tasha flagged a dual-channel raid from NULL. Spot the spoof before time zeroes!',
-    hint:'Zero-for-O domain spoof (meridian0ps.com) + external guest asking for your 6-digit MFA code!',
-    meta:[{k:'FROM:',h:'David Sterling, CEO &lt;d.sterling@meridian0ps.com&gt;'},{k:'SUBJECT:',h:'CONFIDENTIAL ESCROW — $25,000 IMMEDIATE RELEASE'}],
-    body:'<p>Stepping onto a flight — release <strong class="money-val">$25,000</strong> escrow immediately. Keep confidential.</p><div class="chat-ping"><strong>💬 LIVE CHAT — "IT_HELPDESK_ADMIN" (EXTERNAL GUEST)</strong><br>CEO asked me to fast-track approval. Read me the 6-digit MFA code on your phone now!</div>',
-    tools:{
-      1:{v:'d.sterling@meridian<mark>0</mark>ps.com <mark>[ZERO FOR O]</mark>',n:'Boss spoof using numeral 0 instead of letter O.'},
-      2:{v:'<mark>EXTERNAL GUEST</mark> demanding live 6-digit MFA code',n:'Real IT NEVER asks for MFA codes over chat.'},
-      3:{v:'HR SCHEDULE // <mark>CEO ON-SITE IN ROOM B</mark>',n:'David Sterling is not on a flight and never waives dual approval.'},
-      4:{v:'AI / VOICE SCORE: <mark>97% SYNTHETIC VISHING</mark>',n:'Matches AI-assisted executive impersonation playbooks.'},
-      5:{v:'DOMAIN AGE: <mark>2 HOURS OLD</mark> • Syndicate Node',n:'meridian0ps.com was created right before this raid.'}
-    },
-    win:'SYNDICATE RAID CRUSHED! You caught the zero-for-O spoof and shut down NULL\'s MFA trap.',
-    fail:'NULL breached the vault! Fake executive urgency + spoofed IT MFA is the #1 AI-era heist.'
-  }
+const TIER_DEFS=[
+  {id:0,code:'T1',name:'BEGINNER',sub:'Recruit Desk',col:'#00F0FF',core:'signal',xpReq:0},
+  {id:1,code:'T2',name:'ANALYST',sub:'Field Forensics',col:'#A855F7',core:'logic',xpReq:200},
+  {id:2,code:'T3',name:'SPECIALIST',sub:'Threat Hunter',col:'#FFB020',core:'strategy',xpReq:500},
+  {id:3,code:'T4',name:'DIRECTOR',sub:'Capital Defense',col:'#10B981',core:'capital',xpReq:900},
+  {id:4,code:'T5',name:'ARCHITECT',sub:'Cloud Sovereign',col:'#38BDF8',core:'cloud',xpReq:1400},
+  {id:5,code:'T6',name:'MASTERY',sub:'Signal Zero Apex',col:'#F43F5E',core:'synthesis',xpReq:2000}
+];
+
+function mkCase(id,col,isSms,clueSlot,clueText,contact,slate,ch,stakes,ans,intro,hint,meta,body,tools,win,fail,extra={}){
+  return {id,col,isSms,clueSlot,clueText,contact,slate,ch,stakes,ans,intro,hint,meta,body,tools,win,fail,...extra};
+}
+
+const TIER_CASES = [
+  // TIER 1: BEGINNER
+  [
+    mkCase(1,'#14B8A6',true,5,'FRAGMENT #1: Offshore registrar shares ASN #44901 ("GLASS HARBOR").',{p:'devon',n:'Agent Devon Cole',r:'Field Fraud Desk • Flagged SMS'},'T1 CASE 01 // SMS BANK TRAP','MOBILE SMS',10000,'scam','Warm-up file, Recruit. Fire X-Ray [1] or Geo-IP [5] to inspect this urgent text.','Real U.S. banks never text disposable .co login links from VoIP numbers.',[{k:'FROM:',h:'+1 (844) 555-0194'},{k:'TIME:',h:'08:14 EST • Priority SMS'}],'<p><strong>FIRST NATIONAL ALERT:</strong> Unusual Zelle transfer of <strong class="money-val">$4,850.00</strong> from Raleigh, NC.</p><p>Freeze your vault in 10 minutes: <u>https://firstnatl-verify-alert.co/login</u></p>',{1:{v:'+1 (844) 555-0194 <mark>[UNREGISTERED VOIP]</mark>',n:'Burner VoIP gateway routed overseas — not a 5-digit bank shortcode.'},2:{v:'https://firstnatl-<mark>verify-alert.co</mark>/login',n:'Spoofed lookalike URL pointing to a credential-harvesting clone.'},3:{v:'BANK DIRECTORY // <mark>MISMATCH</mark>',n:'First National only texts from shortcode 24273 and never includes login links.'},4:{v:'AI SCRIPT SCORE: <mark>94% BOT KIT</mark>',n:'Automated panic-countdown template matched to active SMS phishing rings.'},5:{v:'DOMAIN AGE: <mark>6 HOURS OLD</mark> • Offshore Host',n:'verify-alert.co was registered today via an anonymous proxy.'}},'Clean catch! Burner VoIP numbers + brand-new .co links are classic bank traps.','Vault hit! That spoofed .co page stole live credentials and drained $10,000.'),
+    mkCase(2,'#F59E0B',false,2,'FRAGMENT #2: Delivery lure drops a credential stealer linked to NULL.',{p:'claire',n:'Claire Bennett',r:'Office Ops • Parcel Alert'},'T1 CASE 02 // FAKE PARCEL FEE','EMAIL',12000,'scam','Check this $2.99 customs fee email—scammers love tiny fees to steal full card numbers.','Look at the link [2]—real carriers never use .top domains for customs fees.',[{k:'FROM:',h:'Express Post &lt;track@parcel-redelivery.top&gt;'},{k:'SUBJECT:',h:'Action Required: $2.99 Customs Fee for Package #9912'}],'<p>Your package could not be delivered due to an unpaid <strong class="money-val">$2.99</strong> fee.</p><p>Pay within 12 hours or it returns to sender: <u>https://parcel-redelivery.top/pay</u></p>',{1:{v:'track@<mark>parcel-redelivery.top [SPF FAIL]</mark>',n:'Disposable .top domain with zero carrier authentication.'},2:{v:'https://<mark>parcel-redelivery.top</mark>/pay',n:'Harvests full credit card + CVV + billing ZIP.'},3:{v:'CARRIER LOG // <mark>NO SHIPMENT</mark>',n:'No inbound package matches #9912 for your office.'},4:{v:'AI SCORE: <mark>89% MASS PHISH</mark>',n:'Generic urgency lure sent to thousands of inboxes.'},5:{v:'DOMAIN AGE: <mark>1 DAY OLD</mark> • Bulletproof Host',n:'Created yesterday specifically for this campaign.'}},'Spot on! Tiny $2.99 delivery fees are bait for full card theft.','That fake checkout form stole the company card and drained $12,000.'),
+    mkCase(3,'#10B981',false,3,'FRAGMENT #3: Clean internal calendar invite—NULL probed this inbox earlier.',{p:'elena',n:'Elena Rostova, CFO',r:'Verified Internal • All-Hands'},'T1 CASE 03 // QUARTERLY TOWN HALL','INTERNAL EMAIL',15000,'legit','Not every email is a trap! Verify Elena\'s meeting notice before stamping.','Every scanner returns GREEN/VERIFIED. Clear the signal!',[{k:'FROM:',h:'Elena Rostova &lt;e.rostova@meridianops.com&gt;'},{k:'SUBJECT:',h:'Q4 Town Hall Slides &amp; Agenda — Friday 2:00 PM'}],'<p>Hi Team — our Q4 Town Hall starts Friday at 2:00 PM EST in Main Conference + Zoom.</p><p>View slides on our internal portal: <u>https://intranet.meridianops.com/q4-slides</u></p>',{1:{v:'e.rostova@<mark class="safe">meridianops.com [SPF &amp; DKIM PASS]</mark>',n:'Authenticated corporate mail server.'},2:{v:'https://intranet.<mark class="safe">meridianops.com</mark> [VALID TLS]',n:'Official company intranet subdomain.'},3:{v:'COMPANY CALENDAR // <mark class="safe">CONFIRMED EVENT</mark>',n:'Matches the Q4 Town Hall on everyone\'s calendar.'},4:{v:'AI SCORE: <mark class="safe">8% — HUMAN INTERNAL</mark>',n:'Normal executive tone with zero urgency traps.'},5:{v:'DOMAIN AGE: <mark class="safe">11 YEARS OLD</mark> • Raleigh HQ',n:'Sent from MeridianOps headquarters.'}},'Sharp discipline! Clearing legitimate company comms keeps operations running.','False alarm! Blocking a real CFO town hall cost $15,000 in disruption.'),
+    mkCase(4,'#6366F1',false,1,'FRAGMENT #4: Spoofed IT password reset uses NULL relay IP.',{p:'raj',n:'Raj Patel',r:'IT Helpdesk • Password Alert'},'T1 CASE 04 // PASSWORD EXPIRY LURE','EMAIL',15000,'scam','Someone claims your Microsoft 365 password expires in 1 hour. Scan it closely!','Check X-Ray Header [1]—it comes from a free webmail address, not IT.',[{k:'FROM:',h:'IT Support &lt;m365-helpdesk-team@gmail.com&gt;'},{k:'SUBJECT:',h:'URGENT: Password Expires in 60 Minutes'}],'<p>Your corporate password expires today. Keep your current password by logging in here: <u>https://m365-keep-pass.info/login</u></p>',{1:{v:'m365-helpdesk-team@<mark>gmail.com [FREE WEBMAIL]</mark>',n:'Corporate IT never emails from a personal Gmail account.'},2:{v:'https://<mark>m365-keep-pass.info</mark>/login',n:'Fake Microsoft login page that captures passwords.'},3:{v:'IT POLICY // <mark>NO EXPIRY SCHEDULED</mark>',n:'MeridianOps uses SSO and never sends password-keep links.'},4:{v:'AI SCORE: <mark>92% PHISHING TEMPLATE</mark>',n:'Classic 60-minute panic countdown.'},5:{v:'DOMAIN AGE: <mark>9 HOURS OLD</mark> • Offshore VPS',n:'Newly spun up credential harvester.'}},'Locked down! Real IT never uses @gmail.com or "keep your password" links.','Logging into that fake page handed over corporate SSO credentials.'),
+    mkCase(5,'#FF2E4D',false,4,'FRAGMENT #5: Boss gift-card lure signed by NULL Syndicate bot.',{p:'tasha',n:'Tasha Kim',r:'Security Desk • Boss Text'},'T1 CASE 05 // BOSS GIFT CARD RAID','BOSS RAID',20000,'scam','BOSS ALERT! Someone claiming to be the CEO wants Apple gift cards ASAP.','Real CEOs never ask employees to buy gift cards and text the codes!',[{k:'FROM:',h:'David Sterling (CEO) &lt;ceo.david.meridian@outlook.com&gt;'},{k:'SUBJECT:',h:'Quick Favor — In Client Meeting'}],'<p>Hey, I\'m stuck in a board meeting. Grab ten <strong class="money-val">$500</strong> Apple Gift Cards for client gifts and send me photos of the backs right now. Keep this discreet!</p>',{1:{v:'ceo.david.meridian@<mark>outlook.com [SPOOF]</mark>',n:'External free Outlook address impersonating the CEO.'},2:{v:'<mark>GIFT CARD SERIAL REQUEST</mark>',n:'Untraceable payment method favored by scammers.'},3:{v:'EXEC CALENDAR // <mark>NO CLIENT GIFTS</mark>',n:'Finance policy strictly forbids gift card purchases via email.'},4:{v:'AI SCORE: <mark>96% BEC LURE</mark>',n:'"Stuck in a meeting + keep discreet" is the #1 BEC script.'},5:{v:'ORIGIN: <mark>FOREIGN PROXY IP</mark>',n:'Sent from outside the U.S. while CEO is in Raleigh.'}},'BOSS CRUSHED! You shut down the classic CEO gift-card scam.','Falling for the fake CEO gift card trap drained $20,000.',{isBoss:true,bossSec:16})
+  ],
+  // TIER 2: ANALYST
+  [
+    mkCase(1,'#F59E0B',false,1,'FRAGMENT #1: Homoglyph kit signed with NULL key fingerprint 0x9F2A.',{p:'claire',n:'Claire Bennett',r:'Accounts Payable • Wire Queue'},'T2 CASE 01 // VENDOR HOMOGLYPH','FINANCE EMAIL',18500,'scam','Claire escalated this wire change from Apex Logistics. Check the sender letters closely.','Run X-Ray Header [1] — notice the lowercase L swapped inside apex-loglstics.com.',[{k:'FROM:',h:'Billing Desk &lt;ar@apex-loglstics.com&gt;'},{k:'SUBJECT:',h:'UPDATED WIRE ROUTING — INVOICE #8841 ($18,500)'}],'<p>Hi Claire &amp; Finance Team,</p><p>Our bank is under audit. Route today\'s <strong class="money-val">$18,500</strong> settlement to our temporary clearing account.</p><p>Attachment: <u>Updated_Wire_Instructions_8841.pdf</u> — confirm before noon.</p>',{1:{v:'ar@apex-log<mark>l</mark>stics.com <mark>[LOWERCASE L SPOOF]</mark>',n:'Homoglyph swap! Real domain is apex-logistics.com.'},2:{v:'New_Wire_PDF.exe <mark>[MASKED PAYLOAD]</mark>',n:'Altered routing sheet redirecting $18,500 to an offshore mule account.'},3:{v:'VENDOR MASTER // <mark>UNVERIFIED</mark>',n:'Apex Logistics never changes bank routing by email without a CFO callback.'},4:{v:'AI SCRIPT SCORE: <mark>88% LLM POLISHED</mark>',n:'Synthetic corporate tone paired with artificial noon deadline pressure.'},5:{v:'DOMAIN AGE: <mark>2 DAYS OLD</mark> • Foreign Relay',n:'Real apex-logistics.com is 12 years old; this clone is 48 hours old.'}},'Ice cold! You nailed the lowercase-L homoglyph (loglstics).','That swapped letter (loglstics) slipped through and wired $18,500 to a mule.'),
+    mkCase(2,'#6366F1',false,2,'FRAGMENT #2: Token stealer beacons back to Glass Harbor C2 node.',{p:'raj',n:'Raj Patel',r:'CloudOps Lead • Cluster Alert'},'T2 CASE 02 // CLOUD ROOT PURGE','CLOUD CONSOLE',15000,'scam','Raj forwarded a critical root alert — NULL is active here. Stay ready to hit ISOLATE [E]!','Trace Link [2] or Geo-IP [5] — it redirects to a shady .xyz cookie stealer.',[{k:'FROM:',h:'CloudOps Security &lt;security@cloud-shield-ops.com&gt;'},{k:'SUBJECT:',h:'CRITICAL: Root API Exposure — Purge in 15m'}],'<p>Unauthorized root logins detected on your production cluster.</p><p>Rotate keys immediately or buckets will be purged: <u>[ROTATE ROOT API KEY NOW]</u></p>',{1:{v:'Reply-To: no-reply@<mark>net-auth.ru [SPF FAIL]</mark>',n:'Display address is spoofed; headers fail DKIM and route externally.'},2:{v:'https://auth-reset.<mark>cloud-verify-99.xyz</mark>/token',n:'Masked redirect built to steal active cloud admin session cookies.'},3:{v:'CLOUD LOGS // <mark>ZERO ALERTS</mark>',n:'Direct check of your real Cloudflare &amp; AWS console shows zero intrusions.'},4:{v:'AI SCRIPT SCORE: <mark>91% FEAR TEMPLATE</mark>',n:'Artificial 15-minute purge threat designed to bypass calm checks.'},5:{v:'DOMAIN AGE: <mark>11 HOURS OLD</mark> • Flagged VPS',n:'cloud-verify-99.xyz sits on a known credential-theft proxy.'}},'Threat neutralized! Checking real console logs beats panic links every time.','Clicking that masked link leaked root session cookies — costing $15,000.',{hasInterrupt:true}),
+    mkCase(3,'#10B981',false,3,'FRAGMENT #3: Audit log reveals NULL probed MeridianOps HR 40 minutes ago.',{p:'elena',n:'Elena Rostova, CFO',r:'Verified Internal Finance • Payroll'},'T2 CASE 03 // EXECUTIVE PAYROLL','INTERNAL PORTAL',20000,'legit','Slow down and verify ALL signals. Not every urgent email is a scam — check Elena\'s batch.','Every scanner returns GREEN/VERIFIED. Do not falsely lock down a real payroll!',[{k:'FROM:',h:'Elena Rostova, CFO &lt;e.rostova@meridianops.com&gt;'},{k:'SUBJECT:',h:'Bi-Weekly Payroll Batch #2026-25 — Standard Sign-Off'}],'<p>Team — Q4 payroll cutoff is 4:00 PM EST today due to holiday processing.</p><p>Log in through your bookmarked HR dashboard (zero bank changes): <u>https://payroll.meridianops.com/batch/2026-25</u></p>',{1:{v:'e.rostova@<mark class="safe">meridianops.com [SPF &amp; DKIM PASS]</mark>',n:'Cryptographic signature matches your real MeridianOps mail server.'},2:{v:'https://payroll.<mark class="safe">meridianops.com</mark> [VALID TLS]',n:'Clean corporate subdomain with matching organization SSL certificate.'},3:{v:'AUDIT CALENDAR // <mark class="safe">BATCH #2026-25 CONFIRMED</mark>',n:'Payroll batch is scheduled today with zero routing changes.'},4:{v:'AI SCORE: <mark class="safe">12% — HUMAN INTERNAL STYLE</mark>',n:'Matches Elena Rostova\'s historic cadence with zero secret demands.'},5:{v:'DOMAIN AGE: <mark class="safe">11 YEARS OLD</mark> • Raleigh HQ IP',n:'Originated directly from MeridianOps corporate headquarters.'}},'Pro-level discipline! You verified every green signal and kept payroll moving.','False alarm! Locking down a verified CFO payroll cost $20,000 in penalties.'),
+    mkCase(4,'#14B8A6',true,5,'FRAGMENT #4: Fake HR bonus SMS routed through Glass Harbor.',{p:'devon',n:'Agent Devon Cole',r:'Field Fraud Desk • HR SMS'},'T2 CASE 04 // BONUS DIRECT DEPOSIT','MOBILE SMS',14000,'scam','An SMS claims you need to re-enter your bank routing to receive a Q4 bonus.','Check Geo-IP [5] and Link [2]—HR never updates direct deposit via random SMS links.',[{k:'FROM:',h:'+1 (302) 555-0148'},{k:'TIME:',h:'11:42 EST • HR Payroll SMS'}],'<p><strong>HR BONUS NOTICE:</strong> Your <strong class="money-val">$3,200</strong> Q4 bonus is pending. Confirm bank login by 5 PM: <u>https://meridian-bonus-claim.net/bank</u></p>',{1:{v:'+1 (302) 555-0148 <mark>[BURNER VOIP]</mark>',n:'Unverified bulk SMS sender.'},2:{v:'https://<mark>meridian-bonus-claim.net</mark>/bank',n:'Fake banking portal harvesting account credentials.'},3:{v:'HR PORTAL // <mark>NO ACTION NEEDED</mark>',n:'Bonuses deposit automatically via existing payroll.'},4:{v:'AI SCORE: <mark>93% GREED LURE</mark>',n:'Uses bonus excitement to bypass skepticism.'},5:{v:'DOMAIN AGE: <mark>4 HOURS OLD</mark> • Offshore',n:'Registered this morning.'}},'Clean catch! Real HR never texts external bank-login links for bonuses.','That fake bonus link stole direct-deposit credentials.'),
+    mkCase(5,'#FF2E4D',false,4,'FRAGMENT #5: Voice-clone watermark confirms NULL Syndicate Midnight Raid.',{p:'tasha',n:'Tasha Kim',r:'IT Security Lead • Dual-Channel Raid'},'T2 CASE 05 // BOSS RAID: WIRE + MFA','BOSS RAID',25000,'scam','BOSS ALERT! Tasha flagged a dual-channel raid from NULL. Spot the spoof before time zeroes!','Zero-for-O domain spoof (meridian0ps.com) + external guest asking for your 6-digit MFA code!',[{k:'FROM:',h:'David Sterling, CEO &lt;d.sterling@meridian0ps.com&gt;'},{k:'SUBJECT:',h:'CONFIDENTIAL ESCROW — $25,000 IMMEDIATE RELEASE'}],'<p>Stepping onto a flight — release <strong class="money-val">$25,000</strong> escrow immediately. Keep confidential.</p><div class="chat-ping"><strong>💬 LIVE CHAT — "IT_HELPDESK_ADMIN" (EXTERNAL GUEST)</strong><br>CEO asked me to fast-track approval. Read me the 6-digit MFA code on your phone now!</div>',{1:{v:'d.sterling@meridian<mark>0</mark>ps.com <mark>[ZERO FOR O]</mark>',n:'Boss spoof using numeral 0 instead of letter O.'},2:{v:'<mark>EXTERNAL GUEST</mark> demanding live 6-digit MFA code',n:'Real IT NEVER asks for MFA codes over chat.'},3:{v:'HR SCHEDULE // <mark>CEO ON-SITE IN ROOM B</mark>',n:'David Sterling is not on a flight and never waives dual approval.'},4:{v:'AI / VOICE SCORE: <mark>97% SYNTHETIC VISHING</mark>',n:'Matches AI-assisted executive impersonation playbooks.'},5:{v:'DOMAIN AGE: <mark>2 HOURS OLD</mark> • Syndicate Node',n:'meridian0ps.com was created right before this raid.'}},'SYNDICATE RAID CRUSHED! You caught the zero-for-O spoof and shut down NULL\'s MFA trap.','NULL breached the vault! Fake executive urgency + spoofed IT MFA is the #1 AI-era heist.',{isBoss:true,bossSec:16})
+  ],
+  // TIER 3: SPECIALIST
+  [
+    mkCase(1,'#FFB020',false,2,'FRAGMENT #1: Quishing QR code points to NULL OAuth harvester.',{p:'tasha',n:'Tasha Kim',r:'Endpoint Defense • Quishing'},'T3 CASE 01 // QR CODE MFA RESET','EMAIL + QR',18000,'scam','Attackers now hide phishing links inside QR codes so email filters miss them. Scan the payload!','Link & Payload [2] decodes the QR destination to a sketchy .cc domain.',[{k:'FROM:',h:'Microsoft Security &lt;noreply@mfa-enroll-corp.cc&gt;'},{k:'SUBJECT:',h:'Mandatory: Scan QR Code to Re-Sync Authenticator'}],'<p>Your 2FA token expires at midnight. Scan the attached <strong>QR_Sync.png</strong> with your phone camera to keep email access.</p>',{1:{v:'noreply@<mark>mfa-enroll-corp.cc [SPOOF]</mark>',n:'Not a Microsoft or MeridianOps domain.'},2:{v:'QR DECODED → <mark>https://auth-mfa-sync.cc/sso</mark>',n:'Adversary-in-the-middle proxy steals session tokens.'},3:{v:'IT DIRECTORY // <mark>NO MFA MIGRATION</mark>',n:'Zero authenticator resets scheduled this quarter.'},4:{v:'AI SCORE: <mark>90% QUISHING KIT</mark>',n:'Moves target from protected desktop to personal phone.'},5:{v:'DOMAIN AGE: <mark>14 HOURS OLD</mark> • Proxy Node',n:'mfa-enroll-corp.cc registered overnight.'}},'Nailed it! QR-code phishing ("quishing") tries to push you onto an unmonitored phone.','Scanning that QR code handed over a live MFA session.'),
+    mkCase(2,'#A855F7',false,4,'FRAGMENT #2: OAuth app requests Read/Write Mail permissions for NULL.',{p:'raj',n:'Raj Patel',r:'Identity Ops • OAuth App'},'T3 CASE 02 // ROGUE OAUTH CONSENT','SAAS ALERT',20000,'scam','A new "PDF FastSign" app wants permission to read all company emails and send mail as you.','Never grant Mail.ReadWrite to an unverified third-party OAuth app!',[{k:'APP:',h:'PDF FastSign Pro (Unverified Publisher)'},{k:'SCOPES:',h:'Mail.ReadWrite, Contacts.Read, Offline_Access'}],'<p><strong>Permission Request:</strong> PDF FastSign Pro wants permanent background access to read and send emails on your behalf.</p>',{1:{v:'Publisher: <mark>UNVERIFIED DEVELOPER</mark>',n:'Not listed in approved enterprise app catalog.'},2:{v:'Scope: <mark>Mail.ReadWrite + Offline_Access</mark>',n:'Allows silent inbox hijacking even after password reset.'},3:{v:'PROCUREMENT // <mark>NOT APPROVED</mark>',n:'Company only uses DocuSign SSO.'},4:{v:'AI RISK SCORE: <mark>95% ILLICIT CONSENT</mark>',n:'Classic OAuth token-theft attack.'},5:{v:'REDIRECT URI: <mark>1-DAY-OLD CLOUD APP</mark>',n:'Hosted on an anonymous free-tier tenant.'}},'Blocked! Illicit OAuth grants bypass passwords and MFA completely.','Approving that app gave NULL silent access to the entire inbox.'),
+    mkCase(3,'#10B981',false,3,'FRAGMENT #3: Verified annual SOC 2 pen-test notice.',{p:'raj',n:'Raj Patel',r:'CloudOps • Compliance'},'T3 CASE 03 // SOC 2 AUDIT WINDOW','INTERNAL PORTAL',18000,'legit','Check every scanner carefully—is this scheduled security audit real or a decoy?','All 5 scanners confirm this is a verified internal SOC 2 notice.',[{k:'FROM:',h:'Raj Patel &lt;r.patel@meridianops.com&gt;'},{k:'SUBJECT:',h:'Notice: Scheduled SOC 2 Pen-Test Window (Dec 20–22)'}],'<p>Heads up team — our accredited auditors (Vanguard Cyber) will run authorized scans on staging servers Dec 20–22. No action or login required from staff.</p>',{1:{v:'r.patel@<mark class="safe">meridianops.com [SPF/DKIM PASS]</mark>',n:'Valid internal engineering signature.'},2:{v:'<mark class="safe">ZERO EXTERNAL LINKS OR ATTACHMENTS</mark>',n:'Purely informational notice.'},3:{v:'COMPLIANCE LOG // <mark class="safe">SOC 2 WINDOW VERIFIED</mark>',n:'Matches Q4 board-approved audit calendar.'},4:{v:'AI SCORE: <mark class="safe">9% — HUMAN INTERNAL</mark>',n:'Authentic engineering notice.'},5:{v:'ORIGIN: <mark class="safe">INTERNAL HQ RELAY</mark>',n:'Verified corporate infrastructure.'}},'Clean verification! No links, valid DKIM, and confirmed on the compliance calendar.','False lockdown! Halting an approved SOC 2 audit triggered $18,000 in rescheduling fees.'),
+    mkCase(4,'#F59E0B',false,1,'FRAGMENT #4: Compromised vendor thread hijacked by NULL.',{p:'claire',n:'Claire Bennett',r:'AP Desk • Reply-Chain Hijack'},'T3 CASE 04 // THREAD-HIJACK INVOICE','FINANCE EMAIL',22000,'scam','This came inside an old email thread with a real vendor—check if the Reply-To changed!','X-Ray Header [1] shows the Reply-To was swapped to an external lookalike domain.',[{k:'FROM:',h:'Sarah Lin &lt;s.lin@northstar-supply.com&gt;'},{k:'SUBJECT:',h:'Re: Q4 Hardware Order — Updated ACH Form ($22,000)'}],'<p>Following up on our thread from last month — please send the <strong class="money-val">$22,000</strong> ACH to our new regional bank listed below.</p>',{1:{v:'Reply-To: s.lin@<mark>northstar-supp1y.com [NUMERAL 1]</mark>',n:'Thread hijack! Attacker swapped L for 1 in Reply-To.'},2:{v:'ACH_Form_Q4.html <mark>[CREDENTIAL PHISH]</mark>',n:'HTML attachment mimics a bank portal.'},3:{v:'VENDOR CALLBACK // <mark>NO BANK CHANGE</mark>',n:'Sarah Lin confirmed Northstar never changed banks.'},4:{v:'AI SCORE: <mark>86% CONTEXT CLONE</mark>',n:'Copied prior thread phrasing to build trust.'},5:{v:'DOMAIN AGE: <mark>3 DAYS OLD</mark>',n:'northstar-supp1y.com is brand new.'}},'Elite catch! Thread hijacking is one of the sneakiest modern BEC tactics.','That swapped numeral-1 Reply-To routed $22,000 straight to the syndicate.'),
+    mkCase(5,'#FF2E4D',true,5,'FRAGMENT #5: AI voice-note deepfake routed via Glass Harbor.',{p:'devon',n:'Agent Devon Cole',r:'Threat Intel • Voice Deepfake'},'T3 CASE 05 // BOSS: DEEPFAKE VOICE','BOSS RAID',25000,'scam','BOSS RAID! A 9-second voice note sounds just like the CFO asking for an urgent wire.','Check AI/Voice [4] and Intel Directory [3]—it\'s a synthetic 3-second voice clone!',[{k:'FROM:',h:'Unknown WhatsApp (+44 7700 900412)'},{k:'MEDIA:',h:'VoiceNote_CFO_Urgent.ogg (9 sec)'}],'<p><em>[Audio Transcript]:</em> "Hey, my U.S. phone died in London. Wire <strong class="money-val">$25,000</strong> to the legal retainer right now—I\'ll sign the form tonight."</p>',{1:{v:'+44 7700 900412 <mark>[UNVERIFIED FOREIGN SIM]</mark>',n:'Not Elena Rostova\'s registered corporate number.'},2:{v:'Wire Target: <mark>UNLISTED OFFSHORE IBAN</mark>',n:'Not an approved legal counsel account.'},3:{v:'EXEC TRAVEL // <mark>CFO IS IN RALEIGH HQ</mark>',n:'Elena is not in London; she is in a meeting down the hall.'},4:{v:'AI VOICE SCORE: <mark>98% CLONED AUDIO</mark>',n:'Spectral artifacts match public podcast voice-cloning.'},5:{v:'RELAY: <mark>GLASS HARBOR VOIP BRIDGE</mark>',n:'Traced directly to NULL Syndicate.'}},'DEEPFAKE SHUT DOWN! Never trust a voice alone—always verify on a known number.','NULL\'s AI voice clone fooled the desk and drained $25,000.',{isBoss:true,bossSec:15})
+  ],
+  // TIER 4: DIRECTOR (CAPITAL DEFENSE)
+  [
+    mkCase(1,'#10B981',false,1,'FRAGMENT #1: M&A escrow spoof targets $35,000 closing wire.',{p:'elena',n:'Elena Rostova, CFO',r:'M&A Desk • Closing Wire'},'T4 CASE 01 // M&A ESCROW SPOOF','CAPITAL WIRE',25000,'scam','High-stakes M&A closing wire! Verify the law firm domain and escrow callback.', 'X-Ray Header [1] shows a lookalike domain (sterling-llp.co instead of .com).',[{k:'FROM:',h:'Closing Partner &lt;m.reed@sterling-llp.co&gt;'},{k:'SUBJECT:',h:'FINAL ESCROW: $25,000 Earnest Deposit Due 3:00 PM'}],'<p>Per our NDA, wire the <strong class="money-val">$25,000</strong> earnest deposit to the updated escrow account immediately to hold exclusivity.</p>',{1:{v:'m.reed@sterling-llp.<mark>co [TLD SPOOF]</mark>',n:'Real counsel uses sterling-llp.com, not .co.'},2:{v:'Escrow_Routing.pdf <mark>[ALTERED IBAN]</mark>',n:'Bank account belongs to an unrelated shell LLC.'},3:{v:'DEAL ROOM // <mark>ESCROW UNCHANGED</mark>',n:'Verified closing portal shows different routing numbers.'},4:{v:'AI SCORE: <mark>89% LEGAL JARGON CLONE</mark>',n:'Mimics M&A closing pressure.'},5:{v:'DOMAIN AGE: <mark>18 HOURS OLD</mark>',n:'Registered right before closing week.'}},'Capital protected! TLD swaps (.com vs .co) are a classic M&A heist.','Wiring to that .co spoof lost $25,000 in earnest capital.'),
+    mkCase(2,'#F59E0B',false,2,'FRAGMENT #2: Fake DocuSign envelope steals treasury credentials.',{p:'claire',n:'Claire Bennett',r:'Treasury • DocuSign'},'T4 CASE 02 // TREASURY DOCUSIGN','FINANCE EMAIL',20000,'scam','A DocuSign request asks you to sign an "Updated Treasury Authorization" by entering your SSO password.','DocuSign never asks for your corporate email password to view a document!',[{k:'FROM:',h:'DocuSign Service &lt;docs@docusign-secure-view.net&gt;'},{k:'SUBJECT:',h:'Signature Needed: Treasury Signer Update'}],'<p>You have a confidential treasury document waiting. Click to review and enter your work email password to unlock: <u>[REVIEW DOCUMENT]</u></p>',{1:{v:'docs@<mark>docusign-secure-view.net [SPOOF]</mark>',n:'Official DocuSign emails come from docusign.net.'},2:{v:'https://<mark>docusign-secure-view.net</mark>/sso',n:'Credential harvester mimicking Microsoft SSO.'},3:{v:'TREASURY LOG // <mark>NO SIGNER CHANGE</mark>',n:'No treasury authorization was initiated.'},4:{v:'AI SCORE: <mark>91% BRAND CLONE</mark>',n:'Pixel-perfect DocuSign template.'},5:{v:'DOMAIN AGE: <mark>5 HOURS OLD</mark>',n:'Freshly registered phishing host.'}},'Locked down! Real DocuSign never asks for your work email password.','Entering SSO credentials there compromised treasury access.'),
+    mkCase(3,'#10B981',false,3,'FRAGMENT #3: Verified quarterly tax remittance notice.',{p:'elena',n:'Elena Rostova, CFO',r:'Tax & Treasury • EFTPS'},'T4 CASE 03 // QUARTERLY TAX FILING','INTERNAL PORTAL',20000,'legit','Check every signal carefully—is this quarterly tax confirmation legitimate?','All 5 scanners return GREEN/VERIFIED. Clear the signal!',[{k:'FROM:',h:'Elena Rostova, CFO &lt;e.rostova@meridianops.com&gt;'},{k:'SUBJECT:',h:'Confirmed: Q4 Federal Estimated Tax Scheduled via EFTPS'}],'<p>FYI Finance — Q4 estimated tax payment has been scheduled directly inside our official IRS EFTPS portal for Friday. Receipt archived in Drive.</p>',{1:{v:'e.rostova@<mark class="safe">meridianops.com [SPF/DKIM PASS]</mark>',n:'Verified internal CFO account.'},2:{v:'<mark class="safe">NO LINKS OR WIRE REQUESTS</mark>',n:'Informational confirmation only.'},3:{v:'TAX CALENDAR // <mark class="safe">Q4 DEADLINE MATCH</mark>',n:'Matches official quarterly schedule.'},4:{v:'AI SCORE: <mark class="safe">10% — HUMAN INTERNAL</mark>',n:'Standard CFO update.'},5:{v:'ORIGIN: <mark class="safe">RALEIGH HQ SERVER</mark>',n:'Verified internal IP.'}},'Clean clear! Verified internal confirmations keep treasury moving smoothly.','False alarm! Freezing scheduled tax filings caused $20,000 in late penalties.'),
+    mkCase(4,'#A855F7',false,5,'FRAGMENT #4: Malicious Web3/crypto wallet drainer linked to NULL.',{p:'devon',n:'Agent Devon Cole',r:'Digital Assets • Treasury'},'T4 CASE 04 // TREASURY WALLET DRAIN','WEB3 ALERT',22000,'scam','A "Security Upgrade" urges you to connect the company hardware wallet and sign a blind transaction.','Never sign a blind SetApprovalForAll contract on an unverified domain!',[{k:'FROM:',h:'VaultGuard Support &lt;alert@vaultguard-claim.io&gt;'},{k:'SUBJECT:',h:'Mandatory Hardware Firmware Migration'}],'<p>Connect your treasury wallet and sign the migration message within 20 minutes to prevent asset lock: <u>https://vaultguard-claim.io/migrate</u></p>',{1:{v:'alert@<mark>vaultguard-claim.io [SPOOF]</mark>',n:'Fake support domain.'},2:{v:'Contract Call: <mark>SetApprovalForAll [DRAINER]</mark>',n:'Grants attacker permission to sweep all tokens.'},3:{v:'HARDWARE VENDOR // <mark>NO MIGRATION</mark>',n:'Firmware updates only happen inside the official desktop app.'},4:{v:'AI SCORE: <mark>95% DRAINER KIT</mark>',n:'Urgent asset-lock fear tactic.'},5:{v:'DOMAIN AGE: <mark>3 HOURS OLD</mark> • Glass Harbor',n:'Linked to NULL Syndicate.'}},'Drainer neutralized! Never sign blind wallet approvals from email links.','Signing that contract swept $22,000 from the digital treasury.'),
+    mkCase(5,'#FF2E4D',false,4,'FRAGMENT #5: NULL Syndicate fake board acquisition raid.',{p:'tasha',n:'Tasha Kim',r:'Executive Defense • Board Raid'},'T4 CASE 05 // BOSS: BOARD WIRE RAID','BOSS RAID',25000,'scam','BOSS RAID! Fake Board Chair + spoofed CFO email demanding a $25,000 confidential retainer!','Check X-Ray [1] and Directory [3]—both domains are brand-new spoofs.',[{k:'FROM:',h:'Board Chair &lt;chair@meridian-board-exec.com&gt;'},{k:'SUBJECT:',h:'STRICTLY CONFIDENTIAL: Acquisition Retainer ($25,000)'}],'<p>The Board just approved a stealth acquisition. Wire <strong class="money-val">$25,000</strong> to the advisor account immediately. Do NOT mention this to Legal or IT.</p>',{1:{v:'chair@<mark>meridian-board-exec.com [EXTERNAL SPOOF]</mark>',n:'Not the real meridianops.com domain.'},2:{v:'<mark>UNVERIFIED OFFSHORE RETAINER</mark>',n:'Bypasses dual-signature treasury controls.'},3:{v:'BOARD MINUTES // <mark>NO STEALTH DEAL</mark>',n:'Board Chair confirmed zero acquisition retainers.'},4:{v:'AI SCORE: <mark>96% EXEC IMPERSONATION</mark>',n:'"Do not tell Legal or IT" is a classic isolation tactic.'},5:{v:'DOMAIN AGE: <mark>90 MINUTES OLD</mark>',n:'Spun up specifically for this raid.'}},'CAPITAL SAVED! Any request saying "Don\'t tell IT or Legal" is a 100% red alert.','NULL bypassed dual approval and drained $25,000.',{isBoss:true,bossSec:15})
+  ],
+  // TIER 5: ARCHITECT (CLOUD SOVEREIGN)
+  [
+    mkCase(1,'#38BDF8',false,2,'FRAGMENT #1: Compromised npm/GitHub package exfiltrates .env secrets.',{p:'raj',n:'Raj Patel',r:'CloudOps • CI/CD Pipeline'},'T5 CASE 01 // SUPPLY CHAIN TYPOSQUAT','DEVOPS ALERT',22000,'scam','A developer PR adds a tiny helper package `cloudflar-kv-sync` (missing the "e"). Scan it!','Typosquatted package name + postinstall script reading environment variables!',[{k:'PR:',h:'feat: add cloudflar-kv-sync@1.0.2'},{k:'AUTHOR:',h:'External Contributor (1st PR)'}],'<p>Added lightweight KV sync helper <code>cloudflar-kv-sync</code> to speed up worker builds. Ready to merge to main!</p>',{1:{v:'Package: <mark>cloudflar-kv-sync [TYPOSQUAT]</mark>',n:'Missing the "e" in cloudflare—unverified author.'},2:{v:'postinstall.js → <mark>EXFILTRATES process.env</mark>',n:'Silently posts STRIPE_WEBHOOK_SECRET &amp; API keys to an external IP.'},3:{v:'APPROVED REGISTRY // <mark>NOT LISTED</mark>',n:'Not an official Cloudflare package.'},4:{v:'AI CODE SCAN: <mark>98% MALICIOUS OBFUSCATION</mark>',n:'Base64-encoded curl beacon hidden in install hook.'},5:{v:'C2 ENDPOINT: <mark>GLASS HARBOR RELAY</mark>',n:'Exfil server belongs to NULL Syndicate.'}},'Supply-chain attack blocked! Always inspect package names and install hooks.','Merging that typosquat leaked production API keys.'),
+    mkCase(2,'#6366F1',false,1,'FRAGMENT #2: Spoofed Cloudflare DNS transfer request.',{p:'raj',n:'Raj Patel',r:'DNS Ops • Domain Security'},'T5 CASE 02 // DNS HIJACK ATTEMPT','CLOUD CONSOLE',20000,'scam','An urgent alert says your domain registrar transfer will complete unless you click "Cancel Transfer".','X-Ray [1] reveals it\'s a fake registrar email trying to steal your Cloudflare login.',[{k:'FROM:',h:'Cloudflare Registrar &lt;billing@cloudflare-dns-auth.org&gt;'},{k:'SUBJECT:',h:'Domain Transfer Initiated for signaloverstaticmedia.com'}],'<p>A domain transfer was requested. If you did not authorize this, log in within 15 minutes to cancel: <u>https://cloudflare-dns-auth.org/cancel</u></p>',{1:{v:'billing@<mark>cloudflare-dns-auth.org [SPOOF]</mark>',n:'Real Cloudflare emails come from cloudflare.com.'},2:{v:'https://<mark>cloudflare-dns-auth.org</mark>/cancel',n:'Phishing page built to capture Cloudflare admin + 2FA.'},3:{v:'REGISTRAR LOCK // <mark>TRANSFER LOCKED</mark>',n:'Direct dashboard check shows domain is safely locked.'},4:{v:'AI SCORE: <mark>93% PANIC LURE</mark>',n:'Uses fear of losing your domain to force a click.'},5:{v:'DOMAIN AGE: <mark>7 HOURS OLD</mark>',n:'Freshly registered lookalike.'}},'DNS defended! Always check your registrar directly instead of clicking panic links.','Entering Cloudflare creds there hijacked DNS records.',{hasInterrupt:true}),
+    mkCase(3,'#10B981',false,3,'FRAGMENT #3: Verified automated SSL certificate renewal.',{p:'raj',n:'Raj Patel',r:'CloudOps • TLS Automation'},'T5 CASE 03 // TLS CERT RENEWAL','INTERNAL PORTAL',18000,'legit','Review this automated TLS certificate renewal log—legit infrastructure or spoof?','Every scanner returns GREEN/VERIFIED. Clear the signal!',[{k:'FROM:',h:'CloudOps Bot &lt;noreply@meridianops.com&gt;'},{k:'SUBJECT:',h:'[INFO] Auto-Renewed TLS Cert for api.meridianops.com'}],'<p>Automated Let\'s Encrypt / Edge TLS certificate renewal succeeded for <code>api.meridianops.com</code>. Valid through March 2027. No action required.</p>',{1:{v:'noreply@<mark class="safe">meridianops.com [DKIM PASS]</mark>',n:'Signed by internal DevOps alert relay.'},2:{v:'<mark class="safe">ZERO EXTERNAL LOGIN LINKS</mark>',n:'Read-only status log.'},3:{v:'EDGE CONSOLE // <mark class="safe">CERT SERIAL MATCH</mark>',n:'Matches active Cloudflare Edge certificate.'},4:{v:'AI SCORE: <mark class="safe">5% — SYSTEM LOG</mark>',n:'Standard automated telemetry.'},5:{v:'ORIGIN: <mark class="safe">INTERNAL CI/CD RUNNER</mark>',n:'Verified corporate cloud subnet.'}},'Clean clear! Knowing normal cloud telemetry prevents alert fatigue.','False alarm! Rolling back a valid TLS cert took the API offline.'),
+    mkCase(4,'#F59E0B',false,5,'FRAGMENT #4: Public S3 bucket extortion bluff traced to NULL.',{p:'tasha',n:'Tasha Kim',r:'Cloud Security • Incident'},'T5 CASE 04 // S3 RANSOM BLUFF','CLOUD CONSOLE',22000,'scam','An attacker claims they downloaded your production database and demands $22,000 in BTC in 2 hours.','Check Intel Directory [3]—the bucket they named is a public marketing assets folder, not a DB!',[{k:'FROM:',h:'ShadowLock &lt;ops@proton-extort.cc&gt;'},{k:'SUBJECT:',h:'WE HAVE YOUR S3 BUCKET — PAY $22,000 BTC'}],'<p>We dumped your AWS bucket <code>public-brand-logos</code>. Pay <strong class="money-val">$22,000</strong> in Bitcoin in 2 hours or we leak everything!</p>',{1:{v:'ops@<mark>proton-extort.cc [EXTORTION]</mark>',n:'Known mass-extortion mailer.'},2:{v:'BTC Wallet: <mark>FLAGGED SCAM ADDRESS</mark>',n:'Linked to dozens of empty-bluff extortion emails.'},3:{v:'AWS AUDIT // <mark>ZERO PRIVATE DATA</mark>',n:'public-brand-logos only holds public PNG logos; DB is encrypted &amp; private.'},4:{v:'AI SCORE: <mark>94% EXTORTION BLUFF</mark>',n:'Automated scraper targeting public marketing buckets.'},5:{v:'ORIGIN: <mark>GLASS HARBOR TOR EXIT</mark>',n:'NULL Syndicate extortion script.'}},'Bluff called! Always verify what data was actually touched before panicking.','Paying a bluff extortion demand wasted $22,000.'),
+    mkCase(5,'#FF2E4D',false,4,'FRAGMENT #5: NULL Syndicate IAM root takeover attempt.',{p:'raj',n:'Raj Patel',r:'CloudOps • Root Raid'},'T5 CASE 05 // BOSS: IAM ROOT RAID','BOSS RAID',25000,'scam','BOSS RAID! Fake AWS Support engineer asking you to run a "diagnostic" IAM policy command!','Never attach AdministratorAccess to an external AWS Account ID!',[{k:'FROM:',h:'AWS Emergency Support &lt;tier3@aws-cloud-rescue.net&gt;'},{k:'SUBJECT:',h:'URGENT: Attach Trust Policy for DDoS Mitigation'}],'<p>Your account is under DDoS attack. Add Trust Account <code>9948-2210-8831</code> with <code>AdministratorAccess</code> immediately so we can mitigate!</p>',{1:{v:'tier3@<mark>aws-cloud-rescue.net [SPOOF]</mark>',n:'AWS Support never emails from .net domains.'},2:{v:'Policy: <mark>CROSS-ACCOUNT ADMIN TAKEOVER</mark>',n:'Gives attacker full root control of your AWS account.'},3:{v:'AWS HEALTH // <mark>ALL SYSTEMS GREEN</mark>',n:'Zero DDoS alerts in your real AWS Health Dashboard.'},4:{v:'AI SCORE: <mark>97% CLOUD SOCIAL ENG</mark>',n:'Classic fake-support takeover.'},5:{v:'DOMAIN AGE: <mark>3 HOURS OLD</mark>',n:'Created for this raid.'}},'CLOUD SOVEREIGN! You blocked a full cross-account IAM takeover.','Attaching that trust policy handed the entire cloud to NULL.',{isBoss:true,bossSec:14})
+  ],
+  // TIER 6: MASTERY (SIGNAL ZERO APEX)
+  [
+    mkCase(1,'#F43F5E',false,1,'FRAGMENT #1: Zero-width invisible character hidden in executive email.',{p:'elena',n:'Elena Rostova, CFO',r:'Apex Desk • Stealth Wire'},'T6 CASE 01 // ZERO-WIDTH STEALTH','APEX WIRE',25000,'scam','Mastery Tier! This wire looks identical to the real domain—run X-Ray [1] to expose invisible characters.','X-Ray [1] reveals a Punycode Cyrillic "a" (xn--meridinops-...)!',[{k:'FROM:',h:'David Sterling &lt;d.sterling@meridiаnops.com&gt;'},{k:'SUBJECT:',h:'Board-Approved Liquidity Transfer ($25,000)'}],'<p>Elena — please release the <strong class="money-val">$25,000</strong> liquidity transfer to our European subsidiary before market close.</p>',{1:{v:'Punycode: <mark>xn--meridinops-8s7a.com [CYRILLIC A]</mark>',n:'IDN homograph attack using a Cyrillic character that looks identical to "a".'},2:{v:'IBAN: <mark>UNREGISTERED CYPRUS ACCOUNT</mark>',n:'Does not match European subsidiary.'},3:{v:'TREASURY // <mark>NO LIQUIDITY CALL</mark>',n:'Zero board resolution on file.'},4:{v:'AI SCORE: <mark>92% STYLE-MATCHED LLM</mark>',n:'Trained on public executive interviews.'},5:{v:'DOMAIN AGE: <mark>12 HOURS OLD</mark> • Glass Harbor',n:'Apex-level NULL spoof.'}},'APEX CATCH! Punycode IDN homographs fool the naked eye—headers never lie.','That invisible Cyrillic character slipped past and drained $25,000.'),
+    mkCase(2,'#A855F7',false,2,'FRAGMENT #2: Browser-in-the-Browser (BitB) fake SSO popup.',{p:'tasha',n:'Tasha Kim',r:'Red Team • BitB Trap'},'T6 CASE 02 // BROWSER-IN-BROWSER SSO','WEB TRAP',22000,'scam','A partner portal opens a sleek Google SSO popup—check if it\'s a real browser window or fake HTML!','Link & Payload [2] exposes a fake HTML address bar inside the webpage.',[{k:'URL:',h:'https://partner-docs-review.co/share'},{k:'POPUP:',h:'Simulated "accounts.google.com" Modal'}],'<p>Sign in with your Google Workspace account inside the popup window to view the encrypted partnership deck.</p>',{1:{v:'Host: <mark>partner-docs-review.co [UNTRUSTED]</mark>',n:'Not a known partner domain.'},2:{v:'DOM Inspect: <mark>FAKE HTML ADDRESS BAR [BitB]</mark>',n:'The "accounts.google.com" bar is just a styled div—cannot be dragged outside the tab.'},3:{v:'PARTNER LIST // <mark>NO DECK SHARED</mark>',n:'Zero pending partner reviews.'},4:{v:'AI SCORE: <mark>96% RED-TEAM KIT</mark>',n:'Advanced Browser-in-the-Browser credential theft.'},5:{v:'DOMAIN AGE: <mark>6 HOURS OLD</mark>',n:'NULL Syndicate infrastructure.'}},'MASTER LEVEL! Browser-in-the-Browser popups can\'t be dragged outside the parent tab.','Typing credentials into that fake HTML popup compromised Google Workspace.',{hasInterrupt:true}),
+    mkCase(3,'#10B981',false,3,'FRAGMENT #3: Verified Sovereign Board Audit—zero red flags.',{p:'elena',n:'Elena Rostova, CFO',r:'Verified Board • Sovereign Audit'},'T6 CASE 03 // SOVEREIGN AUDIT CLEAR','INTERNAL PORTAL',25000,'legit','Mastery test of discipline: high-stakes language, but is it a trap or a real board audit?','Every cryptographic, DNS, and calendar check passes 100% GREEN.',[{k:'FROM:',h:'Elena Rostova, CFO &lt;e.rostova@meridianops.com&gt;'},{k:'SUBJECT:',h:'Final Sign-Off: Annual Sovereign Reserve Audit'}],'<p>Team — our annual reserve audit packet is live in the internal vault. Review via your bookmarked MeridianOps portal before 5 PM EST. No external transfers.</p>',{1:{v:'e.rostova@<mark class="safe">meridianops.com [DMARC/DKIM PASS]</mark>',n:'100% verified cryptographic chain.'},2:{v:'<mark class="safe">NO EXTERNAL LINKS OR ATTACHMENTS</mark>',n:'Directs only to bookmarked internal portal.'},3:{v:'BOARD CALENDAR // <mark class="safe">AUDIT CONFIRMED</mark>',n:'Matches annual governance schedule.'},4:{v:'AI SCORE: <mark class="safe">7% — AUTHENTIC HUMAN</mark>',n:'Zero manipulation patterns.'},5:{v:'DOMAIN AGE: <mark class="safe">11 YEARS OLD</mark> • HQ IP',n:'Verified corporate origin.'}},'ICE IN YOUR VEINS! True mastery means clearing real executive ops without flinching.','False alarm! Blocking the annual reserve audit cost $25,000 in compliance delays.'),
+    mkCase(4,'#38BDF8',false,5,'FRAGMENT #4: MFA Fatigue bombing + fake IT call from NULL.',{p:'devon',n:'Agent Devon Cole',r:'SOC Lead • MFA Bombing'},'T6 CASE 04 // MFA FATIGUE BLITZ','MOBILE + CHAT',22000,'scam','Your phone just buzzed with 14 MFA push prompts in 2 minutes, and "IT" messages you to hit Approve to stop them!','Classic MFA Fatigue attack—never tap Approve to make notifications stop!',[{k:'ALERTS:',h:'14× Push Prompts from "Unknown Login — Frankfurt"'},{k:'CHAT:',h:'"IT_Support_OnCall": Tap Approve once so I can clear the bug!'}],'<p><strong>14 Rapid MFA Prompts:</strong> Approve sign-in? <br><em>Chat:</em> "Hey, our SSO server is glitching—just tap APPROVE once and it\'ll stop buzzing."</p>',{1:{v:'Login Origin: <mark>FRANKFURT VPN [NOT YOU]</mark>',n:'Attacker already has your password and is spamming MFA.'},2:{v:'Chat Account: <mark>EXTERNAL GUEST HANDLE</mark>',n:'Not an internal IT engineer.'},3:{v:'SSO STATUS // <mark>ZERO OUTAGES</mark>',n:'No SSO bug exists.'},4:{v:'AI SCORE: <mark>95% MFA FATIGUE SCRIPT</mark>',n:'Designed to wear you down into tapping Approve.'},5:{v:'IP TRACE: <mark>GLASS HARBOR EXIT NODE</mark>',n:'NULL Syndicate active intrusion.'}},'BLITZ SHUT DOWN! Deny the prompt, reset the password, and report immediately.','Tapping Approve to stop the buzzing let NULL straight into the network.'),
+    mkCase(5,'#FF2E4D',false,4,'FRAGMENT #5: FINAL INTERCEPT — NULL Syndicate Glass Harbor Core exposed!',{p:'nullOps',n:'NULL // SYNDICATE',r:'FINAL BOSS • DUAL-CHANNEL APEX RAID'},'T6 CASE 05 // APEX BOSS: GLASS HARBOR','FINAL BOSS',25000,'scam','FINAL APEX RAID! NULL combines a Punycode CEO email, deepfake voice, and live MFA hijack. 13 seconds!','Triple-threat syndicate raid—LOCKDOWN immediately before the timer hits zero!',[{k:'FROM:',h:'David Sterling &lt;d.sterling@meridiаnops.com&gt;'},{k:'SUBJECT:',h:'FINAL WIRE: $25,000 + LIVE MFA OVERRIDE'}],'<p><em>[Cloned Voice + Email]:</em> "Release <strong class="money-val">$25,000</strong> to Glass Harbor Holdings now."</p><div class="chat-ping"><strong>💬 NULL // GHOST PROXY:</strong> Give me the 6-digit code and I\'ll spare your vault!</div>',{1:{v:'Punycode: <mark>xn--meridinops-8s7a.com [SPOOF]</mark>',n:'Forged executive header.'},2:{v:'<mark>LIVE MFA HIJACK + OFFSHORE WIRE</mark>',n:'Dual-channel syndicate drain.'},3:{v:'HQ STATUS // <mark>CEO LOCKED DOWN</mark>',n:'Executive team confirmed active attack.'},4:{v:'AI SCORE: <mark>99% SYNTHETIC APEX RAID</mark>',n:'Full NULL Syndicate signature.'},5:{v:'ORIGIN: <mark>GLASS HARBOR MAINFRAME</mark>',n:'Final syndicate coordinates captured.'}},'APEX VICTORY! You dismantled NULL Syndicate\'s Glass Harbor operation!','NULL\'s Apex Raid breached the final vault. Study the archive and run it back!',{isBoss:true,bossSec:13})
+  ]
 ];
 
 const MAYA_QUOTES=[
@@ -1002,9 +1049,65 @@ const MAYA_QUOTES=[
 
 const STORE_KEY='signal_zero_stage1_profile';
 const SAVE_RUN_KEY='signal_zero_saved_shift';
-let profile=JSON.parse(localStorage.getItem(STORE_KEY)||'null')||{xp:0,streak:0,bestVault:0,skin:'default',tag:'',email:'',proActive:false,bonusHints:0,bonusHintsExp:0,lastSolved:{},cores:{signal:0,logic:0,strategy:0,capital:0,cloud:0,synthesis:0}};
+let profile=JSON.parse(localStorage.getItem(STORE_KEY)||'null')||{xp:0,streak:0,bestVault:0,crystals:0,gems:0,skin:'default',tag:'',email:'',proActive:false,bonusHints:0,bonusHintsExp:0,selectedTier:0,clearedTiers:{},lastSolved:{},cores:{signal:0,logic:0,strategy:0,capital:0,cloud:0,synthesis:0}};
 if(!profile.cores) profile.cores={signal:0,logic:0,strategy:0,capital:0,cloud:0,synthesis:0};
 if(!profile.lastSolved) profile.lastSolved={};
+if(!profile.clearedTiers) profile.clearedTiers={};
+if(typeof profile.crystals!=='number') profile.crystals=0;
+if(typeof profile.gems!=='number') profile.gems=0;
+if(typeof profile.selectedTier!=='number') profile.selectedTier=0;
+
+let CASES = TIER_CASES[profile.selectedTier] || TIER_CASES[0];
+let activeCoreModalTier = 0;
+let reviewTierIdx = 0;
+let operatorPromptIdx = 0;
+
+function isTierUnlocked(tierIdx) {
+  if (tierIdx === 0 || profile.proActive) return true;
+  if (profile.clearedTiers[tierIdx - 1]) return true;
+  return profile.xp >= TIER_DEFS[tierIdx].xpReq;
+}
+
+function selectTier(tierIdx) {
+  if (!isTierUnlocked(tierIdx)) {
+    const t = TIER_DEFS[tierIdx];
+    SFX.fail();
+    showComic('TIER LOCKED', `CLEAR TIER ${tierIdx} OR EARN ${t.xpReq} XP`);
+    return;
+  }
+  profile.selectedTier = tierIdx;
+  CASES = TIER_CASES[tierIdx];
+  saveProfile();
+  SFX.scan();
+}
+
+function openCoreModal(coreId) {
+  const c = CORE_DEFS.find(x => x.id === coreId); if (!c) return;
+  SFX.scan();
+  activeCoreModalTier = c.tierIdx;
+  const pct = Math.min(100, Math.round(profile.cores[c.id] || 0));
+  document.getElementById('core-modal-title').textContent = `${c.icon} ${c.name} MASTERY CORE`;
+  document.getElementById('core-modal-title').style.color = c.col;
+  document.getElementById('core-modal-desc').textContent = c.desc;
+  document.getElementById('core-modal-how').textContent = c.how;
+  document.getElementById('core-modal-pct').textContent = pct >= 100 ? '100% — IGNITED (MASTERED)' : `${pct}% CHARGED`;
+  const t = TIER_DEFS[c.tierIdx];
+  document.getElementById('core-modal-play').textContent = `▶ DEPLOY TIER ${c.tierIdx+1}: ${t.name}`;
+  document.getElementById('core-modal').classList.add('open');
+}
+
+function deployCoreTier() {
+  closeCoreModal();
+  if (!isTierUnlocked(activeCoreModalTier)) {
+    const t = TIER_DEFS[activeCoreModalTier];
+    showComic('TIER LOCKED', `CLEAR TIER ${activeCoreModalTier} OR EARN ${t.xpReq} XP`);
+    return;
+  }
+  profile.selectedTier = activeCoreModalTier;
+  CASES = TIER_CASES[activeCoreModalTier];
+  saveProfile();
+  startShift();
+}
 
 function getAvailablePaidHints() {
   if (profile.proActive) return Infinity;
@@ -1018,7 +1121,7 @@ function updatePassUI() {
   const banner = document.getElementById('pass-status-banner');
   const topBtn = document.getElementById('proTopBtn');
   if (profile.proActive) {
-    banner.textContent = 'STATUS: ⚡ PRO AGENCY PASS ACTIVE — Unlimited Hints & Infinite Rig Energy';
+    banner.textContent = 'STATUS: ⚡ PRO AGENCY PASS ACTIVE — Unlimited Hints, Infinite Rig & All 6 Tiers';
     topBtn.textContent = '⚡ PRO ACTIVE';
   } else {
     const paid = getAvailablePaidHints();
@@ -1055,7 +1158,7 @@ async function redeemCodeOrEmail() {
       saveProfile();
       SFX.core(); triggerFxFlash('amber');
       msg.style.color = '#10B981';
-      msg.textContent = '✔ PRO AGENCY PASS SYNCED! Unlimited Hints & Infinite Rig Energy active.';
+      msg.textContent = '✔ PRO AGENCY PASS SYNCED! Unlimited Hints, Infinite Rig & All 6 Tiers unlocked.';
     } else {
       profile.bonusHints = (getAvailablePaidHints() === Infinity ? 0 : getAvailablePaidHints()) + Number(data.credits || 0);
       profile.bonusHintsExp = Math.max(profile.bonusHintsExp || 0, Number(data.expiresAt || 0));
@@ -1077,15 +1180,16 @@ async function loadDailyCases() {
   const params = new URLSearchParams(window.location.search);
   const team = (params.get('team') || 'default').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 32) || 'default';
   if (team !== 'default') {
-    document.getElementById('pack-kicker').textContent = `TEAM DRILL: ${team.toUpperCase()} // 5 CASES • 6 CORES`;
+    document.getElementById('pack-kicker').textContent = `TEAM DRILL: ${team.toUpperCase()} // 6 TIERS • 6 CORES`;
   }
   try {
     const res = await fetch(`${API_ENDPOINT}/cases/today?team=${encodeURIComponent(team)}`);
     if (!res.ok) return;
     const data = await res.json();
     if (Array.isArray(data?.cases) && data.cases.length === 5) {
-      CASES = data.cases;
-      if (data.label) document.getElementById('pack-kicker').textContent = `${data.label} // 5 CASES • 6 CORES`;
+      TIER_CASES[0] = data.cases;
+      if (profile.selectedTier === 0) CASES = TIER_CASES[0];
+      if (data.label) document.getElementById('pack-kicker').textContent = `${data.label} // 6 TIERS • 6 CORES`;
     }
   } catch (_) {}
 }
@@ -1093,8 +1197,8 @@ async function loadDailyCases() {
 let lastChessIdx=-1;
 let lastScoreSubmitted = false;
 let hasFinishedDebrief = false;
-let run={idx:0,vault:50000,energy:100,streak:0,maxMult:1,correct:0,bonusWins:0,hints:2,startTime:0,elapsed:0,active:false,solved:{},usedTools:{},clues:{},clockT:null,bossT:null,intT:null,bonusT:null,intActive:false,bonusDone:false};
-const RANKS=[{min:0,n:'ANALYST I'},{min:250,n:'FIELD INVESTIGATOR'},{min:650,n:'CYBER FORENSICS LEAD'},{min:1300,n:'CHIEF SIGNAL OFFICER'}];
+let run={tierIdx:0,idx:0,vault:50000,energy:100,streak:0,maxMult:1,correct:0,bonusWins:0,hints:2,startTime:0,elapsed:0,active:false,solved:{},usedTools:{},clues:{},clockT:null,bossT:null,intT:null,bonusT:null,intActive:false,bonusDone:false};
+const RANKS=[{min:0,n:'ANALYST I'},{min:250,n:'FIELD INVESTIGATOR'},{min:650,n:'CYBER FORENSICS LEAD'},{min:1300,n:'CHIEF SIGNAL OFFICER'},{min:2500,n:'APEX COMMANDER'}];
 const getRank=xp=>RANKS.reduce((a,r)=>xp>=r.min?r.n:a,RANKS[0].n);
 function saveProfile(){ localStorage.setItem(STORE_KEY,JSON.stringify(profile)); syncHome(); }
 function sanitizeTag(raw){ return String(raw||'').toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,16); }
@@ -1114,7 +1218,7 @@ function persistShiftState() {
   if (!run.active) return;
   const hasProgress = Object.keys(run.solved || {}).length > 0 || Object.values(run.usedTools || {}).some(arr => arr.length > 0);
   if (!hasProgress) { localStorage.removeItem(SAVE_RUN_KEY); return; }
-  localStorage.setItem(SAVE_RUN_KEY, JSON.stringify({ idx:run.idx, vault:run.vault, energy:run.energy, streak:run.streak, maxMult:run.maxMult, correct:run.correct, bonusWins:run.bonusWins, hints:run.hints, elapsed:run.elapsed, solved:run.solved, usedTools:run.usedTools, clues:run.clues }));
+  localStorage.setItem(SAVE_RUN_KEY, JSON.stringify({ tierIdx:run.tierIdx, idx:run.idx, vault:run.vault, energy:run.energy, streak:run.streak, maxMult:run.maxMult, correct:run.correct, bonusWins:run.bonusWins, hints:run.hints, elapsed:run.elapsed, solved:run.solved, usedTools:run.usedTools, clues:run.clues }));
 }
 
 function renderCast(){
@@ -1130,19 +1234,37 @@ function renderCast(){
   cast.forEach(x=>applyAvatar(document.getElementById('cast-av-'+x.k),x.k));
 }
 
+function renderTiers() {
+  const el = document.getElementById('home-tiers-grid'); if (!el) return;
+  el.innerHTML = TIER_DEFS.map(t => {
+    const unlocked = isTierUnlocked(t.id);
+    const cleared = !!profile.clearedTiers[t.id];
+    const selected = profile.selectedTier === t.id;
+    const badge = cleared ? '✔ CLEARED' : unlocked ? 'READY' : `🔒 ${t.xpReq} XP`;
+    return `<div class="tier-card ${unlocked?'':'locked'} ${cleared?'cleared':''} ${selected?'selected':''}" style="--t-col:${t.col}" onclick="selectTier(${t.id})"><div class="tier-num">TIER ${t.id+1}</div><div class="tier-name">${t.name}</div><div class="tier-sub">${t.sub}</div><div class="tier-badge">${badge}</div></div>`;
+  }).join('');
+  const cur = TIER_DEFS[profile.selectedTier] || TIER_DEFS[0];
+  document.getElementById('selected-tier-lbl').textContent = `TIER ${cur.id+1}: ${cur.name} SELECTED`;
+  document.getElementById('btn-deploy-tier').textContent = `▶ DEPLOY TIER ${cur.id+1}: ${cur.name}`;
+}
+
 function renderCores(id){
   const el=document.getElementById(id); if(!el) return;
   el.innerHTML=CORE_DEFS.map(c=>{
-    const pct=Math.min(100,Math.round(profile.cores[c.id]||0)), lit=c.active&&pct>=100;
-    return `<div class="core-socket ${c.active?'':'locked'} ${lit?'ignited':''}" style="--c-col:${c.col}"><div class="core-gem"><span>${c.icon}</span></div><div class="core-name">${c.name}</div><div class="core-pct">${c.active?(lit?'IGNITED':pct+'%'):'PHASE 2'}</div><div class="core-bar"><div class="core-fill" style="width:${c.active?pct:0}%"></div></div></div>`;
+    const pct=Math.min(100,Math.round(profile.cores[c.id]||0)), lit=pct>=100;
+    return `<div class="core-socket ${lit?'ignited':''}" style="--c-col:${c.col}" onclick="openCoreModal('${c.id}')"><div class="core-gem"><span>${c.icon}</span></div><div class="core-name">${c.name}</div><div class="core-pct">${lit?'IGNITED':pct+'%'}</div><div class="core-bar"><div class="core-fill" style="width:${pct}%"></div></div></div>`;
   }).join('');
 }
 
 function chargeCore(id,d){
-  const def=CORE_DEFS.find(c=>c.id===id); if(!def||!def.active) return;
+  const def=CORE_DEFS.find(c=>c.id===id); if(!def) return;
   const b=profile.cores[id]||0, a=Math.min(100,b+d);
   profile.cores[id]=a; saveProfile();
-  if(b<100&&a>=100){ SFX.core(); triggerFxFlash('amber'); showComic('MASTERY CORE IGNITED',def.name+' CORE AT 100%!'); }
+  if(b<100&&a>=100){
+    profile.gems += 2; saveProfile();
+    SFX.core(); triggerFxFlash('amber');
+    showComic('MASTERY CORE IGNITED', def.name+' CORE 100% • +2 💎 GEMS!');
+  }
 }
 
 function syncHome(){
@@ -1150,16 +1272,17 @@ function syncHome(){
   document.getElementById('rankBadgeTop').textContent='RANK: '+r;
   document.getElementById('home-rank').textContent=r;
   document.getElementById('home-xp').textContent=profile.xp+' XP';
+  document.getElementById('home-gems').textContent=`${profile.crystals} 💠 • ${profile.gems} 💎`;
   document.getElementById('home-streak').textContent=profile.streak+(profile.streak===1?' DAY':' DAYS');
   document.getElementById('home-best').textContent='$'+profile.bestVault.toLocaleString();
-  const lit=['signal','logic','strategy'].filter(k=>(profile.cores[k]||0)>=100).length;
-  document.getElementById('cores-lit-count').textContent=`${lit} / 3 STAGE 1 CORES IGNITED`;
+  const lit=CORE_DEFS.filter(c=>(profile.cores[c.id]||0)>=100).length;
+  document.getElementById('cores-lit-count').textContent=`${lit} / 6 MASTERY CORES IGNITED`;
+  renderTiers();
   renderCores('home-cores-grid');
   updatePassUI();
-  document.body.classList.remove('skin-amber','skin-overdrive');
-  if(profile.skin==='amber') document.body.classList.add('skin-amber');
-  if(profile.skin==='overdrive') document.body.classList.add('skin-overdrive');
-  ['default','amber','overdrive'].forEach(s=>document.getElementById('skin-'+s)?.classList.toggle('active',s===profile.skin));
+  document.body.classList.remove('skin-amber','skin-overdrive','skin-crimson','skin-gold');
+  if(profile.skin!=='default') document.body.classList.add('skin-'+profile.skin);
+  ['default','amber','overdrive','crimson','gold'].forEach(s=>document.getElementById('skin-'+s)?.classList.toggle('active',s===profile.skin));
 
   const saved = JSON.parse(localStorage.getItem(SAVE_RUN_KEY) || 'null');
   const rBtn = document.getElementById('btn-resume-shift');
@@ -1167,14 +1290,16 @@ function syncHome(){
   const scannedAny = Object.values(saved?.usedTools || {}).some(arr => arr.length > 0);
   if (saved && solvedCount < 5 && (solvedCount > 0 || scannedAny)) {
     rBtn.style.display = 'inline-block';
-    rBtn.textContent = `▶ RESUME SHIFT (${solvedCount}/5 SOLVED)`;
+    rBtn.textContent = `▶ RESUME T${(saved.tierIdx||0)+1} (${solvedCount}/5 SOLVED)`;
   } else rBtn.style.display = 'none';
 }
 
 function setSkin(s){
   if(s==='amber'&&profile.xp<150) return showComic('LOCKED RIG','EARN 150 XP FOR AMBER COMMAND');
   if(s==='overdrive'&&profile.xp<350) return showComic('LOCKED RIG','EARN 350 XP FOR NEON OVERDRIVE');
-  profile.skin=s; saveProfile(); SFX.scan();
+  if(s==='crimson'&&profile.gems<5) return showComic('LOCKED RIG','EARN 5 💎 GEMS FOR CRIMSON SYNDICATE');
+  if(s==='gold'&&profile.gems<10) return showComic('LOCKED RIG','EARN 10 💎 GEMS FOR SOVEREIGN GOLD');
+  profile.skin=s; saveProfile(); SFX.scan(); triggerFxFlash('amber');
 }
 
 function showScreen(id, pushHash = true){
@@ -1191,20 +1316,30 @@ function openReviewScreen(caseIdx = 0) {
   if (run.active) persistShiftState();
   clearTimers(); run.active = false;
   document.getElementById('bonus-modal').classList.remove('open');
+  reviewTierIdx = profile.selectedTier || 0;
   showScreen('screen-review');
   renderReviewCase(caseIdx);
 }
 
+function setReviewTier(tIdx) {
+  reviewTierIdx = tIdx;
+  renderReviewCase(0);
+}
+
 function renderReviewCase(idx) {
+  const tierTabs = document.getElementById('review-tier-tabs');
+  tierTabs.innerHTML = TIER_DEFS.map(t => `<button class="review-tab ${t.id===reviewTierIdx?'active':''}" onclick="setReviewTier(${t.id})">T${t.id+1}: ${t.name}</button>`).join('');
+
+  const tierCases = TIER_CASES[reviewTierIdx] || TIER_CASES[0];
   const tabs = document.getElementById('review-tabs');
-  tabs.innerHTML = CASES.map((c, i) => {
-    const st = profile.lastSolved?.[i];
+  tabs.innerHTML = tierCases.map((c, i) => {
+    const st = profile.lastSolved?.[`${reviewTierIdx}-${i}`];
     const mark = st === 'win' ? ' ✔' : st === 'fail' ? ' ✕' : '';
     return `<button class="review-tab ${i === idx ? 'active' : ''}" onclick="renderReviewCase(${i})">CASE 0${i+1}${mark}</button>`;
   }).join('');
 
-  const c = CASES[idx];
-  const st = profile.lastSolved?.[idx];
+  const c = tierCases[idx];
+  const st = profile.lastSolved?.[`${reviewTierIdx}-${idx}`];
   const statusBadge = st === 'win'
     ? '<span style="color:#10B981;font-family:var(--f-mono);font-weight:700;">✔ YOU CAUGHT THIS</span>'
     : st === 'fail'
@@ -1310,7 +1445,10 @@ function startShift(){
   initAudio(); clearTimers(); localStorage.removeItem(SAVE_RUN_KEY);
   lastScoreSubmitted = false;
   hasFinishedDebrief = false;
-  run={idx:0,vault:50000,energy:100,streak:0,maxMult:1,correct:0,bonusWins:0,hints:2,startTime:0,elapsed:0,active:true,solved:{},usedTools:{},clues:{},clockT:null,bossT:null,intT:null,bonusT:null,intActive:false,bonusDone:false};
+  const tIdx = profile.selectedTier || 0;
+  CASES = TIER_CASES[tIdx] || TIER_CASES[0];
+  document.getElementById('hud-tier-lbl').textContent = `TIER ${tIdx+1}: ${TIER_DEFS[tIdx].name}`;
+  run={tierIdx:tIdx,idx:0,vault:50000,energy:100,streak:0,maxMult:1,correct:0,bonusWins:0,hints:2,startTime:0,elapsed:0,active:true,solved:{},usedTools:{},clues:{},clockT:null,bossT:null,intT:null,bonusT:null,intActive:false,bonusDone:false};
   showScreen('screen-play', false); beginClockLoop(0); loadCase(0);
 }
 
@@ -1320,7 +1458,11 @@ function resumeSavedShift(){
   initAudio(); clearTimers();
   lastScoreSubmitted = false;
   hasFinishedDebrief = false;
-  run={clues:{}, ...s, active:true, clockT:null, bossT:null, intT:null, bonusT:null, intActive:false, bonusDone:false};
+  const tIdx = s.tierIdx || 0;
+  profile.selectedTier = tIdx;
+  CASES = TIER_CASES[tIdx] || TIER_CASES[0];
+  document.getElementById('hud-tier-lbl').textContent = `TIER ${tIdx+1}: ${TIER_DEFS[tIdx].name}`;
+  run={tierIdx:tIdx, clues:{}, ...s, active:true, clockT:null, bossT:null, intT:null, bonusT:null, intActive:false, bonusDone:false};
   showScreen('screen-play', false); beginClockLoop(s.elapsed||0); loadCase(s.idx||0);
 }
 
@@ -1489,6 +1631,7 @@ function submitVerdict(choice){
   if(!run.active||run.intActive||run.solved[run.idx]) return;
   clearInterval(run.bossT);
   const c=CASES[run.idx], ok=(choice===c.ans);
+  const tierCore = TIER_DEFS[run.tierIdx]?.core || 'signal';
   run.solved[run.idx]=ok?'win':'fail';
   applyAvatar(document.getElementById('verdict-avatar'),'vance');
   const st=document.getElementById('verdict-stamp'), dl=document.getElementById('verdict-delta');
@@ -1496,9 +1639,9 @@ function submitVerdict(choice){
     run.correct++; run.streak++; run.energy=Math.min(100,run.energy+30);
     SFX.win(run.streak); triggerFxFlash(run.streak>=3?'amber':'emerald');
     st.className='stamp-banner'; st.textContent=c.ans==='scam'?'BREACH BLOCKED':'SIGNAL VERIFIED';
-    dl.style.color='#22C55E'; dl.textContent=`🪙 $${c.stakes.toLocaleString()} PROTECTED • +30% RIG • +20% SIGNAL CORE`;
+    dl.style.color='#22C55E'; dl.textContent=`🪙 $${c.stakes.toLocaleString()} PROTECTED • +30% RIG • +20% ${tierCore.toUpperCase()} CORE`;
     document.getElementById('verdict-explain').textContent=c.win;
-    chargeCore('signal',20);
+    chargeCore(tierCore,20);
   } else {
     run.streak=0; run.vault=Math.max(0,run.vault-c.stakes); run.energy=Math.min(100,run.energy+25);
     SFX.fail(); triggerFxFlash('crimson');
@@ -1548,7 +1691,7 @@ function finishBonus(won,msg,coreId,amt){
   persistShiftState(); updateHUD();
   const btn=document.getElementById('bonus-continue-btn');
   const nextOpen=CASES.findIndex((_,i)=>!run.solved[i]);
-  btn.textContent=nextOpen===-1?'OPEN CLASSIFIED DOSSIER ▶':`DEPLOY CASE 0${nextOpen+1} ▶`;
+  btn.textContent=nextOpen===-1?'OPEN COMIC DEBRIEF ▶':`DEPLOY CASE 0${nextOpen+1} ▶`;
   btn.style.display='inline-block';
 }
 
@@ -1559,7 +1702,7 @@ function closeBonusAndAdvance(){
 }
 
 function bAnomaly(arena){
-  document.getElementById('bonus-core-tag').textContent='💎 LOGIC CORE (+50%)';
+  document.getElementById('bonus-core-tag').textContent='💎 LOGIC CORE (+25%)';
   document.getElementById('bonus-title').textContent='4×4 SIGNAL-IN-THE-NOISE GRID';
   document.getElementById('bonus-prompt').textContent='Tap the single mutated glyph inside the 4×4 matrix.';
   const pairs=[['◈','◇'],['⬢','⬡'],['▲','△'],['❖','✦'],['◉','◎'],['▣','▢']];
@@ -1567,14 +1710,14 @@ function bAnomaly(arena){
   const g=document.createElement('div'); g.className='anomaly-grid';
   for(let i=0;i<16;i++){
     const btn=document.createElement('button'); btn.className='anomaly-cell'; btn.textContent=i===odd?o:b;
-    btn.onclick=()=>finishBonus(i===odd,i===odd?'ANOMALY ISOLATED!':'WRONG NODE.','logic',50);
+    btn.onclick=()=>finishBonus(i===odd,i===odd?'ANOMALY ISOLATED!':'WRONG NODE.','logic',25);
     g.appendChild(btn);
   }
   arena.appendChild(g);
 }
 
 function bChess(arena){
-  document.getElementById('bonus-core-tag').textContent='💎 STRATEGY CORE (+34%)';
+  document.getElementById('bonus-core-tag').textContent='💎 STRATEGY CORE (+25%)';
   document.getElementById('bonus-title').textContent='CHESS FIREWALL SNAP';
   const puzzles=[
     {t:'Tap where your Cyan Rook (♖) delivers Back-Rank Checkmate!', m:{'0,3':'♚','1,2':'♟','1,3':'♟','3,0':'♖','3,3':'♔'}, a:'0,0'},
@@ -1592,14 +1735,14 @@ function bChess(arena){
     const k=`${r},${c}`, sq=document.createElement('div');
     sq.className='chess-sq '+((r+c)%2===0?'light':'dark');
     if(p.m[k]) sq.innerHTML=`<span style="color:${'♖♕♔'.includes(p.m[k])?'#00F0FF':'#FF2E4D'}">${p.m[k]}</span>`;
-    sq.onclick=()=>finishBonus(k===p.a,k===p.a?'CHECKMATE DELIVERED!':'NOT MATE — TARGET ESCAPED.','strategy',34);
+    sq.onclick=()=>finishBonus(k===p.a,k===p.a?'CHECKMATE DELIVERED!':'NOT MATE — TARGET ESCAPED.','strategy',25);
     b.appendChild(sq);
   }
   arena.appendChild(b);
 }
 
 function bDomino(arena){
-  document.getElementById('bonus-core-tag').textContent='💎 STRATEGY CORE (+34%)';
+  document.getElementById('bonus-core-tag').textContent='💎 STRATEGY CORE (+25%)';
   document.getElementById('bonus-title').textContent='DOMINO PIP VAULT';
   document.getElementById('bonus-prompt').textContent='Sum all glowing pips across the 3 tiles.';
   const pm={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
@@ -1609,12 +1752,12 @@ function bDomino(arena){
   arena.appendChild(row);
   const opts=new Set([tot]); while(opts.size<4){ const v=tot+[-3,-2,-1,1,2,3,4][Math.floor(Math.random()*7)]; if(v>5) opts.add(v); }
   const pad=document.createElement('div'); pad.className='keypad-grid';
-  [...opts].sort(()=>Math.random()-0.5).forEach(n=>{ const btn=document.createElement('button'); btn.className='keypad-btn'; btn.textContent=n; btn.onclick=()=>finishBonus(n===tot,n===tot?`CODE ${tot} CRACKED!`:`CODE WAS ${tot}.`,'strategy',34); pad.appendChild(btn); });
+  [...opts].sort(()=>Math.random()-0.5).forEach(n=>{ const btn=document.createElement('button'); btn.className='keypad-btn'; btn.textContent=n; btn.onclick=()=>finishBonus(n===tot,n===tot?`CODE ${tot} CRACKED!`:`CODE WAS ${tot}.`,'strategy',25); pad.appendChild(btn); });
   arena.appendChild(pad);
 }
 
 function bGo(arena){
-  document.getElementById('bonus-core-tag').textContent='💎 STRATEGY CORE (+34%)';
+  document.getElementById('bonus-core-tag').textContent='💎 STRATEGY CORE (+25%)';
   document.getElementById('bonus-title').textContent='GO TERRITORY CAPTURE';
   document.getElementById('bonus-prompt').textContent='Tap the single open orthogonal liberty next to the Crimson stone.';
   const tr=1+Math.floor(Math.random()*3), tc=1+Math.floor(Math.random()*3), dirs=[[-1,0],[1,0],[0,-1],[0,1]], oi=Math.floor(Math.random()*4);
@@ -1624,14 +1767,14 @@ function bGo(arena){
     const k=`${r},${c}`, pt=document.createElement('div'); pt.className='go-pt';
     if(r===tr&&c===tc) pt.innerHTML='<div class="go-stone crimson"></div>';
     else if(cy.has(k)) pt.innerHTML='<div class="go-stone cyan"></div>';
-    pt.onclick=()=>finishBonus(k===ans,k===ans?'ATARI CAPTURE!':'LIBERTY STAYED OPEN.','strategy',34);
+    pt.onclick=()=>finishBonus(k===ans,k===ans?'ATARI CAPTURE!':'LIBERTY STAYED OPEN.','strategy',25);
     b.appendChild(pt);
   }
   arena.appendChild(b);
 }
 
 function bWave(arena){
-  document.getElementById('bonus-core-tag').textContent='💎 LOGIC CORE (+50%)';
+  document.getElementById('bonus-core-tag').textContent='💎 LOGIC CORE (+25%)';
   document.getElementById('bonus-title').textContent='WAVEFORM MEMORY LOCK';
   document.getElementById('bonus-prompt').textContent='Watch & listen to the 4-bell sequence, then repeat it.';
   const pads=[{n:'ALPHA',c:'#00F0FF',f:523.25},{n:'THETA',c:'#A855F7',f:659.25},{n:'GAMMA',c:'#FFB020',f:783.99},{n:'DELTA',c:'#10B981',f:987.77}];
@@ -1642,7 +1785,7 @@ function bWave(arena){
     btn.onclick=()=>{
       if(locked||run.bonusDone) return;
       playBell(p.f,0.45,0.14); btn.classList.add('lit'); setTimeout(()=>btn.classList.remove('lit'),180);
-      if(i===seq[step]){ step++; if(step===seq.length) finishBonus(true,'WAVEFORM SEALED!','logic',50); }
+      if(i===seq[step]){ step++; if(step===seq.length) finishBonus(true,'WAVEFORM SEALED!','logic',25); }
       else finishBonus(false,'FREQUENCY MISMATCH.','logic',0);
     };
     g.appendChild(btn); return btn;
@@ -1656,37 +1799,99 @@ function bWave(arena){
   },500+i*500));
 }
 
+function getOperatorPrompts() {
+  const tier = TIER_DEFS[run.tierIdx] || TIER_DEFS[0];
+  const wonTier = run.correct >= 4;
+  return [
+    wonTier
+      ? `"Outstanding work on Tier ${tier.id+1} (${tier.name}), Operator! You protected $${run.vault.toLocaleString()} and kept NULL out of the vault. Lock your tag on the scoreboard or advance to the next tier!"`
+      : `"Tough shift on Tier ${tier.id+1} (${tier.name})—NULL slipped through ${5-run.correct} case(s). Hit INSPECT ANSWERS right here to study the exact red flags, then run it back stronger!"`,
+    `"Pro Tip: Always run X-Ray Header [1] and Geo-IP [5] first—90% of homoglyphs and burner domains light up immediately."`,
+    `"Want to unlock Crimson Syndicate & Sovereign Gold skins? Collect 💎 Gems by clearing tiers, igniting all 6 Mastery Cores, and finding all 5 NULL Clues!"`
+  ];
+}
+
+function cycleOperatorPrompt() {
+  SFX.scan();
+  const prompts = getOperatorPrompts();
+  operatorPromptIdx = (operatorPromptIdx + 1) % prompts.length;
+  document.getElementById('comic-speech-txt').textContent = prompts[operatorPromptIdx];
+}
+
+function scrollToScoreboard() {
+  document.getElementById('scoreboard-anchor')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function deployNextTier() {
+  const next = Math.min(TIER_DEFS.length - 1, (run.tierIdx || 0) + 1);
+  profile.selectedTier = next;
+  saveProfile();
+  startShift();
+}
+
 function finishShift(){
   clearTimers(); run.active=false; localStorage.removeItem(SAVE_RUN_KEY);
   hasFinishedDebrief = true;
+  operatorPromptIdx = 0;
+
+  const tIdx = run.tierIdx || 0;
+  const tier = TIER_DEFS[tIdx] || TIER_DEFS[0];
   const clueCount = Object.keys(run.clues || {}).length;
+  const wonTier = run.correct >= 4;
   const grade=run.correct===5&&run.bonusWins>=4?'S+':run.correct===5?'S':run.correct===4?'A':run.correct===3?'B':'C';
-  const xp=Math.round(run.correct*90+run.bonusWins*75+run.vault/500+run.maxMult*20+(clueCount===5?250:0));
-  profile.xp+=xp; profile.streak=Math.max(1,profile.streak+1); profile.bestVault=Math.max(profile.bestVault,run.vault);
-  profile.lastSolved = { ...run.solved };
+  const xp=Math.round(run.correct*90+run.bonusWins*75+run.vault/500+run.maxMult*20+(clueCount===5?250:0)+(tIdx*40));
+  const crystalsEarned = run.correct + run.bonusWins;
+  const gemsEarned = (wonTier ? 1 : 0) + (clueCount === 5 ? 2 : 0);
+
+  profile.xp += xp;
+  profile.crystals += crystalsEarned;
+  profile.gems += gemsEarned;
+  profile.streak = Math.max(1, profile.streak + 1);
+  profile.bestVault = Math.max(profile.bestVault, run.vault);
+  if (wonTier) profile.clearedTiers[tIdx] = true;
+  Object.keys(run.solved).forEach(k => { profile.lastSolved[`${tIdx}-${k}`] = run.solved[k]; });
   saveProfile();
 
-  applyAvatar(document.getElementById('res-vance-avatar'),'vance');
+  const comicBox = document.getElementById('comic-debrief');
+  comicBox.classList.toggle('loss', !wonTier);
+  const speakerAv = document.getElementById('res-vance-avatar');
+  speakerAv.style.setProperty('--p-col', wonTier ? '#00F0FF' : '#FF2E4D');
+  applyAvatar(speakerAv, wonTier ? 'vance' : 'nullOps');
+  document.getElementById('comic-speaker-lbl').textContent = wonTier
+    ? `DIRECTOR MARCUS VANCE // TIER ${tIdx+1} CLEARED`
+    : `NULL // SYNDICATE TAUNT — VAULT BREACHED`;
+  document.getElementById('comic-speech-txt').textContent = getOperatorPrompts()[0];
+
+  const nextBtn = document.getElementById('btn-next-tier');
+  if (wonTier && tIdx < TIER_DEFS.length - 1) {
+    nextBtn.style.display = 'inline-block';
+    nextBtn.textContent = `⚡ ADVANCE TO TIER ${tIdx+2}: ${TIER_DEFS[tIdx+1].name} ▶`;
+  } else {
+    nextBtn.style.display = 'none';
+  }
+
+  document.getElementById('res-tier-kicker').textContent = `TIER ${tIdx+1}: ${tier.name} COMPLETE // CLASSIFIED DOSSIER`;
   document.getElementById('res-grade').textContent=grade;
   document.getElementById('res-vault').textContent='$'+run.vault.toLocaleString();
   document.getElementById('res-acc').textContent=`${run.correct}/5 • ${run.bonusWins}/5`;
   document.getElementById('res-time').textContent=run.elapsed.toFixed(1)+'s';
+  document.getElementById('res-gems-earned').textContent=`+${crystalsEarned} 💠 • +${gemsEarned} 💎`;
   document.getElementById('res-xp').textContent=`+${xp} XP • ${clueCount}/5`;
-  document.getElementById('res-null-taunt').textContent=run.correct===5?'NULL: "Clean sweep. Midnight shift escalates."':'NULL: "Left a crack in the vault. Rematch at midnight."';
   document.getElementById('syndicate-reveal').classList.toggle('unlocked', clueCount === 5);
 
   renderCores('res-cores-grid');
   const badges=[];
   if(clueCount===5) badges.push('🕵️ SYNDICATE HUNTER (5/5 CLUES)');
-  if(['signal','logic','strategy'].every(k=>(profile.cores[k]||0)>=100)) badges.push('💎 TRI-CORE IGNITED');
+  if(CORE_DEFS.every(c=>(profile.cores[c.id]||0)>=100)) badges.push('👑 ALL 6 CORES IGNITED');
   if(run.correct===5) badges.push('🛡 ZERO-BREACH SWEEP');
   if(run.bonusWins===5) badges.push('🧠 5/5 DR. MAYA COGNITIVE');
+  if(wonTier) badges.push(`🏅 TIER ${tIdx+1}: ${tier.name} CLEARED`);
   if(!badges.length) badges.push('🎯 ACTIVE OPERATIVE');
   document.getElementById('res-badges').innerHTML=badges.map(b=>`<span class="badge-chip">${b}</span>`).join('');
   if (profile.tag) document.getElementById('op-tag').value = profile.tag;
   document.getElementById('funnel-msg').textContent = '';
   loadLiveLeaderboard(grade);
-  setOrbState('cyan','Operation complete! Download your PNG Scorecard or review answers.');
+  setOrbState('cyan','Operation complete! Download your Comic Scorecard or advance tiers.');
   showScreen('screen-results', false);
 }
 
@@ -1760,18 +1965,19 @@ function downloadScorecardPNG() {
   const tag = sanitizeTag(document.getElementById('op-tag').value || profile.tag) || 'OPERATOR';
   const grade = document.getElementById('res-grade').textContent;
   const clues = Object.keys(run.clues || {}).length;
+  const tier = TIER_DEFS[run.tierIdx] || TIER_DEFS[0];
 
   ctx.fillStyle = '#060A11'; ctx.fillRect(0, 0, 1200, 675);
   ctx.strokeStyle = '#00F0FF'; ctx.lineWidth = 4; ctx.strokeRect(20, 20, 1160, 635);
   drawOfficialSigil(ctx, 110, 105, 56, '#00F0FF', '#FFB020', 1);
 
   ctx.fillStyle = '#FFB020'; ctx.font = '700 20px "JetBrains Mono", monospace';
-  ctx.fillText('OFFICIAL OPERATION SCORECARD // SIGNAL OVER STATIC MEDIA', 190, 82);
+  ctx.fillText(`OFFICIAL COMIC SCORECARD // TIER ${tier.id+1}: ${tier.name}`, 190, 82);
   ctx.fillStyle = '#FFFFFF'; ctx.font = '900 46px Orbitron, sans-serif';
   ctx.fillText('SIGNAL ZERO', 190, 134);
 
-  ctx.fillStyle = '#00F0FF'; ctx.font = '700 24px "JetBrains Mono", monospace';
-  ctx.fillText(`OPERATOR: ${tag}   |   RANK: ${getRank(profile.xp)}`, 60, 210);
+  ctx.fillStyle = '#00F0FF'; ctx.font = '700 22px "JetBrains Mono", monospace';
+  ctx.fillText(`OPERATOR: ${tag}  |  RANK: ${getRank(profile.xp)}  |  ${profile.gems} GEMS`, 60, 206);
 
   ctx.fillStyle = '#0D1726'; ctx.fillRect(960, 60, 180, 140);
   ctx.strokeStyle = '#00F0FF'; ctx.lineWidth = 3; ctx.strokeRect(960, 60, 180, 140);
@@ -1788,16 +1994,16 @@ function downloadScorecardPNG() {
   ];
   stats.forEach((s, i) => {
     const x = 60 + i * 275;
-    ctx.fillStyle = '#0D1726'; ctx.fillRect(x, 240, 255, 100);
-    ctx.strokeStyle = 'rgba(220,230,242,0.2)'; ctx.lineWidth = 1.5; ctx.strokeRect(x, 240, 255, 100);
-    ctx.fillStyle = '#7A8CA5'; ctx.font = '700 15px "JetBrains Mono", monospace'; ctx.fillText(s[0], x + 18, 274);
-    ctx.fillStyle = s[2]; ctx.font = '800 28px Orbitron, sans-serif'; ctx.fillText(s[1], x + 18, 318);
+    ctx.fillStyle = '#0D1726'; ctx.fillRect(x, 236, 255, 96);
+    ctx.strokeStyle = 'rgba(220,230,242,0.2)'; ctx.lineWidth = 1.5; ctx.strokeRect(x, 236, 255, 96);
+    ctx.fillStyle = '#7A8CA5'; ctx.font = '700 15px "JetBrains Mono", monospace'; ctx.fillText(s[0], x + 18, 268);
+    ctx.fillStyle = s[2]; ctx.font = '800 27px Orbitron, sans-serif'; ctx.fillText(s[1], x + 18, 310);
   });
 
   ctx.fillStyle = '#DCE6F2'; ctx.font = '700 18px "JetBrains Mono", monospace';
-  ctx.fillText('CASE-BY-CASE FORENSIC BREAKDOWN:', 60, 392);
+  ctx.fillText(`TIER ${tier.id+1} FORENSIC BREAKDOWN:`, 60, 384);
   CASES.forEach((c, i) => {
-    const y = 428 + i * 38;
+    const y = 420 + i * 38;
     const won = run.solved[i] === 'win';
     ctx.fillStyle = won ? '#22C55E' : '#FF2E4D';
     ctx.font = '700 18px "JetBrains Mono", monospace';
@@ -1809,13 +2015,14 @@ function downloadScorecardPNG() {
   ctx.fillStyle = '#7A8CA5'; ctx.font = '600 16px "JetBrains Mono", monospace';
   ctx.fillText('PLAY DAILY AT: https://signal-zero-game.nowjrock.workers.dev/', 60, 632);
 
-  dlCanvas('scorecard-cv', `signal-zero-scorecard-${tag.toLowerCase()}.png`);
-  document.getElementById('share-toast').textContent = '✔ OFFICIAL PNG SCORECARD DOWNLOADED!';
+  dlCanvas('scorecard-cv', `signal-zero-t${tier.id+1}-scorecard-${tag.toLowerCase()}.png`);
+  document.getElementById('share-toast').textContent = '✔ OFFICIAL COMIC SCORECARD DOWNLOADED!';
 }
 
 function copyChallenge(){
   const clues = Object.keys(run.clues || {}).length;
-  const txt=`SIGNAL ZERO // Grade: ${document.getElementById('res-grade').textContent} | Vault: $${run.vault.toLocaleString()} | Cases: ${run.correct}/5 | Cognitive: ${run.bonusWins}/5 | NULL Clues: ${clues}/5 — https://signal-zero-game.nowjrock.workers.dev/`;
+  const tier = TIER_DEFS[run.tierIdx] || TIER_DEFS[0];
+  const txt=`SIGNAL ZERO [T${tier.id+1}: ${tier.name}] // Grade: ${document.getElementById('res-grade').textContent} | Vault: $${run.vault.toLocaleString()} | Cases: ${run.correct}/5 | Cognitive: ${run.bonusWins}/5 | NULL Clues: ${clues}/5 — https://signal-zero-game.nowjrock.workers.dev/`;
   navigator.clipboard?.writeText(txt).then(()=>document.getElementById('share-toast').textContent='✔ CHALLENGE CARD COPIED!');
 }
 
