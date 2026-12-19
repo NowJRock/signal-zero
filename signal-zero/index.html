@@ -978,9 +978,18 @@
           <strong>Permanent (Never Resets):</strong> Your <strong>Operator Rank (up to OVR 99 Apex Commander at 12,000 XP), Career XP, 💠 Crystals, 💎 Gems, Best Vault, Daily Streak, Unlocked Tiers, and Rig Skins</strong> stay saved.
         </div>
       </div>
+      <div class="bio-box" style="border-color:rgba(16,185,129,0.45);">
+        <div class="bio-lbl" style="color:#4ADE80;">⚡ TACTICAL UPGRADES &amp; WHAT YOU CAN BUY</div>
+        <div class="bio-txt">
+          <strong>Pro Agency Pass ($4.99/mo):</strong> Unlimited Vance Field Hints, Infinite Rig Energy (never run out of scanner power), and full 6-Tier Case Study Archive access.<br>
+          <strong>Vance Hint Packs ($2.99 for 7 Hints / $4.99 for 15 Hints):</strong> One-time emergency hints delivered instantly via email unlock code—no subscription required.<br>
+          <strong>Team Security Drill ($199+):</strong> Custom live cyber-defense training for companies, schools, or gaming orgs.
+        </div>
+      </div>
     </div>
     <div class="cta-row" style="margin-top:14px;margin-bottom:0;">
       <button class="btn-primary" onclick="closeGuideModal();startShift();">▶ DEPLOY SHIFT NOW</button>
+      <button class="btn-secondary" onclick="closeGuideModal();openStoreModal();">⚡ VIEW UPGRADES</button>
       <button class="btn-secondary" onclick="closeGuideModal();openAssetVault();">⬇ 4K ASSET VAULT</button>
     </div>
   </div>
@@ -2133,7 +2142,7 @@ function loadCase(index){
   if (locEl) locEl.textContent = TIER_SCENES[run.tierIdx || 0] || TIER_SCENES[0];
   // On Tier 3+, NULL can jam 1 non-clue tool to raise the stakes!
   run.jammedTool = null;
-  if (!isSolved && (run.tierIdx || 0) >= 2 && c.ans === 'scam') {
+  if (!isSolved && (run.tierIdx || 0) >= 2 && Math.random() < 0.65) {
     const candidates = [1,2,3,4,5,6,7].filter(s => s !== c.clueSlot);
     run.jammedTool = candidates[Math.floor(Math.random() * candidates.length)];
   }
@@ -2168,9 +2177,14 @@ function loadCase(index){
   setComms('DIRECTOR MARCUS VANCE // LEAD HANDLER',isSolved?'Case resolved — use ◀ PREV / NEXT ▶ to move to an open case.':c.intro,false);
   setOrbState(c.isBoss?'crimson':'cyan', `Case 0${index+1} Tip: ${c.hint}`);
   updateHUD();
+  if (run.jammedTool && !isSolved) {
+    const jNames = {1:'X-Ray Header',2:'Link & Payload',3:'Intel Directory',4:'AI / Voice Check',5:'Geo-IP & Age',6:'RF / Wi-Fi / BLE',7:'Token / Sandbox'};
+    setComms('NULL // SYNDICATE JAMMER', `SIGNAL INTERFERENCE: We just locked out your [${run.jammedTool}] ${jNames[run.jammedTool]} scanner! Good luck operating blind.`, true);
+    showComic('NULL JAMMED TOOL!', `SCANNER [${run.jammedTool}] LOCKED OUT`);
+  }
 
   const ambushChance = 0.2 + ((run.tierIdx || 0) * 0.12);
-  const nullAmbush = !isSolved && !c.isBoss && c.ans==='scam' && (c.hasInterrupt || Math.random() < ambushChance);
+  const nullAmbush = !isSolved && !c.isBoss && (c.hasInterrupt || Math.random() < ambushChance);
   if(nullAmbush){ const delay = 1800 + Math.floor(Math.random()*2600); setTimeout(()=>{ if(run.active&&run.idx===index&&!run.solved[index]&&!run.intActive) triggerInterrupt(); }, delay); }
   const bw=document.getElementById('boss-timer-wrap');
   if(c.isBoss&&!isSolved){
@@ -2306,6 +2320,11 @@ function updateHUD(){
     const b=document.getElementById('tool-'+n), isU=used.includes(n), isJ=(run.jammedTool===n && !run.solved[run.idx]);
     b.classList.toggle('used',isU);
     b.classList.toggle('jammed',isJ);
+    const costEl = b.querySelector('.tool-cost');
+    if (costEl) {
+      if (isJ) { costEl.textContent = '🔒 JAMMED'; costEl.style.color = '#FF8FA1'; }
+      else { costEl.textContent = `-${costs[n]}%`; costEl.style.color = ''; }
+    }
     b.disabled=isU||isJ||(!profile.proActive && run.energy<costs[n])||!!run.solved[run.idx];
   });
 }
@@ -2367,6 +2386,14 @@ function counterInterrupt(){
 
 function submitVerdict(choice){
   if(!run.active||run.intActive||run.solved[run.idx]) return;
+  if(choice !== 'timeout' && (!run.usedTools[run.idx] || run.usedTools[run.idx].length === 0)) {
+    SFX.scan();
+    setComms('DIRECTOR MARCUS VANCE // PROTOCOL CHECK', 'Hold it, Operator! Run at least 1 Forensic Tool [Keys 1–7] to inspect the evidence before stamping LOCKDOWN or CLEAR SIGNAL.', false);
+    const dock = document.querySelector('.tactical-dock');
+    if (dock) { dock.classList.add('shake'); setTimeout(()=>dock.classList.remove('shake'), 380); }
+    showComic('INSPECT FIRST!', 'RUN A FORENSIC TOOL [1–7]');
+    return;
+  }
   clearInterval(run.bossT);
   const c=CASES[run.idx], ok=(choice===c.ans);
   const tierCore = TIER_DEFS[run.tierIdx]?.core || 'signal';
@@ -2551,9 +2578,35 @@ function getOperatorPrompts() {
     wonTier
       ? `"Outstanding work on Tier ${tier.id+1} (${tier.name}), Operator! You protected $${run.vault.toLocaleString()} and kept NULL out of the vault. Lock your tag on the scoreboard or advance to the next tier!"`
       : `"Tough shift on Tier ${tier.id+1} (${tier.name})—NULL slipped through ${5-run.correct} case(s). Hit INSPECT ANSWERS right here to study the exact red flags, then run it back stronger!"`,
-    `"Pro Tip: Always run X-Ray Header [1] and Geo-IP [5] first—90% of homoglyphs and burner domains light up immediately."`,
-    `"Want to unlock Crimson Syndicate & Sovereign Gold skins? Collect 💎 Gems by clearing tiers, igniting all 6 Mastery Cores, and finding all 5 NULL Clues!"`
+    ...getDynamicTips()
   ];
+}
+
+const TACTICAL_TIPS = [
+  `"Kai Mercer Tip: Smart TVs, public Wi-Fi portals, and Bluetooth trackers are real attack surfaces—fire RF / Wi-Fi / BLE [6] when hardware or wireless is involved."`,
+  `"Devon Cole Tip: Never trust a Discord Nitro QR code or 'FPS Booster' .exe—run Token / Sandbox [7] to expose infostealers before they hijack your account."`,
+  `"Claire Bennett Tip: Tiny $2.99 parcel fees and urgent wire routing changes are classic social-engineering bait—verify with Link & Payload [2] and Intel Directory [3]."`,
+  `"Raj Patel Tip: Brand-new domains registered hours ago on offshore relays are huge red flags—Geo-IP & Age [5] catches them cold."`,
+  `"Dr. Maya Tip: NULL uses artificial urgency to rush your brain. Slow down for 3 seconds—your accuracy beats panic every time."`,
+  `"Elena Rostova Tip: Not every urgent message is a scam! Legit audits and payroll notices pass Intel Directory [3] cleanly—don't over-lockdown."`,
+  `"Director Vance Tip: Watch out for NULL ambushes on LEGIT cases too—NULL tries to distract you into false lockdowns. Always trust your forensic tools!"`,
+  `"Pro Tip: Different attack vectors respond to different tools. If a scanner returns NO SIGNAL (0%), pivot immediately to a tool that matches the device."`,
+  `"Pro Tip: On Tier 3+, NULL can jam one of your scanners mid-case. Use your remaining active tools to triangulate the truth."`,
+  `"Pro Tip: Hunt the hidden NULL Syndicate Clue in every case—finding all 5 in a shift unlocks +250 Bonus XP and +2 💎 Gems!"`,
+  `"Pro Tip: Beat Dr. Maya's cognitive drills as fast as possible—the clock tightens all the way down to 9.0s on Tier 6 Mastery."`,
+  `"Pro Tip: Collect 💎 Gems by clearing tiers and igniting Mastery Cores to unlock Crimson Syndicate & Sovereign Gold Rig Skins!"`
+];
+let lastTipIndices = [];
+function getDynamicTips() {
+  const pool = TACTICAL_TIPS.map((t, i) => ({ t, i })).filter(x => !lastTipIndices.includes(x.i));
+  const src = pool.length >= 3 ? pool : TACTICAL_TIPS.map((t, i) => ({ t, i }));
+  for (let i = src.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [src[i], src[j]] = [src[j], src[i]];
+  }
+  const picked = src.slice(0, 4);
+  lastTipIndices = picked.map(x => x.i);
+  return picked.map(x => x.t);
 }
 
 function cycleOperatorPrompt() {
@@ -2583,7 +2636,7 @@ function finishShift(){
   const tier = TIER_DEFS[tIdx] || TIER_DEFS[0];
   const clueCount = Object.keys(run.clues || {}).length;
   const wonTier = run.correct >= 4;
-  const grade=run.correct===5&&run.bonusWins>=4?'S+':run.correct===5?'S':run.correct===4?'A':run.correct===3?'B':'C';
+  const grade=run.correct===5&&run.bonusWins>=4?'A+':run.correct===5?'A':run.correct===4?'B':run.correct===3?'C':run.correct===2?'D':'F';
   const xp=Math.round(run.correct*90+run.bonusWins*75+run.vault/500+run.maxMult*20+(clueCount===5?250:0)+(tIdx*40));
   const crystalsEarned = run.correct + run.bonusWins;
   const gemsEarned = (wonTier ? 1 : 0) + (clueCount === 5 ? 2 : 0);
@@ -2773,7 +2826,7 @@ function buildShareText() {
   if (hasFinishedDebrief) {
     const clues = Object.keys(run.clues || {}).length;
     const tier = TIER_DEFS[run.tierIdx] || TIER_DEFS[0];
-    const grade = document.getElementById('res-grade')?.textContent || 'S';
+    const grade = document.getElementById('res-grade')?.textContent || 'A';
     return `🚨 SIGNAL ZERO [T${tier.id+1}: ${tier.name}]\nGrade: ${grade} | 🪙 Vault: $${run.vault.toLocaleString()} | Cases: ${run.correct}/5 | Cognitive: ${run.bonusWins}/5 | 🕵️ NULL Clues: ${clues}/5\nCan you beat my score? Play free:\n${GAME_URL}`;
   }
   return `🚨 SIGNAL ZERO // Cyber Forensics Command\nMy Rank: ${getRank(profile.xp)} (${profile.xp} XP) | 🪙 Best Vault: $${(profile.bestVault||0).toLocaleString()} | Streak: ${profile.streak} Days\nThink you can stop NULL Syndicate? Play free:\n${GAME_URL}`;
