@@ -369,6 +369,23 @@
   .share-preview { background:#070B12; border:1px solid rgba(0,240,255,0.3); border-radius:10px; padding:11px 12px; font-family:var(--f-mono); font-size:0.76rem; color:#DCE6F2; line-height:1.5; text-align:left; margin-top:10px; white-space:pre-wrap; }
   @media (max-width:640px) { .share-grid { grid-template-columns:1fr 1fr; } }
 
+
+  /* 7-MEMBER SQUAD GRID */
+  .cast-strip { grid-template-columns:repeat(7,1fr); max-width:960px; }
+  @media (max-width:920px) { .cast-strip { grid-template-columns:repeat(4,1fr); } }
+  @media (max-width:560px) { .cast-strip { grid-template-columns:repeat(3,1fr); } }
+
+  /* CSI CASE UNSEAL ANIMATION */
+  @keyframes caseUnseal { 0%{opacity:0;transform:scale(0.985) translateY(6px);filter:brightness(1.35)} 100%{opacity:1;transform:none;filter:none} }
+  .doc-body.unsealing { animation:caseUnseal .32s ease; }
+
+  /* FOCUS AUDIO BUTTON */
+  .pill-btn.audio-on { border-color:#A855F7; color:#E9D5FF; background:rgba(168,85,247,0.22); box-shadow:0 0 12px rgba(168,85,247,0.35); }
+
+  /* RANK UNLOCK TAG */
+  .rank-unlock { font-family:var(--f-mono); font-size:0.68rem; color:#4ADE80; margin-top:2px; }
+  .rank-how { font-family:var(--f-mono); font-size:0.68rem; color:#38BDF8; margin-top:2px; }
+
 </style>
 </head>
 <body>
@@ -383,10 +400,11 @@
   </div>
   <div class="topbar-controls">
     <button class="pill-btn hub-btn" onclick="saveAndGoHome()">🏠 HUB</button>
+    <button class="pill-btn" onclick="openGuideModal()">📖 GUIDE</button>
     <button class="pill-btn" onclick="openReviewScreen(0)">📁 REVIEW</button>
     <button class="pill-btn" onclick="openLeaderboardScreen()">🏆 RANKS</button>
     <button class="pill-btn pro-btn" id="proTopBtn" onclick="openStoreModal()">⚡ PRO PASS</button>
-    <button class="pill-btn" onclick="openAssetVault()">⬇ ASSETS</button>
+    <button class="pill-btn" id="focusAudioBtn" onclick="cycleFocusAudio()" title="Solfeggio 528Hz / Binaural Focus Beats">🎧 FOCUS: OFF</button>
     <button class="pill-btn" id="fxBtn" onclick="toggleFx()">⚡ FX: ON</button>
     <button class="pill-btn" id="muteBtn" onclick="toggleMute()">🔔 BELL: ON</button>
     <button class="pill-btn" id="rankBadgeTop" onclick="openRankModal()" title="View Rank Breakdown">RANK: ANALYST I</button>
@@ -831,6 +849,47 @@
   </div>
 </div>
 
+
+<div class="modal-backdrop" id="guide-modal">
+  <div class="modal-panel" style="max-width:720px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="font-family:var(--f-disp);font-size:1.05rem;color:var(--cyan);">📖 SIGNAL ZERO // HOW TO PLAY, ABOUT &amp; RESET GUIDE</h3>
+      <button class="pill-btn" onclick="closeGuideModal()">✕ CLOSE</button>
+    </div>
+    <div class="bio-grid">
+      <div class="bio-box">
+        <div class="bio-lbl">🎯 ABOUT &amp; PURPOSE</div>
+        <div class="bio-txt"><strong>SIGNAL ZERO™</strong> is a high-intensity cyber-forensics &amp; cognitive training game built by Signal Over Static Media. Inspired by investigative thrillers and daily brain gyms, it trains players of all ages to spot real-world scams across phones, computers, Smart TVs, Wi-Fi, Bluetooth trackers, fiber networks, and cloud servers—turning real digital defense into a competitive sport.</div>
+      </div>
+      <div class="bio-box">
+        <div class="bio-lbl">🕵️ HOW TO PLAY (4-STEP CSI FLOW)</div>
+        <div class="bio-txt">
+          <strong>1. Unseal the Case File:</strong> Inspect the sender, device, and message like a detective.<br>
+          <strong>2. Fire Your 5 Forensic Tools [Keys 1–5]:</strong> Run X-Ray Header, Link &amp; Payload, Intel Directory, AI/Voice Check, and Geo-IP &amp; Age. Watch for the hidden <strong>NULL Syndicate Clue</strong> in each case!<br>
+          <strong>3. Stamp Your Verdict:</strong> Hit <strong>🚨 LOCKDOWN (SCAM)</strong> or <strong>✔ CLEAR SIGNAL (LEGIT)</strong>. Watch out for NULL's live Ghost Proxy interrupts (hit <strong>[E]</strong> fast!) and Boss Raid countdowns.<br>
+          <strong>4. Beat Dr. Maya's 15s Cognitive Drill:</strong> Sharpen your brain with 4×4 Matrices, Chess, Domino Math, Go Capture, and Waveform Memory to earn bonus Vault cash &amp; Mastery Core charge.
+        </div>
+      </div>
+      <div class="bio-box" style="border-color:rgba(255,176,32,0.4);">
+        <div class="bio-lbl" style="color:var(--amber);">🕛 DAILY MIDNIGHT RESET (12:00 AM EST) — WHAT RESETS &amp; WHAT YOU KEEP</div>
+        <div class="bio-txt">
+          <strong>Resets Daily at Midnight EST:</strong> Fresh daily case packs rotate in, and any unfinished shift clears for the new day's operation.<br>
+          <strong>Permanent (Never Resets):</strong> Your <strong>Operator Rank, Career XP, 💠 Crystals, 💎 Gems, Best Vault, Daily Streak, Unlocked Tiers (T1–T6), and Rig Skins</strong> stay saved permanently.<br>
+          <strong>What You Get After Reset:</strong> A fresh $50,000 Vault to defend, 5 new NULL Clues to hunt (+250 Bonus XP &amp; +2 Gems), and another day added to your Daily Streak!
+        </div>
+      </div>
+      <div class="bio-box" style="border-color:rgba(168,85,247,0.45);">
+        <div class="bio-lbl" style="color:#E9D5FF;">🎧 LOCKED-IN FOCUS AUDIO (SOLFEGGIO &amp; BINAURAL BEATS)</div>
+        <div class="bio-txt">Tap <strong>🎧 FOCUS</strong> in the top bar anytime to cycle between <strong>OFF</strong>, <strong>528 Hz Solfeggio Tone</strong> (clean ambient focus), <strong>432 Hz Warm Drone</strong>, and <strong>14 Hz Beta Binaural Beats</strong> (best with headphones—plays 200 Hz Left / 214 Hz Right to lock in detective concentration).</div>
+      </div>
+    </div>
+    <div class="cta-row" style="margin-top:14px;margin-bottom:0;">
+      <button class="btn-primary" onclick="closeGuideModal();startShift();">▶ DEPLOY SHIFT NOW</button>
+      <button class="btn-secondary" onclick="closeGuideModal();openAssetVault();">⬇ 4K ASSET VAULT</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="legal-modal">
   <div class="modal-panel">
     <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -948,7 +1007,7 @@ function openRankModal() {
   document.getElementById('rank-ladder-list').innerHTML = RANKS.map((r, i) => {
     const cls = i === curIdx ? 'current' : (xp >= r.min ? 'done' : '');
     const tag = i === curIdx ? '★ CURRENT' : (xp >= r.min ? '✔ EARNED' : `🔒 ${r.min} XP`);
-    return `<div class="rank-row ${cls}"><div class="rank-row-head"><span>${i+1}. ${r.n} (OVR ${r.ovr})</span><span>${tag}</span></div><div class="rank-row-desc">${r.desc}</div></div>`;
+    return `<div class="rank-row ${cls}"><div class="rank-row-head"><span>${i+1}. ${r.n} — OVR ${r.ovr}</span><span>${tag}</span></div><div class="rank-row-desc">${r.desc}</div><div class="rank-how">HOW TO ACHIEVE: ${r.how}</div><div class="rank-unlock">★ ${r.unlock}</div></div>`;
   }).join('');
   document.getElementById('rank-modal').classList.add('open');
 }
@@ -997,6 +1056,12 @@ const CAST_DOSSIERS = {
     bio:'Oversees global payroll and treasury operations. Teaches operators that real security isn\'t paranoia—it\'s knowing how to verify legitimate signals without freezing the business.',
     skills:'Treasury Controls • Cryptographic Auth (SPF/DKIM) • Executive Governance',
     wisdom:'"False alarms cost money too. When every cryptographic check and internal schedule lines up green, trust your data and clear the signal."'
+  },
+  kai: {
+    n:'KAI MERCER', r:'Fiber, RF & Comms Specialist', c:'#38BDF8',
+    bio:'Outside-plant fiber designer and RF counter-surveillance expert. Kai drops into high-risk shifts to expose Smart TV hijacks, Evil Twin Wi-Fi hotspots, rogue Bluetooth trackers, and air-gapped USB/fiber taps.',
+    skills:'Fiber & Private Networks • Wi-Fi / Bluetooth Counter-Intel • IoT & Smart TV Defense',
+    wisdom:'"Hackers don\'t just live in your inbox—they ride your Wi-Fi, Bluetooth, Smart TVs, and even stray USB drives. Lock down every signal, online or offline."'
   },
   nullOps: {
     n:'NULL // SYNDICATE', r:'Adversarial Threat Actor • Ghost Proxy', c:'#FF2E4D',
@@ -1052,6 +1117,46 @@ function detectCastImage() {
 
 function applyAvatar(el, key) {
   if (!el) return;
+  if (key === 'kai') {
+    el.style.backgroundImage = 'none';
+    el.innerHTML = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="kaiBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0B1D36"/><stop offset="100%" stop-color="#06101E"/></linearGradient>
+        <linearGradient id="kaiHair" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FDE68A"/><stop offset="55%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#D97706"/></linearGradient>
+      </defs>
+      <rect width="100" height="100" fill="url(#kaiBg)"/>
+      <circle cx="50" cy="50" r="44" fill="none" stroke="#38BDF8" stroke-opacity="0.25" stroke-width="1.5"/>
+      <!-- Blonde Hair Back -->
+      <path d="M22 44 C20 20, 36 10, 50 11 C64 10, 80 20, 78 44 L82 78 C72 82, 28 82, 18 78 Z" fill="url(#kaiHair)"/>
+      <!-- Tactical Jacket -->
+      <path d="M18 100 C20 78, 34 72, 50 72 C66 72, 80 78, 82 100 Z" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5"/>
+      <path d="M40 73 L50 86 L60 73" fill="none" stroke="#00F0FF" stroke-width="2"/>
+      <!-- Neck & Fair Skin Face -->
+      <rect x="44" y="61" width="12" height="14" rx="4" fill="#FDE2CF"/>
+      <ellipse cx="50" cy="45" rx="18" ry="21" fill="#FDE2CF"/>
+      <!-- Blonde Side Swept Bangs -->
+      <path d="M31 38 C34 22, 52 18, 69 34 C62 27, 46 25, 31 38 Z" fill="#FDE68A"/>
+      <!-- Blue Eyes -->
+      <ellipse cx="42" cy="45" rx="3.4" ry="2.6" fill="#FFFFFF"/>
+      <circle cx="42.2" cy="45" r="2.0" fill="#2563EB"/>
+      <circle cx="42.2" cy="45" r="0.9" fill="#0F172A"/>
+      <circle cx="43.0" cy="44.2" r="0.6" fill="#FFFFFF"/>
+      <ellipse cx="58" cy="45" rx="3.4" ry="2.6" fill="#FFFFFF"/>
+      <circle cx="57.8" cy="45" r="2.0" fill="#2563EB"/>
+      <circle cx="57.8" cy="45" r="0.9" fill="#0F172A"/>
+      <circle cx="58.6" cy="44.2" r="0.6" fill="#FFFFFF"/>
+      <!-- Brows & Confident Smile -->
+      <path d="M38 40 Q42 38 46 40" fill="none" stroke="#B45309" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M54 40 Q58 38 62 40" fill="none" stroke="#B45309" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M44 55 Q50 59 56 55" fill="none" stroke="#BE185D" stroke-width="1.6" stroke-linecap="round"/>
+      <!-- Fiber Comms Headset -->
+      <path d="M30 44 C30 22, 70 22, 70 44" fill="none" stroke="#00F0FF" stroke-width="2.2"/>
+      <rect x="66" y="41" width="6" height="11" rx="2.5" fill="#0F172A" stroke="#00F0FF" stroke-width="1.4"/>
+      <path d="M68 51 Q62 57 54 57" fill="none" stroke="#00F0FF" stroke-width="1.4"/>
+      <circle cx="53.5" cy="57" r="1.8" fill="#00F0FF"/>
+    </svg>`;
+    return;
+  }
   if (CAST_IMG_URL && CAST_CROPS[key]) {
     el.innerHTML = ''; el.style.backgroundImage = `url('${CAST_IMG_URL}')`;
     el.style.backgroundSize = CAST_CROPS[key].size; el.style.backgroundPosition = CAST_CROPS[key].pos;
@@ -1136,6 +1241,68 @@ const SFX={
   fail(){ playBell(196,0.7,0.15,0); playBell(174.6,0.85,0.15,0.16); },
   alert(){ playBell(587.3,0.45,0.14,0); playBell(440,0.5,0.14,0.14); }
 };
+
+function openGuideModal() { SFX.scan(); document.getElementById('guide-modal').classList.add('open'); }
+function closeGuideModal() { document.getElementById('guide-modal').classList.remove('open'); }
+
+const FOCUS_MODES = [
+  { id:'off', label:'🎧 FOCUS: OFF' },
+  { id:'528', label:'🎧 528Hz SOLFEGGIO' },
+  { id:'432', label:'🎧 432Hz DRONE' },
+  { id:'binaural', label:'🎧 14Hz BINAURAL' }
+];
+let focusModeIdx = 0;
+let focusNodes = [];
+
+function stopFocusAudio() {
+  focusNodes.forEach(n => { try { n.stop?.(); n.disconnect?.(); } catch(_){} });
+  focusNodes = [];
+}
+
+function cycleFocusAudio() {
+  initAudio();
+  stopFocusAudio();
+  focusModeIdx = (focusModeIdx + 1) % FOCUS_MODES.length;
+  const mode = FOCUS_MODES[focusModeIdx];
+  const btn = document.getElementById('focusAudioBtn');
+  btn.textContent = mode.label;
+  btn.classList.toggle('audio-on', mode.id !== 'off');
+  if (mode.id === 'off') return;
+
+  const master = audioCtx.createGain();
+  master.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+  master.gain.exponentialRampToValueAtTime(0.045, audioCtx.currentTime + 0.6);
+  master.connect(audioCtx.destination);
+  focusNodes.push(master);
+
+  if (mode.id === '528' || mode.id === '432') {
+    const base = mode.id === '528' ? 528 : 432;
+    [base, base / 2].forEach((freq, i) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      g.gain.setValueAtTime(i === 0 ? 0.45 : 0.55, audioCtx.currentTime);
+      o.connect(g); g.connect(master); o.start();
+      focusNodes.push(o, g);
+    });
+  } else if (mode.id === 'binaural') {
+    // 200Hz Left + 214Hz Right = 14Hz Beta Focus Binaural Beat
+    [[-1, 200], [1, 214]].forEach(([panVal, freq]) => {
+      const o = audioCtx.createOscillator();
+      o.type = 'sine'; o.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      if (audioCtx.createStereoPanner) {
+        const pan = audioCtx.createStereoPanner();
+        pan.pan.setValueAtTime(panVal, audioCtx.currentTime);
+        o.connect(pan); pan.connect(master);
+        focusNodes.push(pan);
+      } else {
+        o.connect(master);
+      }
+      o.start();
+      focusNodes.push(o);
+    });
+  }
+}
+
 function toggleMute(){ isMuted=!isMuted; document.getElementById('muteBtn').textContent=isMuted?'🔕 BELL: OFF':'🔔 BELL: ON'; }
 
 function setOrbState(mode, whisper) {
@@ -1397,11 +1564,11 @@ let lastScoreSubmitted = false;
 let hasFinishedDebrief = false;
 let run={tierIdx:0,idx:0,vault:50000,energy:100,streak:0,maxMult:1,correct:0,bonusWins:0,hints:2,startTime:0,elapsed:0,active:false,solved:{},usedTools:{},clues:{},clockT:null,bossT:null,intT:null,bonusT:null,intActive:false,bonusDone:false};
 const RANKS=[
-  {min:0,ovr:75,n:'ANALYST I',desc:'Entry-level cyber recruit. Mastering SMS traps, fake fees, and basic sender header verification.'},
-  {min:250,ovr:82,n:'FIELD INVESTIGATOR',desc:'Proven responder who catches homoglyphs, cloud root lures, and bogus bonus links under pressure.'},
-  {min:650,ovr:88,n:'CYBER FORENSICS LEAD',desc:'Tactical specialist defeating QR quishing, rogue OAuth apps, thread hijacks, and AI voice clones.'},
-  {min:1300,ovr:94,n:'CHIEF SIGNAL OFFICER',desc:'Executive defender safeguarding M&A wires, treasury vaults, and cloud infrastructure against raids.'},
-  {min:2500,ovr:99,n:'APEX COMMANDER',desc:'Elite Signal Zero legend. Dismantles Punycode stealth wires, BitB popups, and NULL Syndicate apex raids.'}
+  {min:0,ovr:75,n:'ANALYST I',desc:'Entry-level cyber recruit mastering SMS traps, Smart TV hijacks, and sender header inspection.',how:'Starting Rank (0 XP) — Deploy Tier 1 to begin earning XP.',unlock:'Unlocks: Obsidian Cyan Rig + Tier 1 (Beginner)'},
+  {min:250,ovr:82,n:'FIELD INVESTIGATOR',desc:'Proven responder catching homoglyphs, Evil Twin Wi-Fi theft, and cloud root lures under pressure.',how:'Achieve at 250 XP (~1 cleared shift + cognitive drills).',unlock:'Unlocks: Amber Command Rig Skin (150 XP)'},
+  {min:650,ovr:88,n:'CYBER FORENSICS LEAD',desc:'Tactical specialist defeating rogue Bluetooth trackers, OAuth traps, thread hijacks, and AI voice clones.',how:'Achieve at 650 XP (~2–3 shifts + NULL Clues).',unlock:'Unlocks: Neon Overdrive Rig Skin (350 XP)'},
+  {min:1300,ovr:94,n:'CHIEF SIGNAL OFFICER',desc:'Executive defender safeguarding M&A wires, treasury vaults, and air-gapped fiber/private servers.',how:'Achieve at 1,300 XP (~4–5 shifts + Mastery Cores).',unlock:'Unlocks: Elite Executive Status on Collector Card'},
+  {min:2500,ovr:99,n:'APEX COMMANDER',desc:'Max OVR 99 Signal Zero legend. Dismantles Punycode stealth wires, BitB popups, and NULL Syndicate apex raids.',how:'Achieve at 2,500 XP (Full campaign + Syndicate Clues).',unlock:'Unlocks: OVR 99 Apex Collector Badge'}
 ];
 const getRank=xp=>RANKS.reduce((a,r)=>xp>=r.min?r.n:a,RANKS[0].n);
 function saveProfile(){ localStorage.setItem(STORE_KEY,JSON.stringify(profile)); syncHome(); }
@@ -1432,6 +1599,7 @@ function renderCast(){
     {k:'claire',n:'CLAIRE B.',r:'Finance AP',c:'#F59E0B'},
     {k:'raj',n:'RAJ PATEL',r:'CloudOps',c:'#6366F1'},
     {k:'elena',n:'ELENA R.',r:'Verified CFO',c:'#10B981'},
+    {k:'kai',n:'KAI MERCER',r:'Fiber & RF',c:'#38BDF8'},
     {k:'nullOps',n:'NULL',r:'Syndicate',c:'#FF2E4D'}
   ];
   document.getElementById('home-cast-strip').innerHTML=cast.map(x=>`<div class="cast-card" style="--p-col:${x.c}" onclick="openCastModal('${x.k}')"><div class="av sm" id="cast-av-${x.k}" style="--p-col:${x.c}"></div><div class="cast-name">${x.n}</div><div class="cast-role">${x.r}</div><div class="cast-tap">VIEW BIO</div></div>`).join('');
@@ -1704,7 +1872,8 @@ function loadCase(index){
   document.getElementById('btn-legit').disabled=isSolved;
 
   const metaHtml=c.meta.map(m=>`<div><span class="k">${m.k}</span>${m.h}</div>`).join('');
-  document.getElementById('doc-body').innerHTML=`
+  const docEl = document.getElementById('doc-body'); docEl.classList.remove('unsealing'); void docEl.offsetWidth; docEl.classList.add('unsealing');
+  docEl.innerHTML=`
     <div class="contact-row">
       <div class="av sm" id="case-contact-av" style="--p-col:${c.col}"></div>
       <div><div style="font-family:var(--f-disp);font-size:0.84rem;font-weight:800;">${c.contact.n}</div><div style="font-family:var(--f-mono);font-size:0.7rem;color:${c.col};">${c.contact.r}</div></div>
