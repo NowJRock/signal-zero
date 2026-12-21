@@ -679,6 +679,48 @@
   }
   .verdict-overlay.active, .interrupt-overlay.active { display:flex !important; }
 
+
+  /* =========================================================
+     V8 MASTERY & ONBOARDING EDITION — NATURAL EYE FLOW
+     ========================================================= */
+  .welcome-banner {
+    display:none; max-width:920px; margin:0 auto 12px; padding:12px 14px; border-radius:12px;
+    background:linear-gradient(135deg,rgba(0,240,255,0.18),rgba(16,185,129,0.14));
+    border:1.5px solid #00F0FF; box-shadow:0 0 24px rgba(0,240,255,0.22);
+    align-items:center; gap:12px; text-align:left;
+  }
+  .welcome-banner.show { display:flex; animation:fadeIn .3s ease; }
+
+  /* GUIDED CASE 1 SPOTLIGHT BANNER */
+  .guided-banner {
+    display:none; max-width:860px; margin:0 auto 10px; padding:9px 14px; border-radius:10px;
+    background:linear-gradient(90deg,rgba(0,240,255,0.18),rgba(250,204,21,0.14));
+    border:1.5px solid #00F0FF; font-family:var(--f-mono); font-size:0.76rem; color:#FFF;
+    align-items:center; justify-content:space-between; gap:10px;
+    box-shadow:0 0 18px rgba(0,240,255,0.25);
+  }
+  .guided-banner.show { display:flex; animation:fadeIn .25s ease; }
+
+  /* TIER 1-2 HELPER TAGS ON TOOLS (AUTO-OFF ON TIER 3-6) */
+  .tool-helper-tag {
+    display:inline-block; font-family:var(--f-mono); font-size:0.56rem; font-weight:900;
+    padding:1px 5px; border-radius:4px; margin-left:4px; vertical-align:middle; letter-spacing:0.05em;
+  }
+  .tool-helper-tag.match { background:rgba(16,185,129,0.25); color:#4ADE80; border:1px solid rgba(16,185,129,0.6); }
+  .tool-helper-tag.off   { background:rgba(148,163,184,0.16); color:#94A3B8; border:1px solid rgba(148,163,184,0.3); }
+
+  @keyframes spotlightPulse {
+    0%,100% { box-shadow:0 0 0 0 rgba(0,240,255,0.55); border-color:#00F0FF; }
+    50% { box-shadow:0 0 0 6px rgba(0,240,255,0); border-color:#FACC15; }
+  }
+  .tool-btn.guide-pulse { animation:spotlightPulse 1.5s infinite; }
+
+  /* CLEAR LOCKED STATE ON VERDICT BUTTONS */
+  .btn-lockdown.verdict-locked, .btn-clear.verdict-locked {
+    opacity:0.52; filter:grayscale(0.45); cursor:pointer;
+    box-shadow:none !important;
+  }
+
 </style>
 </head>
 <body>
@@ -733,6 +775,15 @@
 
       
       
+      
+      <div class="welcome-banner" id="welcome-banner">
+        <div class="av sm" id="welcome-vance-av" style="--p-col:#00F0FF"></div>
+        <div style="flex:1;">
+          <div style="font-family:var(--f-disp);font-size:0.74rem;color:#00F0FF;letter-spacing:0.1em;">👋 WELCOME TO SIGNAL ZERO, OPERATOR</div>
+          <div style="font-size:0.84rem;color:#E2ECF8;margin-top:2px;line-height:1.4;">Your first mission takes <strong>60 seconds</strong>—we'll highlight which scanner to tap and guide you step-by-step. Ready to stop NULL?</div>
+        </div>
+      </div>
+
       <div class="hero-launchpad">
         <button class="hero-play-btn comic-btn" id="hero-play-btn" onclick="startShift()">▶ PLAY TIER 1: BEGINNER</button>
         <div class="hero-quick-tiers" id="hero-quick-tiers"></div>
@@ -828,7 +879,13 @@
     </div>
 
     
-      <div class="case-workspace layer-file" id="case-workspace">
+      
+    <div class="guided-banner" id="guided-banner">
+      <span id="guided-text">🎯 <strong>GUIDED MISSION:</strong> Read the Case File below, then tap a glowing <strong>★ MATCH</strong> scanner!</span>
+      <span style="color:#FDE047;font-weight:800;" id="guided-step-tag">STEP 1 OF 2</span>
+    </div>
+
+    <div class="case-workspace layer-file" id="case-workspace">
       <div class="evidence-shell" id="evidence-shell">
         <div class="scan-beam" id="scan-beam"></div>
         <div class="case-slate-bar">
@@ -2223,6 +2280,12 @@ function syncHome(){
   document.getElementById('cores-lit-count').textContent=`${lit} / 6 MASTERY CORES IGNITED`;
   renderTiers();
   renderCores('home-cores-grid');
+  const wb = document.getElementById('welcome-banner');
+  if (wb) {
+    const isNew = (profile.xp || 0) === 0;
+    wb.classList.toggle('show', isNew);
+    if (isNew) applyAvatar(document.getElementById('welcome-vance-av'), 'vance');
+  }
   updatePassUI();
   document.body.classList.remove('skin-amber','skin-overdrive','skin-crimson','skin-gold');
   if(profile.skin!=='default') document.body.classList.add('skin-'+profile.skin);
@@ -2550,7 +2613,14 @@ function navigateCase(delta){
 function loadCase(index){
   scrollPageTop();
   const tNum = (run.tierIdx || 0) + 1;
-  triggerQuantumPortal(`DEPTH 0${index+1} // TIER ${tNum}`, TIER_SCENES[run.tierIdx || 0] || 'SIGNAL ZERO');
+  const ACTS = [
+    'ACT I // THE HOOK',
+    'ACT II // RISING TENSION',
+    'ACT III // QUIET SIGNAL CHECK',
+    'ACT IV // THE PLOT TWIST',
+    'FINAL ACT // SYNDICATE CLIMAX'
+  ];
+  triggerQuantumPortal(`${ACTS[index] || 'DEPTH 0'+(index+1)} • TIER ${tNum}`, TIER_SCENES[run.tierIdx || 0] || 'SIGNAL ZERO');
   clearInterval(run.bossT); clearInterval(run.intT);
   run.idx=index; run.intActive=false;
   const c=CASES[index], isSolved=!!run.solved[index];
@@ -2607,13 +2677,27 @@ function loadCase(index){
   const nullAmbush = !isSolved && !c.isBoss && (c.hasInterrupt || Math.random() < ambushChance);
   if(nullAmbush){ const delay = 1800 + Math.floor(Math.random()*2600); setTimeout(()=>{ if(run.active&&run.idx===index&&!run.solved[index]&&!run.intActive) triggerInterrupt(); }, delay); }
   const bw=document.getElementById('boss-timer-wrap');
-  if(c.isBoss&&!isSolved){
+  const tIdx = run.tierIdx || 0;
+  // Rise & fall wave pacing: Bosses always timed; Tier 4+ adds live tactical countdowns (except Case 3 breather on T4)
+  let caseLimit = 0;
+  if (c.isBoss) {
+    caseLimit = Math.max(12, (c.bossSec || 18) - Math.floor(tIdx * 1.1));
+  } else if (tIdx === 3 && index !== 2) {
+    caseLimit = index === 3 ? 34 : 42;
+  } else if (tIdx === 4) {
+    caseLimit = index === 2 ? 38 : index === 3 ? 28 : 34;
+  } else if (tIdx >= 5) {
+    caseLimit = index === 2 ? 32 : index === 3 ? 22 : 26;
+  }
+  if(caseLimit > 0 && !isSolved){
     bw.classList.add('active');
-    setComms('NULL // SYNDICATE','Let us see if your hands shake while I drain $25,000 live.',true);
-    let rem=c.bossSec;
+    const lbl = bw.querySelector('.boss-timer-row span:first-child');
+    if (lbl) lbl.textContent = c.isBoss ? '⚠ SYNDICATE BOSS LOCKDOWN' : `⏱ TIER ${tIdx+1} LIVE BREACH WINDOW`;
+    if (c.isBoss) setComms('NULL // SYNDICATE','Let us see if your hands shake while I drain the vault live.',true);
+    let rem=caseLimit;
     run.bossT=setInterval(()=>{
       rem-=0.1; document.getElementById('boss-timer-txt').textContent=Math.max(0,rem).toFixed(1)+'s';
-      document.getElementById('boss-bar-fill').style.width=Math.max(0,(rem/c.bossSec)*100)+'%';
+      document.getElementById('boss-bar-fill').style.width=Math.max(0,(rem/caseLimit)*100)+'%';
       if(rem<=0){ clearInterval(run.bossT); submitVerdict('timeout'); }
     },100);
   } else bw.classList.remove('active');
@@ -2766,11 +2850,33 @@ function updateHUD(){
   (function(){
     const hTxt = profile.proActive ? '💡 VANCE HINT (∞)' : `💡 VANCE HINT (${run.hints})`;
     const ihb = document.getElementById('hint-btn-inline'); if (ihb) ihb.textContent = hTxt;
-    const scanned = (run.usedTools[run.idx] || []).length > 0;
-    document.getElementById('btn-scam')?.classList.toggle('ready-pulse', scanned);
-    document.getElementById('btn-legit')?.classList.toggle('ready-pulse', scanned);
+    const reqScans = (run.tierIdx || 0) >= 4 ? 3 : (run.tierIdx || 0) >= 2 ? 2 : 1;
+    const usedCnt = (run.usedTools[run.idx] || []).length;
+    const scanned = usedCnt >= reqScans;
+    const remScans = Math.max(0, reqScans - usedCnt);
+    const bScam = document.getElementById('btn-scam');
+    const bLegit = document.getElementById('btn-legit');
+    if (bScam && bLegit) {
+      bScam.classList.toggle('ready-pulse', scanned);
+      bLegit.classList.toggle('ready-pulse', scanned);
+      bScam.classList.toggle('verdict-locked', !scanned);
+      bLegit.classList.toggle('verdict-locked', !scanned);
+      bScam.textContent = scanned ? '🚨 LOCKDOWN (SCAM)' : `🔒 RUN ${remScans} MORE SCAN${remScans>1?'S':''}`;
+      bLegit.textContent = scanned ? '✔ CLEAR SIGNAL (LEGIT)' : `🔒 RUN ${remScans} MORE SCAN${remScans>1?'S':''}`;
+    }
     const stLbl = document.getElementById('case-status-lbl');
-    if (stLbl && !run.solved[run.idx]) stLbl.textContent = scanned ? 'READY TO STAMP' : 'RUN 1 SCANNER';
+    if (stLbl && !run.solved[run.idx]) stLbl.textContent = scanned ? 'READY TO STAMP' : `SCANS: ${usedCnt}/${reqScans}`;
+    const gb = document.getElementById('guided-banner');
+    if (gb) {
+      const showGuide = (run.tierIdx || 0) === 0 && run.idx === 0 && !run.solved[run.idx];
+      gb.classList.toggle('show', showGuide);
+      if (showGuide) {
+        document.getElementById('guided-text').innerHTML = scanned
+          ? '✅ <strong>EVIDENCE LOCKED!</strong> Now stamp <strong>🚨 LOCKDOWN (SCAM)</strong> or <strong>✔ CLEAR SIGNAL (LEGIT)</strong> below!'
+          : '🎯 <strong>GUIDED MISSION:</strong> Read the Case File below, then tap a glowing <strong>★ MATCH</strong> scanner!';
+        document.getElementById('guided-step-tag').textContent = scanned ? 'STEP 2 OF 2' : 'STEP 1 OF 2';
+      }
+    }
   })();
   document.getElementById('hint-btn').textContent = totalHints === Infinity
     ? '💡 VANCE FIELD HINT (∞ PRO PASS)'
@@ -2779,16 +2885,37 @@ function updateHUD(){
       : '⚡ OUT OF HINTS — GET MORE / REDEEM';
 
   const costs={1:15,2:20,3:25,4:15,5:15,6:15,7:15}, used=run.usedTools[run.idx]||[];
+  const curCase = CASES[run.idx];
+  const showHelpers = (run.tierIdx || 0) <= 1 && curCase && !run.solved[run.idx];
+  const isGuided = (run.tierIdx || 0) === 0 && run.idx === 0 && !run.solved[run.idx];
   [1,2,3,4,5,6,7].forEach(n=>{
     const b=document.getElementById('tool-'+n), isU=used.includes(n), isJ=(run.jammedTool===n && !run.solved[run.idx]);
+    const lowE = !profile.proActive && run.energy < costs[n];
     b.classList.toggle('used',isU);
     b.classList.toggle('jammed',isJ);
+    const nameEl = b.querySelector('.tool-name');
+    if (nameEl) {
+      const oldTag = nameEl.querySelector('.tool-helper-tag');
+      if (oldTag) oldTag.remove();
+      if (showHelpers && !isU && !isJ) {
+        const eff = getToolEffectiveness(curCase, n);
+        const tag = document.createElement('span');
+        tag.className = 'tool-helper-tag ' + (eff === 'optimal' ? 'match' : 'off');
+        tag.textContent = eff === 'optimal' ? '★ MATCH' : (eff === 'partial' ? 'WEAK' : 'OFF-VEC');
+        nameEl.appendChild(tag);
+        b.classList.toggle('guide-pulse', isGuided && used.length === 0 && eff === 'optimal');
+      } else {
+        b.classList.remove('guide-pulse');
+      }
+    }
     const costEl = b.querySelector('.tool-cost');
     if (costEl) {
       if (isJ) { costEl.textContent = '🔒 JAMMED'; costEl.style.color = '#FF8FA1'; }
+      else if (lowE && !isU) { costEl.textContent = '⚡ LOW E'; costEl.style.color = '#FDE047'; }
+      else if (isU) { costEl.textContent = '✔ DONE'; costEl.style.color = '#4ADE80'; }
       else { costEl.textContent = `-${costs[n]}%`; costEl.style.color = ''; }
     }
-    b.disabled=isU||isJ||(!profile.proActive && run.energy<costs[n])||!!run.solved[run.idx];
+    b.disabled=isU||isJ||lowE||!!run.solved[run.idx];
   });
 }
 
@@ -2822,7 +2949,7 @@ function useHint(){
 }
 
 function triggerInterrupt(){
-  scrollPageTop();
+  run.savedScrollY = window.scrollY || document.documentElement.scrollTop || 0;
   run.intActive=true; SFX.alert(); triggerFxFlash('crimson');
   setOrbState('crimson','NULL IS SCRAMBLING YOUR RIG! Press E or click ISOLATE SIGNAL!');
   applyAvatar(document.getElementById('null-interrupt-avatar'),'nullOps');
@@ -2832,6 +2959,7 @@ function triggerInterrupt(){
     rem-=0.1; document.getElementById('interrupt-bar').style.width=Math.max(0,(rem/4.5)*100)+'%';
     if(rem<=0){
       clearInterval(run.intT); run.intActive=false; ov.classList.remove('active');
+      if (typeof run.savedScrollY === 'number') window.scrollTo({ top: run.savedScrollY, behavior: 'instant' });
       if(!profile.proActive) run.energy=Math.max(0,run.energy-15);
       SFX.fail(); triggerFxFlash('crimson');
       document.getElementById('evidence-shell').classList.add('shake'); setTimeout(()=>document.getElementById('evidence-shell').classList.remove('shake'),360);
@@ -2843,6 +2971,7 @@ function counterInterrupt(){
   if(!run.intActive) return;
   clearInterval(run.intT); run.intActive=false;
   document.getElementById('interrupt-overlay').classList.remove('active');
+  if (typeof run.savedScrollY === 'number') window.scrollTo({ top: run.savedScrollY, behavior: 'instant' });
   run.energy=Math.min(100,run.energy+15); SFX.win(4); triggerFxFlash('emerald');
   showComic('COUNTER-MEASURE','NULL ISOLATED • +15% RIG POWER');
   setOrbState('cyan','Ghost Proxy neutralized! Continue your scan.'); updateHUD();
@@ -2850,12 +2979,14 @@ function counterInterrupt(){
 
 function submitVerdict(choice){
   if(!run.active||run.intActive||run.solved[run.idx]) return;
-  if(choice !== 'timeout' && (!run.usedTools[run.idx] || run.usedTools[run.idx].length === 0)) {
+  const reqScans = (run.tierIdx || 0) >= 4 ? 3 : (run.tierIdx || 0) >= 2 ? 2 : 1;
+  const usedCount = (run.usedTools[run.idx] || []).length;
+  if(choice !== 'timeout' && usedCount < reqScans) {
     SFX.scan();
-    setComms('DIRECTOR MARCUS VANCE // PROTOCOL CHECK', 'Hold it, Operator! Run at least 1 Forensic Tool [Keys 1–7] to inspect the evidence before stamping LOCKDOWN or CLEAR SIGNAL.', false);
+    setComms('DIRECTOR MARCUS VANCE // PROTOCOL CHECK', `Tier ${(run.tierIdx||0)+1} Protocol requires at least ${reqScans} forensic scan${reqScans>1?'s':''} (${usedCount}/${reqScans} run) to cross-verify before stamping!`, false);
     const dock = document.querySelector('.tactical-dock');
     if (dock) { dock.classList.add('shake'); setTimeout(()=>dock.classList.remove('shake'), 380); }
-    showComic('INSPECT FIRST!', 'RUN A FORENSIC TOOL [1–7]');
+    showComic('CROSS-VERIFY!', `RUN ${reqScans - usedCount} MORE SCANNER${reqScans-usedCount>1?'S':''}`);
     return;
   }
   clearInterval(run.bossT);
@@ -2866,7 +2997,7 @@ function submitVerdict(choice){
   applyAvatar(document.getElementById('verdict-avatar'),'vance');
   const st=document.getElementById('verdict-stamp'), dl=document.getElementById('verdict-delta');
   if(ok){
-    run.correct++; run.streak++; run.energy=Math.min(100,run.energy+30);
+    run.correct++; run.streak++; const eGain = (run.tierIdx||0)>=4 ? 15 : (run.tierIdx||0)>=2 ? 22 : 30; run.energy=Math.min(100,run.energy+eGain);
     SFX.win(run.streak); triggerFxFlash(run.streak>=3?'amber':'emerald');
     st.className='stamp-banner'; st.textContent=c.ans==='scam'?'BREACH BLOCKED':'SIGNAL VERIFIED';
     dl.style.color='#22C55E'; dl.textContent=`🪙 $${c.stakes.toLocaleString()} PROTECTED • +30% RIG • +20% ${tierCore.toUpperCase()} CORE`;
@@ -2881,7 +3012,12 @@ function submitVerdict(choice){
     dl.style.color='#FF2E4D'; dl.textContent=`🚨 -$${c.stakes.toLocaleString()} STOLEN • SENSITIVE DATA EXPOSED`;
     document.getElementById('verdict-explain').innerHTML=`<div class="breach-impact-box"><strong>🚨 BREACH IMPACT REPORT:</strong> ${c.fail}</div><strong style="color:#00F0FF;">HOW TO STOP IT NEXT TIME:</strong> ${c.hint} (Correct verdict: <strong>${c.ans.toUpperCase()}</strong>)`;
   }
-  persistShiftState(); document.getElementById('verdict-overlay').classList.add('active'); updateHUD();
+  persistShiftState();   const nextCaseIdx = CASES.findIndex((_,i)=>!run.solved[i]);
+  if (nextCaseIdx !== -1) {
+    const nc = CASES[nextCaseIdx];
+    document.getElementById('verdict-explain').innerHTML += `<div style="margin-top:10px;padding:7px 10px;border-radius:7px;background:rgba(0,240,255,0.1);border:1px solid rgba(0,240,255,0.35);font-family:var(--f-mono);font-size:0.72rem;color:#7DD3FC;">🎬 COMING UP NEXT: <strong>${nc.slate}</strong> (${nc.ch})</div>`;
+  }
+  document.getElementById('verdict-overlay').classList.add('active'); updateHUD();
 }
 
 function launchBonusRound(){
