@@ -655,6 +655,30 @@
     .verdict-btn-grid .btn-hint-inline { grid-column:1 / -1; }
   }
 
+
+  /* =========================================================
+     V6 QUANTUM MASTERY — TRUE FULL-SCREEN ALERTS, GOLD TICKER & COMIC ACTION
+     ========================================================= */
+  .ticker-track { color:#FFFFFF !important; font-weight:700; letter-spacing:0.04em; }
+  .ticker-track span b { color:#FACC15 !important; text-shadow:0 0 10px rgba(250,204,21,0.55); }
+  .ticker-bar { border-top:1.5px solid rgba(250,204,21,0.45) !important; background:rgba(6,10,18,0.97) !important; }
+
+  /* COMIC ACTION BUTTONS (SUBCONSCIOUS MOMENTUM & ENERGY) */
+  .comic-btn {
+    font-family:var(--f-disp); font-weight:900; letter-spacing:0.1em; text-transform:uppercase;
+    border:2.5px solid #04101A; box-shadow:4px 4px 0 #00F0FF; transform:skewX(-6deg);
+    transition:transform .12s, box-shadow .12s;
+  }
+  .comic-btn:hover { transform:skewX(-6deg) translate(-2px,-2px); box-shadow:6px 6px 0 #FACC15; }
+  .comic-btn:active { transform:skewX(-6deg) translate(1px,1px); box-shadow:2px 2px 0 #00F0FF; }
+
+  .verdict-overlay, .interrupt-overlay {
+    position:fixed !important; inset:0 !important; z-index:96 !important;
+    display:none; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:24px 18px !important; overflow-y:auto;
+  }
+  .verdict-overlay.active, .interrupt-overlay.active { display:flex !important; }
+
 </style>
 </head>
 <body>
@@ -710,7 +734,7 @@
       
       
       <div class="hero-launchpad">
-        <button class="hero-play-btn" id="hero-play-btn" onclick="startShift()">▶ PLAY TIER 1: BEGINNER</button>
+        <button class="hero-play-btn comic-btn" id="hero-play-btn" onclick="startShift()">▶ PLAY TIER 1: BEGINNER</button>
         <div class="hero-quick-tiers" id="hero-quick-tiers"></div>
         <span class="daily-pack-badge" id="daily-pack-badge">DAILY PACK: LIVE</span>
       </div>
@@ -803,10 +827,7 @@
       </div>
     </div>
 
-    <div class="desk-tabs" id="desk-tabs">
-        <button class="desk-tab active" id="dtab-file" onclick="setDeskLayer('file')">📄 CASE FILE</button>
-        <button class="desk-tab" id="dtab-tools" onclick="setDeskLayer('tools')">🛠️ 7 SCANNERS &amp; HINTS</button>
-      </div>
+    
       <div class="case-workspace layer-file" id="case-workspace">
       <div class="evidence-shell" id="evidence-shell">
         <div class="scan-beam" id="scan-beam"></div>
@@ -827,20 +848,11 @@
         <div class="folder-tab-bar" id="folder-tab-bar"><span>📁 CLASSIFIED FOLDER // UNSEALED</span><span id="env-location-tag">SECTOR: RECRUIT DESK</span></div>
         <div class="doc-body" id="doc-body"></div>
 
-        <div class="interrupt-overlay" id="interrupt-overlay">
-          <div class="av lg" id="null-interrupt-avatar" style="--p-col:#FF2E4D;margin-bottom:8px;"></div>
-          <div style="font-family:var(--f-disp);font-size:0.74rem;letter-spacing:0.16em;color:var(--crimson);">⚠ NULL // GHOST PROXY INTERCEPT</div>
-          <div style="font-family:var(--f-disp);font-size:1.25rem;font-weight:900;margin:6px 0;">SIGNAL SCRAMBLE INCOMING!</div>
-          <div style="width:100%;max-width:280px;margin:8px 0;" class="boss-bar-bg"><div class="boss-bar-fill" id="interrupt-bar"></div></div>
-          <button class="btn-lockdown" style="padding:12px 24px;" onclick="counterInterrupt()">⚡ ISOLATE SIGNAL [E]</button>
-        </div>
-
-        <div class="verdict-overlay" id="verdict-overlay">
-          <div class="av lg" id="verdict-avatar" style="--p-col:#00F0FF"></div>
+        
           <div class="stamp-banner" id="verdict-stamp">BREACH BLOCKED</div>
           <div style="font-family:var(--f-mono);font-size:0.88rem;font-weight:700;margin-bottom:8px;" id="verdict-delta"></div>
           <div style="max-width:500px;font-size:0.9rem;color:#C7D5E8;margin-bottom:14px;" id="verdict-explain"></div>
-          <button class="btn-primary" id="next-case-btn" onclick="launchBonusRound()">🧠 DR. MAYA'S 15s COGNITIVE TEST ▶</button>
+          <button class="btn-primary comic-btn" id="next-case-btn" onclick="launchBonusRound()">⚡ ZAP INTO DR. MAYA'S BRAIN TEST ▶</button>
         </div>
       </div>
 
@@ -1786,8 +1798,16 @@ function cycleFocusAudio() {
 
   focusMaster = audioCtx.createGain();
   focusMaster.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-  focusMaster.gain.linearRampToValueAtTime(0.38, audioCtx.currentTime + 0.4);
-  focusMaster.connect(audioCtx.destination);
+  focusMaster.gain.linearRampToValueAtTime(0.82, audioCtx.currentTime + 0.35);
+  if (audioCtx.createDynamicsCompressor) {
+    const comp = audioCtx.createDynamicsCompressor();
+    comp.threshold.setValueAtTime(-16, audioCtx.currentTime);
+    comp.ratio.setValueAtTime(4, audioCtx.currentTime);
+    focusMaster.connect(comp);
+    comp.connect(audioCtx.destination);
+  } else {
+    focusMaster.connect(audioCtx.destination);
+  }
   focusStep = 0;
 
   const chords = [
@@ -1807,20 +1827,20 @@ function cycleFocusAudio() {
 
     if (beat === 0) {
       const dur = (stepMs * 8) / 1000;
-      chord.forEach((f, idx) => playSynthPad(f, dur, idx === 0 ? 0.14 : 0.065, focusMaster, 'triangle'));
+      chord.forEach((f, idx) => playSynthPad(f, dur, idx === 0 ? 0.24 : 0.12, focusMaster, 'triangle'));
     }
 
     if (mode.id === 'pulse') {
-      if (beat === 0 || beat === 3 || beat === 4) playSoftKick(0.22, focusMaster);
-      if (beat === 2 || beat === 6) playSoftTick(0.035, focusMaster);
-      if (beat === 1 || beat === 5 || beat === 7) playSynthPad(arpNotes[focusStep % arpNotes.length], 0.45, 0.045, focusMaster, 'sine');
+      if (beat === 0 || beat === 3 || beat === 4) playSoftKick(0.38, focusMaster);
+      if (beat === 2 || beat === 6) playSoftTick(0.075, focusMaster);
+      if (beat === 1 || beat === 5 || beat === 7) playSynthPad(arpNotes[focusStep % arpNotes.length], 0.45, 0.09, focusMaster, 'sine');
     } else if (mode.id === 'night') {
-      if (beat === 0) playSoftKick(0.14, focusMaster);
+      if (beat === 0) playSoftKick(0.26, focusMaster);
       if (beat === 4) playSynthPad(chord[3] * 2, 1.1, 0.035, focusMaster, 'sine');
     } else if (mode.id === 'overdrive') {
-      if (beat === 0 || beat === 2 || beat === 4 || beat === 6) playSoftKick(0.24, focusMaster);
-      if (beat % 2 === 1) playSoftTick(0.045, focusMaster);
-      playSynthPad(arpNotes[focusStep % arpNotes.length], 0.28, 0.055, focusMaster, 'triangle');
+      if (beat === 0 || beat === 2 || beat === 4 || beat === 6) playSoftKick(0.42, focusMaster);
+      if (beat % 2 === 1) playSoftTick(0.09, focusMaster);
+      playSynthPad(arpNotes[focusStep % arpNotes.length], 0.28, 0.10, focusMaster, 'triangle');
     }
     focusStep++;
   }
@@ -2586,7 +2606,7 @@ function loadCase(index){
   updateHUD();
   if (run.jammedTool && !isSolved) {
     const jNames = {1:'X-Ray Header',2:'Link & Payload',3:'Intel Directory',4:'AI / Voice Check',5:'Geo-IP & Age',6:'RF / Wi-Fi / BLE',7:'Token / Sandbox'};
-    setComms('NULL // SYNDICATE JAMMER', `SIGNAL INTERFERENCE: We just locked out your [${run.jammedTool}] ${jNames[run.jammedTool]} scanner! Good luck operating blind.`, true);
+    setComms('NULL // SYNDICATE JAMMER', pickJamLine(run.jammedTool, jNames[run.jammedTool]), true);
     showComic('NULL JAMMED TOOL!', `SCANNER [${run.jammedTool}] LOCKED OUT`);
   }
 
@@ -2625,6 +2645,39 @@ const TOOL_OPERATORS = {
   6: { k:'kai',    n:'KAI MERCER // RF, WI-FI & FIBER SWEEP' },
   7: { k:'devon',  n:'DEVON "GLITCH" COLE // TOKEN SANDBOX' }
 };
+
+
+const OP_SCAN_LINES = {
+  optimal: [
+    (op, tool, ch) => `BULLSEYE! ${tool} locked straight onto the ${ch} signature—read the evidence closely.`,
+    (op, tool, ch) => `Clean forensic hit on ${tool}. That ${ch} artifact tells the whole story.`,
+    (op, tool, ch) => `Signal crystal clear! ${tool} pulled high-confidence intel off this ${ch} packet.`,
+    (op, tool, ch) => `Direct match on ${tool}—we've got solid proof right in front of us.`
+  ],
+  partial: [
+    (op, tool, ch) => `Weak 38% echo on ${tool}. Cross-check with a primary scanner before stamping!`,
+    (op, tool, ch) => `Partial telemetry on ${tool}—don't guess yet, triangulate with another tool.`,
+    (op, tool, ch) => `Fuzzy read on ${tool} for a ${ch} case. Back it up with a second scan.`
+  ],
+  dead: [
+    (op, tool, ch) => `Zero telemetry on ${tool}—wrong scanner for a ${ch} vector. Pivot fast!`,
+    (op, tool, ch) => `Dead end! ${tool} can't read a ${ch} attack surface. Match the device!`,
+    (op, tool, ch) => `No signal on ${tool}. Energy burned—switch to a tool built for ${ch}.`
+  ]
+};
+const NULL_JAM_LINES = [
+  (n, nm) => `SIGNAL INTERFERENCE: NULL just locked out your [${n}] ${nm} scanner! Adapt or get breached.`,
+  (n, nm) => `NULL // RELAY OPS: "We fried your [${n}] ${nm} feed. Let's see how sharp you are without it."`,
+  (n, nm) => `SYNDICATE JAMMER ACTIVE: [${n}] ${nm} is offline. Reroute to your remaining scanners!`
+];
+let scanLineIdx = 0, jamLineIdx = 0;
+function pickScanLine(eff, op, tool, ch) {
+  const arr = OP_SCAN_LINES[eff] || OP_SCAN_LINES.optimal;
+  return arr[scanLineIdx++ % arr.length](op, tool, ch);
+}
+function pickJamLine(n, nm) {
+  return NULL_JAM_LINES[jamLineIdx++ % NULL_JAM_LINES.length](n, nm);
+}
 
 function getToolEffectiveness(c, slot) {
   // Always ensure the case's clueSlot is OPTIMAL so clues are always findable!
@@ -2681,13 +2734,13 @@ function appendFinding(c,slot,isNew=true){
   card.className='finding-card'; card.style.setProperty('--f-col', eff==='dead' ? '#FF2E4D' : cols[slot]);
   if (eff === 'dead') {
     card.innerHTML=`<div class="finding-head"><span>🔍 ${names[slot]}</span><span class="sig-badge sig-dead">NO SIGNAL 0%</span></div><div class="finding-val" style="color:#FF8FA1;">NO TELEMETRY ON THIS VECTOR</div><div class="finding-note">Wrong forensic tool for a ${c.ch} case — energy burned with zero evidence. Pick a tool that matches the attack surface!</div>`;
-    if (isNew && opInfo) setComms(opInfo.n, `Dead end on ${names[slot]}—this ${c.ch} vector doesn't leave traces here. Try a different scanner!`, false);
+    if (isNew && opInfo) setComms(opInfo.n, pickScanLine('dead', opInfo.n, names[slot], c.ch), false);
   } else if (eff === 'partial') {
     card.innerHTML=`<div class="finding-head"><span>🔍 ${names[slot]}</span><span class="sig-badge sig-low">LOW SIGNAL 38%</span></div><div class="finding-val">${t.v}</div><div class="finding-note"><em>Partial read — corroborate with a primary scanner before stamping!</em></div>`;
-    if (isNew && opInfo) setComms(opInfo.n, `Weak signal on ${names[slot]} (38%). Cross-check with another tool before locking your verdict.`, false);
+    if (isNew && opInfo) setComms(opInfo.n, pickScanLine('partial', opInfo.n, names[slot], c.ch), false);
   } else {
     card.innerHTML=`<div class="finding-head"><span>🔍 ${names[slot]}</span><span class="sig-badge sig-high">STRONG SIGNAL 98%</span></div><div class="finding-val">${t.v}</div><div class="finding-note">${t.n}</div>`;
-    if (isNew && opInfo) setComms(opInfo.n, `Clean lock! ${names[slot]} pulled high-confidence forensic evidence.`, false);
+    if (isNew && opInfo) setComms(opInfo.n, pickScanLine('optimal', opInfo.n, names[slot], c.ch), false);
   }
   locker.appendChild(card);
   if (isNew) { setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80); }
@@ -2776,6 +2829,7 @@ function useHint(){
 }
 
 function triggerInterrupt(){
+  scrollPageTop();
   run.intActive=true; SFX.alert(); triggerFxFlash('crimson');
   setOrbState('crimson','NULL IS SCRAMBLING YOUR RIG! Press E or click ISOLATE SIGNAL!');
   applyAvatar(document.getElementById('null-interrupt-avatar'),'nullOps');
@@ -2812,6 +2866,7 @@ function submitVerdict(choice){
     return;
   }
   clearInterval(run.bossT);
+  scrollPageTop();
   const c=CASES[run.idx], ok=(choice===c.ans);
   const tierCore = TIER_DEFS[run.tierIdx]?.core || 'signal';
   run.solved[run.idx]=ok?'win':'fail';
@@ -3390,5 +3445,16 @@ if (window.location.hash === '#leaderboard') {
   <button class="msb-btn msb-clr" onclick="submitVerdict('legit')">✔ CLEAR</button>
 </div>
 
+
+<div class="interrupt-overlay" id="interrupt-overlay">
+          <div class="av lg" id="null-interrupt-avatar" style="--p-col:#FF2E4D;margin-bottom:8px;"></div>
+          <div style="font-family:var(--f-disp);font-size:0.74rem;letter-spacing:0.16em;color:var(--crimson);">⚠ NULL // GHOST PROXY INTERCEPT</div>
+          <div style="font-family:var(--f-disp);font-size:1.25rem;font-weight:900;margin:6px 0;">SIGNAL SCRAMBLE INCOMING!</div>
+          <div style="width:100%;max-width:280px;margin:8px 0;" class="boss-bar-bg"><div class="boss-bar-fill" id="interrupt-bar"></div></div>
+          <button class="btn-lockdown comic-btn" style="padding:14px 26px;font-size:0.95rem;" onclick="counterInterrupt()">💥 SMASH NULL PROXY [E]</button>
+        </div>
+
+        <div class="verdict-overlay" id="verdict-overlay">
+          <div class="av lg" id="verdict-avatar" style="--p-col:#00F0FF"></div>
 </body>
 </html>
