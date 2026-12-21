@@ -572,12 +572,101 @@
     body.in-play { padding-bottom:68px !important; }
   }
 
+
+  /* =========================================================
+     V5 QUANTUM PORTAL EDITION — DEEP, CLEAN, SINGLE-FLOW UX
+     ========================================================= */
+  /* QUANTUM PORTAL WARP OVERLAY */
+  #quantum-portal {
+    position:fixed; inset:0; z-index:98; pointer-events:none; opacity:0;
+    background:radial-gradient(circle at center, rgba(0,240,255,0.28) 0%, rgba(168,85,247,0.22) 32%, rgba(4,7,14,0.96) 72%);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    transition:opacity .22s ease;
+  }
+  #quantum-portal.warping { opacity:1; }
+  .portal-ring {
+    width:150px; height:150px; border-radius:50%;
+    border:3px solid #00F0FF; border-top-color:#A855F7; border-bottom-color:#FACC15;
+    box-shadow:0 0 40px rgba(0,240,255,0.65), inset 0 0 30px rgba(168,85,247,0.5);
+    animation:portalSpin .65s linear infinite;
+  }
+  @keyframes portalSpin { 0%{transform:scale(0.65) rotate(0deg)} 50%{transform:scale(1.15) rotate(180deg)} 100%{transform:scale(0.85) rotate(360deg)} }
+  .portal-label {
+    margin-top:18px; font-family:var(--f-disp); font-size:0.95rem; font-weight:900;
+    letter-spacing:0.2em; color:#FFF; text-shadow:0 0 16px #00F0FF; text-align:center;
+  }
+  .portal-sub {
+    margin-top:5px; font-family:var(--f-mono); font-size:0.74rem; color:#FDE047; letter-spacing:0.12em;
+  }
+
+  /* UNIFIED SINGLE-COLUMN QUANTUM CONSOLE (ZERO SIDEBAR CONFUSION) */
+  .case-workspace {
+    display:flex !important; flex-direction:column !important; gap:12px !important;
+    max-width:860px; margin:0 auto; width:100%;
+  }
+  .evidence-shell { order:0 !important; width:100%; }
+  .tactical-dock { order:1 !important; width:100%; display:flex; flex-direction:column; gap:10px; }
+
+  /* SLEEK COMPACT 7-SCANNER QUANTUM STRIP */
+  .tool-grid-wrap {
+    display:grid !important; grid-template-columns:repeat(4,1fr); gap:8px;
+  }
+  .tool-btn {
+    margin-bottom:0 !important; padding:9px 10px !important;
+    flex-direction:row; align-items:center; justify-content:space-between;
+    background:rgba(8,14,26,0.92); border:1px solid rgba(220,230,242,0.18);
+    border-left:3px solid var(--t-col); border-radius:9px;
+    transition:transform .14s, box-shadow .14s, border-color .14s;
+  }
+  .tool-btn:hover:not(:disabled) {
+    transform:translateY(-2px); border-color:var(--t-col);
+    box-shadow:0 0 16px color-mix(in srgb,var(--t-col) 35%,transparent);
+  }
+  .tool-sub { display:none !important; }
+  .tool-name { font-size:0.68rem !important; }
+  .tool-ico { width:26px !important; height:26px !important; font-size:0.92rem !important; }
+
+  /* ALWAYS-VISIBLE VERDICT & HINT ACTION DECK (NEVER HIDDEN!) */
+  .verdict-card-desk {
+    display:block !important;
+    background:linear-gradient(135deg,rgba(14,22,38,0.96),rgba(7,11,18,0.98)) !important;
+    border:1.5px solid rgba(0,240,255,0.4) !important;
+    box-shadow:0 0 24px rgba(0,240,255,0.14);
+  }
+  .verdict-btn-grid {
+    display:grid !important; grid-template-columns:1fr 1fr 0.85fr !important; gap:10px !important;
+  }
+  .btn-lockdown, .btn-clear {
+    padding:14px 12px !important; font-size:0.84rem !important;
+    box-shadow:0 0 18px rgba(0,0,0,0.4); transition:transform .14s, filter .14s;
+  }
+  .btn-lockdown:hover, .btn-clear:hover { transform:translateY(-2px); filter:brightness(1.12); }
+  .btn-lockdown.ready-pulse { box-shadow:0 0 22px rgba(255,46,77,0.55); }
+  .btn-clear.ready-pulse { box-shadow:0 0 22px rgba(16,185,129,0.55); }
+
+  /* HIDE REDUNDANT BOTTOM HINT CARD & MOBILE STICKY BAR SO THERE ARE NO DUPLICATES */
+  .dock-hint-legacy { display:none !important; }
+  .mobile-sticky-bar { display:none !important; }
+  body.in-play { padding-bottom:24px !important; }
+
+  @media (max-width:720px) {
+    .tool-grid-wrap { grid-template-columns:repeat(2,1fr) !important; }
+    .verdict-btn-grid { grid-template-columns:1fr 1fr !important; }
+    .verdict-btn-grid .btn-hint-inline { grid-column:1 / -1; }
+  }
+
 </style>
 </head>
 <body>
 
 <canvas id="electric-bg"></canvas>
 <div id="fx-flash"></div>
+<div id="quantum-portal">
+  <div class="portal-ring"></div>
+  <div class="portal-label" id="portal-label">ENTERING QUANTUM PORTAL</div>
+  <div class="portal-sub" id="portal-sub">DEPTH 01 // LOCKING SIGNAL...</div>
+</div>
+
 
 <header class="topbar">
   <div class="brand-mini" onclick="saveAndGoHome()" title="Save & Return to Command Hub">
@@ -770,14 +859,15 @@
         </div>
 
         <div class="dock-card verdict-card-desk">
-          <div class="dock-title"><span>STEP 3: VERDICT STAMP</span><span id="case-status-lbl">OPEN</span></div>
+          <div class="dock-title"><span>⚡ FINAL VERDICT — STAMP AFTER SCANNING</span><span id="case-status-lbl">RUN 1 SCANNER</span></div>
           <div class="verdict-btn-grid">
             <button class="btn-lockdown" id="btn-scam" onclick="submitVerdict('scam')">🚨 LOCKDOWN (SCAM)</button>
             <button class="btn-clear" id="btn-legit" onclick="submitVerdict('legit')">✔ CLEAR SIGNAL (LEGIT)</button>
+            <button class="btn-hint btn-hint-inline" id="hint-btn-inline" onclick="useHint()">💡 VANCE HINT (2)</button>
           </div>
         </div>
 
-        <div class="dock-card">
+        <div class="dock-card dock-hint-legacy">
           <button class="btn-hint" id="hint-btn" onclick="useHint()">💡 VANCE FIELD HINT (2 LEFT)</button>
         </div>
       </aside>
@@ -2145,6 +2235,16 @@ function setSkin(s){
 
 
 
+
+function triggerQuantumPortal(title, sub) {
+  const el = document.getElementById('quantum-portal');
+  if (!el) return;
+  document.getElementById('portal-label').textContent = title || 'QUANTUM PORTAL';
+  document.getElementById('portal-sub').textContent = sub || 'SYNCING FORENSIC LAYER...';
+  el.classList.add('warping');
+  setTimeout(() => el.classList.remove('warping'), 440);
+}
+
 function toggleNavDrawer() {
   const d = document.getElementById('nav-drawer');
   if (d) d.classList.toggle('open');
@@ -2435,7 +2535,9 @@ function navigateCase(delta){
 }
 
 function loadCase(index){
-  setDeskLayer('file'); scrollPageTop();
+  scrollPageTop();
+  const tNum = (run.tierIdx || 0) + 1;
+  triggerQuantumPortal(`DEPTH 0${index+1} // TIER ${tNum}`, TIER_SCENES[run.tierIdx || 0] || 'SIGNAL ZERO');
   clearInterval(run.bossT); clearInterval(run.intT);
   run.idx=index; run.intActive=false;
   const c=CASES[index], isSolved=!!run.solved[index];
@@ -2615,7 +2717,15 @@ function updateHUD(){
 
   const paidHints = getAvailablePaidHints();
   const totalHints = paidHints === Infinity ? Infinity : (run.hints + paidHints);
-  (function(){ const mhb=document.getElementById('msb-hint-btn'); if(mhb) mhb.textContent=profile.proActive?'💡 HINT (∞)':`💡 HINT (${run.hints})`; })();
+  (function(){
+    const hTxt = profile.proActive ? '💡 VANCE HINT (∞)' : `💡 VANCE HINT (${run.hints})`;
+    const ihb = document.getElementById('hint-btn-inline'); if (ihb) ihb.textContent = hTxt;
+    const scanned = (run.usedTools[run.idx] || []).length > 0;
+    document.getElementById('btn-scam')?.classList.toggle('ready-pulse', scanned);
+    document.getElementById('btn-legit')?.classList.toggle('ready-pulse', scanned);
+    const stLbl = document.getElementById('case-status-lbl');
+    if (stLbl && !run.solved[run.idx]) stLbl.textContent = scanned ? 'READY TO STAMP' : 'RUN 1 SCANNER';
+  })();
   document.getElementById('hint-btn').textContent = totalHints === Infinity
     ? '💡 VANCE FIELD HINT (∞ PRO PASS)'
     : totalHints > 0
