@@ -503,6 +503,75 @@
     body.in-play { padding-bottom:96px; }
   }
 
+
+  /* =========================================================
+     V4 QUANTUM FLOW EDITION — UNIFIED, ZERO-CLUTTER PLAY UX
+     ========================================================= */
+  .topbar { padding:8px 14px; flex-wrap:nowrap; }
+  .topbar-controls { flex-wrap:nowrap; gap:6px; }
+  .topbar-desktop-only { display:flex; align-items:center; gap:6px; }
+  .menu-toggle-btn { display:none; background:rgba(0,240,255,0.14); border:1px solid rgba(0,240,255,0.55); color:#00F0FF; font-family:var(--f-disp); font-size:0.74rem; font-weight:800; padding:7px 11px; border-radius:7px; cursor:pointer; }
+
+  /* SLIM 1-ROW TOPBAR ON TABLET/MOBILE & DURING ACTIVE PLAY */
+  @media (max-width:1020px) {
+    .topbar-desktop-only { display:none; }
+    .menu-toggle-btn { display:inline-flex; align-items:center; gap:5px; }
+  }
+  body.in-play .topbar-desktop-only { display:none; }
+  body.in-play .menu-toggle-btn { display:inline-flex; align-items:center; gap:5px; }
+
+  /* COMMAND MENU DRAWER */
+  .nav-drawer { display:none; position:fixed; top:56px; right:12px; z-index:90; width:260px; background:rgba(8,14,26,0.98); backdrop-filter:blur(14px); border:1.5px solid rgba(0,240,255,0.5); border-radius:12px; padding:12px; box-shadow:0 20px 50px rgba(0,0,0,0.85); flex-direction:column; gap:7px; }
+  .nav-drawer.open { display:flex; animation:fadeIn .18s ease; }
+  .nav-drawer .pill-btn { width:100%; text-align:left; padding:9px 11px; font-size:0.75rem; }
+
+  /* HIDE CLUTTER DURING ACTIVE PLAY (ZERO OVERLAPS!) */
+  body.in-play .step-guide { display:none !important; }
+  body.in-play .ticker-bar { display:none !important; }
+  body.in-play .signal-orb-btn { display:none !important; }
+  body.in-play .orb-drawer { display:none !important; }
+  body.in-play .desk-tabs { display:none !important; }
+  body.in-play .stage { padding-top:10px; }
+
+  /* UNIFIED PLAY WORKSPACE (NEVER HIDE CASE FILE OR TOOLS!) */
+  .case-workspace.layer-tools .evidence-shell,
+  .case-workspace.layer-file .tactical-dock { display:block !important; }
+
+  /* FULL-SCREEN FIXED VERDICT & NULL INTERRUPT OVERLAYS (IMPOSSIBLE TO MISS!) */
+  .interrupt-overlay, .verdict-overlay {
+    position:fixed !important;
+    inset:0 !important;
+    z-index:85 !important;
+    background:rgba(5,9,18,0.94) !important;
+    backdrop-filter:blur(12px) !important;
+    padding:24px 18px !important;
+    overflow-y:auto;
+  }
+  .interrupt-overlay { background:rgba(24,4,10,0.95) !important; }
+
+  /* MOBILE/TABLET COMPACT 7-TOOL STRIP + FLUSH STICKY BAR */
+  @media (max-width:920px) {
+    .hud-top { grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:8px; }
+    .hud-top .hud-tile:nth-child(3) { display:none; } /* keep Vault, Energy, Clues, Clock ultra-clean */
+    .hud-tile { padding:6px 8px; }
+    .hud-label { font-size:0.54rem; }
+    .hud-value { font-size:0.84rem; }
+    .comms-strip { padding:8px 10px; margin-bottom:8px; gap:10px; }
+    .comms-strip .av { width:44px; height:44px; }
+    .comms-text { font-size:0.82rem; }
+    .case-workspace { display:flex; flex-direction:column; gap:10px; }
+    .tactical-dock { order:1; }
+    .evidence-shell { order:0; }
+    .tactical-dock .dock-card { padding:9px; }
+    .tool-grid-wrap { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; }
+    .tool-btn { margin-bottom:0 !important; padding:8px 9px !important; }
+    .tool-sub { display:none; }
+    .tool-ico { width:26px; height:26px; font-size:0.9rem; }
+    .tactical-dock .verdict-card-desk { display:none; } /* handled by flush sticky bar */
+    body.in-play .mobile-sticky-bar { display:flex !important; bottom:0 !important; padding:9px 10px; box-shadow:0 -8px 28px rgba(0,0,0,0.7); }
+    body.in-play { padding-bottom:68px !important; }
+  }
+
 </style>
 </head>
 <body>
@@ -517,16 +586,30 @@
   </div>
   <div class="topbar-controls">
     <button class="pill-btn hub-btn" onclick="saveAndGoHome()">🏠 HUB</button>
-    <button class="pill-btn" onclick="openGuideModal()">📖 GUIDE</button>
-    <button class="pill-btn" onclick="openReviewScreen(0)">📁 REVIEW</button>
-    <button class="pill-btn" onclick="openLeaderboardScreen()">🏆 RANKS</button>
-    <button class="pill-btn pro-btn" id="proTopBtn" onclick="openStoreModal()">⚡ PRO PASS</button>
-    <button class="pill-btn" id="focusAudioBtn" onclick="cycleFocusAudio()" title="Solfeggio 528Hz / Binaural Focus Beats">🎵 MUSIC: OFF</button>
-    <button class="pill-btn" id="fxBtn" onclick="toggleFx()">⚡ FX: ON</button>
-    <button class="pill-btn" id="muteBtn" onclick="toggleMute()">🔔 BELL: ON</button>
-    <button class="pill-btn" id="rankBadgeTop" onclick="openRankModal()" title="View Rank Breakdown">RANK: ANALYST I</button>
+    <button class="pill-btn pro-btn" id="proTopBtn" onclick="openStoreModal()">⚡ PRO</button>
+    <div class="topbar-desktop-only">
+      <button class="pill-btn" onclick="openGuideModal()">📖 GUIDE</button>
+      <button class="pill-btn" onclick="openReviewScreen(0)">📁 REVIEW</button>
+      <button class="pill-btn" onclick="openLeaderboardScreen()">🏆 RANKS</button>
+      <button class="pill-btn" id="focusAudioBtn" onclick="cycleFocusAudio()">🎵 MUSIC: OFF</button>
+      <button class="pill-btn" id="fxBtn" onclick="toggleFx()">⚡ FX: ON</button>
+      <button class="pill-btn" id="muteBtn" onclick="toggleMute()">🔔 BELL: ON</button>
+      <button class="pill-btn" id="rankBadgeTop" onclick="openRankModal()" title="View Rank Breakdown">RANK: ANALYST I</button>
+    </div>
+    <button class="menu-toggle-btn" id="menuToggleBtn" onclick="toggleNavDrawer()">☰ MENU</button>
   </div>
 </header>
+<div class="nav-drawer" id="nav-drawer">
+  <button class="pill-btn" onclick="toggleNavDrawer();openGuideModal()">📖 OPERATOR GUIDE &amp; RULES</button>
+  <button class="pill-btn" onclick="toggleNavDrawer();openRankModal()">🎖 OPERATOR RANK CARD</button>
+  <button class="pill-btn" onclick="toggleNavDrawer();openReviewScreen(0)">📁 CASE ARCHIVE &amp; ANSWERS</button>
+  <button class="pill-btn" onclick="toggleNavDrawer();openLeaderboardScreen()">🏆 GLOBAL LEADERBOARD</button>
+  <button class="pill-btn" id="drawerMusicBtn" onclick="cycleFocusAudio()">🎵 MUSIC: OFF</button>
+  <button class="pill-btn" id="drawerFxBtn" onclick="toggleFx()">⚡ FX: ON</button>
+  <button class="pill-btn" id="drawerMuteBtn" onclick="toggleMute()">🔔 BELL: ON</button>
+  <button class="pill-btn" style="border-color:rgba(255,176,32,0.5);color:var(--amber);" onclick="toggleNavDrawer();saveAndGoHome()">⏸ PAUSE &amp; SAVE TO HUB</button>
+</div>
+
 
 <main class="stage">
   <section id="screen-home" class="screen active">
@@ -675,6 +758,7 @@
       <aside class="tactical-dock">
         <div class="dock-card">
           <div class="dock-title"><span>7 FORENSIC TOOLS</span><span>KEYS 1–7</span></div>
+          <div class="tool-grid-wrap">
           <button class="tool-btn" id="tool-1" style="--t-col:#00F0FF" onclick="fireScanner(1)"><div class="tool-left"><span class="tool-ico">📡</span><div><div class="tool-name"><span class="tool-key">1</span>X-RAY HEADER</div><div class="tool-sub">Sender, DKIM &amp; spoofed letters</div></div></div><div class="tool-cost">-15%</div></button>
           <button class="tool-btn" id="tool-2" style="--t-col:#FFB020" onclick="fireScanner(2)"><div class="tool-left"><span class="tool-ico">🔗</span><div><div class="tool-name"><span class="tool-key">2</span>LINK &amp; PAYLOAD</div><div class="tool-sub">Hidden URLs &amp; attachments</div></div></div><div class="tool-cost">-20%</div></button>
           <button class="tool-btn" id="tool-3" style="--t-col:#10B981" onclick="fireScanner(3)"><div class="tool-left"><span class="tool-ico">📂</span><div><div class="tool-name"><span class="tool-key">3</span>INTEL DIRECTORY</div><div class="tool-sub">Verify org records &amp; HR</div></div></div><div class="tool-cost">-25%</div></button>
@@ -682,9 +766,10 @@
           <button class="tool-btn" id="tool-5" style="--t-col:#38BDF8" onclick="fireScanner(5)"><div class="tool-left"><span class="tool-ico">🌍</span><div><div class="tool-name"><span class="tool-key">5</span>GEO-IP &amp; AGE</div><div class="tool-sub">Server origin &amp; domain age</div></div></div><div class="tool-cost">-15%</div></button>
           <button class="tool-btn" id="tool-6" style="--t-col:#0EA5E9" onclick="fireScanner(6)"><div class="tool-left"><span class="tool-ico">📶</span><div><div class="tool-name"><span class="tool-key">6</span>RF / WI-FI / BLE</div><div class="tool-sub">Smart TV, Wi-Fi, BLE &amp; fiber</div></div></div><div class="tool-cost">-15%</div></button>
           <button class="tool-btn" id="tool-7" style="--t-col:#14B8A6" onclick="fireScanner(7)"><div class="tool-left"><span class="tool-ico">🎮</span><div><div class="tool-name"><span class="tool-key">7</span>TOKEN / SANDBOX</div><div class="tool-sub">Discord, Steam &amp; BadUSB check</div></div></div><div class="tool-cost">-15%</div></button>
+          </div>
         </div>
 
-        <div class="dock-card">
+        <div class="dock-card verdict-card-desk">
           <div class="dock-title"><span>STEP 3: VERDICT STAMP</span><span id="case-status-lbl">OPEN</span></div>
           <div class="verdict-btn-grid">
             <button class="btn-lockdown" id="btn-scam" onclick="submitVerdict('scam')">🚨 LOCKDOWN (SCAM)</button>
@@ -1605,7 +1690,7 @@ function cycleFocusAudio() {
   focusModeIdx = (focusModeIdx + 1) % FOCUS_MODES.length;
   const mode = FOCUS_MODES[focusModeIdx];
   const btn = document.getElementById('focusAudioBtn');
-  btn.textContent = mode.label;
+  btn.textContent = mode.label; const dm = document.getElementById('drawerMusicBtn'); if(dm) dm.textContent = mode.label;
   btn.classList.toggle('audio-on', mode.id !== 'off');
   if (mode.id === 'off') return;
 
@@ -2059,6 +2144,12 @@ function setSkin(s){
 }
 
 
+
+function toggleNavDrawer() {
+  const d = document.getElementById('nav-drawer');
+  if (d) d.classList.toggle('open');
+}
+
 function scrollPageTop() {
   try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); } catch(_) { window.scrollTo(0, 0); }
   document.documentElement.scrollTop = 0;
@@ -2497,6 +2588,7 @@ function appendFinding(c,slot,isNew=true){
     if (isNew && opInfo) setComms(opInfo.n, `Clean lock! ${names[slot]} pulled high-confidence forensic evidence.`, false);
   }
   locker.appendChild(card);
+  if (isNew) { setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80); }
 
   if (c.clueSlot === slot && c.clueText) {
     if (!run.clues[run.idx] && isNew) {
