@@ -835,7 +835,7 @@
       <div class="hero-launchpad">
         <button class="hero-play-btn comic-btn" id="hero-play-btn" onclick="startShift()">▶ PLAY TIER 1: BEGINNER</button>
         <div class="hero-quick-tiers" id="hero-quick-tiers"></div>
-        <button class="callsign-chip" id="callsign-chip" onclick="openCallsignModal()">🪪 SET CALLSIGN</button>
+        <button class="callsign-chip" id="callsign-chip" onclick="openCallsignModal()">👤 SET NAME &amp; PARTNER</button>
         <span class="daily-pack-badge" id="daily-pack-badge">DAILY PACK: LIVE</span>
       </div>
 
@@ -1475,7 +1475,7 @@ function openRankModal() {
     document.getElementById('rank-modal-next').textContent = 'MAX RANK ACHIEVED — APEX COMMANDER!';
   }
   const rObj = RANKS[curIdx] || RANKS[0];
-  applyAvatar(document.getElementById('rank-card-av'), 'vance');
+  applyAvatar(document.getElementById('rank-card-av'), profile.partner || 'vance');
   document.getElementById('rank-card-tag').textContent = `OPERATOR: ${profile.tag || 'GUEST_OP'}`;
   document.getElementById('rank-card-ovr').textContent = rObj.ovr;
   document.getElementById('rank-card-serial').textContent = `CARD #SZ-${String(100 + Math.min(899, Math.floor(xp / 10))).padStart(3,'0')}`;
@@ -2332,15 +2332,14 @@ function syncHome(){
   if (wb) {
     const isNew = (profile.xp || 0) === 0;
     wb.classList.toggle('show', isNew);
-    if (isNew) applyAvatar(document.getElementById('welcome-vance-av'), 'vance');
+    if (isNew) applyAvatar(document.getElementById('welcome-vance-av'), profile.partner || 'vance');
   }
   const cChip = document.getElementById('callsign-chip');
-  if (cChip) cChip.textContent = profile.tag ? `🪪 ${profile.tag} (${profile.role||'OP'})` : '🪪 SET CALLSIGN';
+  if (cChip) cChip.textContent = profile.tag ? `👤 ${profile.tag} • ${(CAST_DOSSIERS[profile.partner||'vance']?.n||'VANCE').split(' ')[0]}` : '👤 SET NAME & PARTNER';
   const tk = document.querySelector('.ticker-track');
   if (tk && profile.tag && !tk.dataset.personalized) {
     tk.dataset.personalized = '1';
-    tk.innerHTML = `<span>🎯 ACTIVE OPERATOR: <b>${profile.tag} (${(profile.role||'DEFENDER').toUpperCase()})</b> — NULL SYNDICATE TRACKING LIVE</span>` + tk.innerHTML;
-  }
+    tk.innerHTML = `<span>🎯 ACTIVE PLAYER: <b>${profile.tag} (${(profile.role||'DEFENDER').toUpperCase()})</b> — NULL SYNDICATE TRACKING LIVE</span>` + tk.innerHTML;
   }
   updatePassUI();
   document.body.classList.remove('skin-amber','skin-overdrive','skin-crimson','skin-gold');
@@ -2371,6 +2370,12 @@ function setSkin(s){
 
 let returnToModal = null;
 let selectedRoleTemp = 'Everyday Civilian';
+let selectedPartnerTemp = 'vance';
+function pickPartner(btn) {
+  SFX.scan();
+  selectedPartnerTemp = btn.dataset.partner || 'vance';
+  document.querySelectorAll('#partner-pick-grid .role-card').forEach(el => el.classList.toggle('active', el === btn));
+}
 let hintNudgeTimer = null;
 
 function getOperatorName() {
@@ -2392,6 +2397,11 @@ function openCallsignModal() {
   document.querySelectorAll('#role-grid .role-card').forEach(el => {
     el.classList.toggle('active', el.dataset.role === selectedRoleTemp);
   });
+  selectedPartnerTemp = profile.partner || 'vance';
+  document.querySelectorAll('#partner-pick-grid .role-card').forEach(el => {
+    el.classList.toggle('active', el.dataset.partner === selectedPartnerTemp);
+  });
+  ['vance','maya','devon','claire','elena','kai','raj'].forEach(k => applyAvatar(document.getElementById('pp-av-'+k), k));
   document.getElementById('callsign-modal').classList.add('open');
   resetModalScroll('callsign-modal');
 }
@@ -2407,6 +2417,7 @@ function saveCallsignChoice(asGuest) {
   const raw = (document.getElementById('callsign-input')?.value || '').trim().toUpperCase().replace(/[^A-Z0-9_\- ]/g,'').slice(0,16);
   profile.tag = asGuest ? (profile.tag || 'GUEST_OP') : (raw || 'OPERATOR');
   profile.role = selectedRoleTemp;
+  profile.partner = selectedPartnerTemp;
   profile.onboarded = true;
   saveProfile();
   closeCallsignModal();
@@ -2575,14 +2586,32 @@ function applyDailyMidnightRotation() {
     localStorage.setItem('signal_zero_last_est_day', stamp.key);
   } catch(_) {}
 
-  const codeSuffix = String((stamp.seed * 7919) % 900 + 100);
-  const dailyHours = ['07:42','08:19','09:05','10:33','11:48','13:15','14:27','16:04'];
+  // Seeded PRNG keyed to exact EST date (changes every midnight 12:00 AM EST!)
+  let rng = stamp.seed % 2147483647;
+  const nextRand = () => { rng = (rng * 16807) % 2147483647; return (rng - 1) / 2147483646; };
+  const codeSuffix = String(Math.floor(nextRand() * 900) + 100);
+  const dailyHours = ['07:42','08:19','09:05','10:33','11:48','13:15','14:27','16:04','18:22','20:11'];
+  const dailyCompanies = ['MeridianOps','ApexGrid','VanguardCloud','NovaFin','HeliosCorp','StratosPay','AegisNet'];
+  const dailyOrg = dailyCompanies[Math.floor(nextRand() * dailyCompanies.length)];
+
   TIER_CASES.forEach((tierArr, tIdx) => {
+    // Deterministically shuffle cases 0..3 each day (keeping Boss Raid as Case 5 climax)
+    for (let i = 3; i > 0; i--) {
+      const j = Math.floor(nextRand() * (i + 1));
+      [tierArr[i], tierArr[j]] = [tierArr[j], tierArr[i]];
+    }
     tierArr.forEach((c, cIdx) => {
+      c.id = cIdx + 1;
       const h = dailyHours[(stamp.seed + tIdx * 5 + cIdx) % dailyHours.length];
+      // Rotate stakes dynamically by ±$500-$2,500 per day
+      const delta = (Math.floor(nextRand() * 5) - 2) * 500;
+      c.stakes = Math.max(5000, (c.stakes || 10000) + delta);
+      c.slate = c.slate.replace(/CASE 0\d/, `CASE 0${cIdx+1}`);
       c.meta.forEach(m => {
-        if (m.k === 'TIME:') m.h = `${h} EST • Daily Ops #${codeSuffix}`;
+        if (m.k === 'TIME:') m.h = `${h} EST • ${dailyOrg} Ops #${codeSuffix}`;
+        if (m.h && m.h.includes('MeridianOps')) m.h = m.h.replace(/MeridianOps/g, dailyOrg);
       });
+      if (c.body && c.body.includes('MeridianOps')) c.body = c.body.replace(/MeridianOps/g, dailyOrg);
     });
   });
 }
@@ -3794,19 +3823,31 @@ if (window.location.hash === '#leaderboard') {
 <div class="modal-backdrop" id="callsign-modal">
   <div class="modal-panel" style="max-width:520px;">
     <div style="display:flex;justify-content:space-between;align-items:center;">
-      <h3 style="font-family:var(--f-disp);font-size:1.02rem;color:var(--cyan);">🪪 OPERATOR CALLSIGN &amp; ROLE</h3>
+      <h3 style="font-family:var(--f-disp);font-size:1.02rem;color:var(--cyan);">👤 YOUR NAME, ROLE &amp; PARTNER</h3>
       <button class="pill-btn" onclick="closeCallsignModal()">✕ CLOSE</button>
     </div>
     <p style="font-size:0.84rem;color:#CBD5E1;margin:8px 0 10px;line-height:1.45;">Enter your callsign so <strong>Director Vance, Dr. Maya, NULL</strong>, and the <strong>LIVE OPS</strong> ticker address you directly—or jump right in as a Guest.</p>
-    <input type="text" id="callsign-input" maxlength="16" placeholder="ENTER CALLSIGN (e.g. CIPHER_01)" style="width:100%;padding:11px 12px;border-radius:9px;background:#070B12;border:1.5px solid rgba(0,240,255,0.45);color:#FFF;font-family:var(--f-mono);font-size:0.88rem;font-weight:700;text-transform:uppercase;">
+    <input type="text" id="callsign-input" maxlength="16" placeholder="ENTER YOUR NAME OR GAMERTAG (e.g. ALEX, JROCK)" style="width:100%;padding:11px 12px;border-radius:9px;background:#070B12;border:1.5px solid rgba(0,240,255,0.45);color:#FFF;font-family:var(--f-mono);font-size:0.88rem;font-weight:700;text-transform:uppercase;">
     <div class="role-grid" id="role-grid">
       <button class="role-card active" data-role="Everyday Civilian" onclick="pickRole(this)"><div class="role-card-t">🏠 Everyday Civilian</div><div class="role-card-s">Protect family, phone &amp; home</div></button>
       <button class="role-card" data-role="Gamer / Streamer" onclick="pickRole(this)"><div class="role-card-t">🎮 Gamer / Streamer</div><div class="role-card-s">Stop Discord, Steam &amp; mod traps</div></button>
       <button class="role-card" data-role="Cyber Investigator" onclick="pickRole(this)"><div class="role-card-t">🔍 Cyber Investigator</div><div class="role-card-s">Hunt spoofs, RF &amp; NULL raids</div></button>
       <button class="role-card" data-role="Executive Defender" onclick="pickRole(this)"><div class="role-card-t">💼 Executive Defender</div><div class="role-card-s">Guard wires, cloud &amp; vaults</div></button>
     </div>
+    
+    <div style="margin:10px 0 6px;font-family:var(--f-disp);font-size:0.68rem;color:var(--amber);letter-spacing:0.1em;">CHOOSE YOUR SQUAD PARTNER (APPEARS ON YOUR CARD &amp; COMMS)</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px;" id="partner-pick-grid">
+      <button class="role-card active" data-partner="vance" onclick="pickPartner(this)" style="padding:7px;text-align:center;"><div class="av sm" id="pp-av-vance" style="width:36px;height:36px;margin:0 auto 4px;--p-col:#00F0FF"></div><div class="role-card-t" style="font-size:0.62rem;">VANCE</div></button>
+      <button class="role-card" data-partner="maya" onclick="pickPartner(this)" style="padding:7px;text-align:center;"><div class="av sm" id="pp-av-maya" style="width:36px;height:36px;margin:0 auto 4px;--p-col:#A855F7"></div><div class="role-card-t" style="font-size:0.62rem;">DR. MAYA</div></button>
+      <button class="role-card" data-partner="devon" onclick="pickPartner(this)" style="padding:7px;text-align:center;"><div class="av sm" id="pp-av-devon" style="width:36px;height:36px;margin:0 auto 4px;--p-col:#14B8A6"></div><div class="role-card-t" style="font-size:0.62rem;">DEVON</div></button>
+      <button class="role-card" data-partner="claire" onclick="pickPartner(this)" style="padding:7px;text-align:center;"><div class="av sm" id="pp-av-claire" style="width:36px;height:36px;margin:0 auto 4px;--p-col:#F59E0B"></div><div class="role-card-t" style="font-size:0.62rem;">CLAIRE</div></button>
+      <button class="role-card" data-partner="elena" onclick="pickPartner(this)" style="padding:7px;text-align:center;"><div class="av sm" id="pp-av-elena" style="width:36px;height:36px;margin:0 auto 4px;--p-col:#10B981"></div><div class="role-card-t" style="font-size:0.62rem;">ELENA</div></button>
+      <button class="role-card" data-partner="kai" onclick="pickPartner(this)" style="padding:7px;text-align:center;"><div class="av sm" id="pp-av-kai" style="width:36px;height:36px;margin:0 auto 4px;--p-col:#38BDF8"></div><div class="role-card-t" style="font-size:0.62rem;">KAI</div></button>
+      <button class="role-card" data-partner="raj" onclick="pickPartner(this)" style="padding:7px;text-align:center;"><div class="av sm" id="pp-av-raj" style="width:36px;height:36px;margin:0 auto 4px;--p-col:#6366F1"></div><div class="role-card-t" style="font-size:0.62rem;">RAJ</div></button>
+    </div>
+
     <div class="cta-row" style="margin:0;">
-      <button class="btn-primary" onclick="saveCallsignChoice(false)">✔ LOCK IN CALLSIGN</button>
+      <button class="btn-primary" onclick="saveCallsignChoice(false)">✔ SAVE &amp; ENTER</button>
       <button class="btn-secondary" onclick="saveCallsignChoice(true)">⚡ PLAY AS GUEST</button>
     </div>
   </div>
