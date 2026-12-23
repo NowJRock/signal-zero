@@ -831,6 +831,46 @@
   /* BRING BACK CRISP 1-LINE REAL-LIFE TOOL SUBTITLES SO EVERYONE KNOWS WHAT EACH TOOL DOES */
   .tool-sub { display:block !important; font-size:0.62rem !important; color:#94A3B8 !important; line-height:1.25; margin-top:2px; }
 
+
+  /* =========================================================
+     V15 MATRIX MASTERY — CLEAR GUIDE, EXPANDING WAVEFORM & SUSPENSE
+     ========================================================= */
+  #guide-modal .bio-txt { font-size:0.92rem !important; line-height:1.62 !important; color:#F8FAFC !important; }
+  #guide-modal .bio-lbl { font-size:0.74rem !important; letter-spacing:0.12em !important; }
+  .rules-callout {
+    background:linear-gradient(135deg,rgba(250,204,21,0.18),rgba(0,240,255,0.12));
+    border:2px solid #FACC15 !important; box-shadow:0 0 22px rgba(250,204,21,0.22);
+  }
+  .wave-grid.six-pads { grid-template-columns:repeat(3,1fr) !important; max-width:420px !important; }
+  .fw-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; width:100%; max-width:360px; }
+  .fw-pkt {
+    padding:14px 8px; border-radius:9px; font-family:var(--f-mono); font-size:0.74rem; font-weight:800;
+    cursor:pointer; border:2px solid rgba(220,230,242,0.25); background:#070B12; color:#FFF;
+    transition:transform .1s, background .15s;
+  }
+  .fw-pkt.safe { border-color:#10B981; color:#4ADE80; background:rgba(16,185,129,0.16); }
+  .fw-pkt.bad  { border-color:#FF2E4D; color:#FF8FA1; background:rgba(255,46,77,0.18); }
+  .fw-pkt.done { opacity:0.35; pointer-events:none; }
+  .hex-grid { display:grid; grid-template-columns:repeat(3,68px); gap:8px; margin:0 auto; }
+  .hex-grid.four { grid-template-columns:repeat(4,58px); }
+  .hex-node {
+    height:62px; border-radius:10px; background:#070B12; border:2px solid rgba(0,240,255,0.35);
+    color:#00F0FF; font-family:var(--f-disp); font-size:1.1rem; cursor:pointer;
+    transition:background .15s, box-shadow .15s;
+  }
+  .hex-node.lit { background:#00F0FF; color:#04101A; box-shadow:0 0 22px #00F0FF; border-color:#FFF; }
+  .hex-node.ok  { background:#10B981; color:#04101A; border-color:#4ADE80; }
+
+  /* SUSPENSE TENSION PULSE (< 8s ON BREACH/BOSS CLOCK) */
+  @keyframes tensionVignette {
+    0%,100% { box-shadow:inset 0 0 30px rgba(255,46,77,0.18); }
+    50% { box-shadow:inset 0 0 95px rgba(255,46,77,0.58); }
+  }
+  body.tension-active::before {
+    content:''; position:fixed; inset:0; pointer-events:none; z-index:35;
+    animation:tensionVignette .75s ease-in-out infinite;
+  }
+
 </style>
 </head>
 <body>
@@ -1407,6 +1447,16 @@
       <button class="pill-btn" onclick="closeGuideModal()">✕ CLOSE</button>
     </div>
     <div class="bio-grid">
+      <div class="bio-box rules-callout">
+        <div class="bio-lbl" style="color:#FDE047;">★ OFFICIAL RULES OF THE GAME (READ FIRST) ★</div>
+        <div class="bio-txt">
+          <strong>★ 1. INSPECT BEFORE YOU STAMP:</strong> Read the message, then run your forensic scanners (<strong>1 scan</strong> on Amateur/Recruit, <strong>2 scans</strong> on Analyst/Tactical, <strong>3 scans</strong> on Veteran/Apex).<br>
+          <strong>★ 2. MATCH THE TOOL TO THE ATTACK:</strong> Green <strong>STRONG SIGNAL</strong> = exact match. Yellow = weak. Red = wrong tool (burns Rig Energy!).<br>
+          <strong>★ 3. PASS THRESHOLD:</strong> Solve <strong>4 out of 5 cases</strong> in a Tier to unlock the next Tier.<br>
+          <strong>★ 4. SMASH NULL AMBUSES [E]:</strong> When NULL attacks mid-case, hit <strong>SMASH [E]</strong> fast for <strong>+$2,500 &amp; +15% Rig Power</strong>!<br>
+          <strong>★ 5. INDEPENDENT AUDIO:</strong> <strong>🎵 MUSIC</strong> and <strong>🔔 BELL</strong> work separately—mute bells anytime while keeping your soundtrack playing.
+        </div>
+      </div>
       <div class="bio-box">
         <div class="bio-lbl">🎯 ABOUT &amp; PURPOSE</div>
         <div class="bio-txt"><strong>SIGNAL ZERO™</strong> by Signal Over Static Media trains everyday defenders and cyber pros to stop real-world threats across phones, computers, Smart TVs, Wi-Fi, Bluetooth trackers, Discord/gaming accounts, fiber networks, and cloud servers—turning cyber defense into a competitive daily sport.</div>
@@ -2021,7 +2071,7 @@ function cycleFocusAudio() {
   const stepMs = mode.id === 'overdrive' ? 290 : mode.id === 'night' ? 460 : 380;
 
   function tick() {
-    if (!focusMaster || isMuted) return;
+    if (!focusMaster) return;
     const bar = Math.floor(focusStep / 8) % chords.length;
     const beat = focusStep % 8;
     const chord = chords[bar];
@@ -2767,7 +2817,23 @@ function initModalScrollHints() {
   });
 }
 
+
+let savedModalScrollY = null;
+function rememberScrollForModal() {
+  if (savedModalScrollY === null) {
+    savedModalScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+  }
+}
+function restoreScrollAfterModal() {
+  if (savedModalScrollY !== null && !document.querySelector('.modal-backdrop.open')) {
+    const y = savedModalScrollY;
+    savedModalScrollY = null;
+    try { window.scrollTo({ top: y, left: 0, behavior: 'instant' }); } catch(_) { window.scrollTo(0, y); }
+  }
+}
+
 function resetModalScroll(modalId) {
+  rememberScrollForModal();
   const panel = document.querySelector(`#${modalId} .modal-panel`);
   if (!panel) return;
   panel.scrollTop = 0;
@@ -2958,7 +3024,7 @@ function renderRowsToTbody(tbody, rows, highlightTag) {
   });
 }
 
-function clearTimers(){ clearInterval(run.clockT); clearInterval(run.bossT); clearInterval(run.intT); clearInterval(run.bonusT); }
+function clearTimers(){ document.body.classList.remove('tension-active'); clearInterval(run.clockT); clearInterval(run.bossT); clearInterval(run.intT); clearInterval(run.bonusT); }
 
 function saveAndGoHome(){
   if(run.active) persistShiftState();
@@ -3146,7 +3212,7 @@ function loadCase(index){
     if (c.isBoss) setComms('NULL // SYNDICATE','Let us see if your hands shake while I drain the vault live.',true);
     let rem=caseLimit;
     run.bossT=setInterval(()=>{
-      rem-=0.1; document.getElementById('boss-timer-txt').textContent=Math.max(0,rem).toFixed(1)+'s';
+      rem-=0.1; document.getElementById('boss-timer-txt').textContent=Math.max(0,rem).toFixed(1)+'s'; document.body.classList.toggle('tension-active', rem <= 8.0 && rem > 0);
       document.getElementById('boss-bar-fill').style.width=Math.max(0,(rem/caseLimit)*100)+'%';
       if(rem<=0){ clearInterval(run.bossT); submitVerdict('timeout'); }
     },100);
@@ -3538,11 +3604,8 @@ function launchBonusRound(){
     if(rem<=0) finishBonus(false,'TIME EXPIRED.',null,0);
   },100);
 
-  if(run.idx===0) bAnomaly(arena);
-  else if(run.idx===1) bChess(arena);
-  else if(run.idx===2) bDomino(arena);
-  else if(run.idx===3) bGo(arena);
-  else bWave(arena);
+  const drills = [bWave, bCipher, bFirewall, bHexLock, bAnomaly, bChess, bDomino, bGo];
+  drills[(run.idx + (profile.selectedDiff || 0) * 3 + (run.tierIdx || 0) * 2) % drills.length](arena);
 }
 
 function finishBonus(won,msg,coreId,amt){
@@ -3642,29 +3705,128 @@ function bGo(arena){
 }
 
 function bWave(arena){
+  const dIdx = profile.selectedDiff || 0;
+  const tIdx = run.tierIdx || 0;
+  const level = Math.min(5, Math.max(dIdx, tIdx));
+  const useSix = level >= 3;
+  const seqLen = level >= 5 ? 6 : level >= 3 ? 5 : level >= 1 ? 4 : 3;
   document.getElementById('bonus-core-tag').textContent='💎 LOGIC CORE (+25%)';
-  document.getElementById('bonus-title').textContent='WAVEFORM MEMORY LOCK';
-  document.getElementById('bonus-prompt').textContent='Watch & listen to the 4-bell sequence, then repeat it.';
-  const pads=[{n:'ALPHA',c:'#00F0FF',f:523.25},{n:'THETA',c:'#A855F7',f:659.25},{n:'GAMMA',c:'#FFB020',f:783.99},{n:'DELTA',c:'#10B981',f:987.77}];
-  const seq=Array.from({length:4},()=>Math.floor(Math.random()*4)); let step=0, locked=true;
-  const g=document.createElement('div'); g.className='wave-grid';
+  document.getElementById('bonus-title').textContent=`WAVEFORM MEMORY LOCK (${seqLen}-STEP)`;
+  document.getElementById('bonus-prompt').textContent=`Watch & listen to the ${seqLen}-tone sequence across ${useSix?6:4} frequencies, then repeat it!`;
+  const allPads=[
+    {n:'ALPHA',c:'#00F0FF',f:523.25},{n:'THETA',c:'#A855F7',f:659.25},
+    {n:'GAMMA',c:'#FFB020',f:783.99},{n:'DELTA',c:'#10B981',f:987.77},
+    {n:'OMEGA',c:'#FF2E4D',f:1174.66},{n:'SIGMA',c:'#38BDF8',f:1318.51}
+  ];
+  const pads = useSix ? allPads : allPads.slice(0,4);
+  const seq = Array.from({length:seqLen},()=>Math.floor(Math.random()*pads.length));
+  let step=0, locked=true;
+  const g=document.createElement('div'); g.className='wave-grid'+(useSix?' six-pads':'');
   const els=pads.map((p,i)=>{
     const btn=document.createElement('button'); btn.className='wave-pad'; btn.style.setProperty('--pad-col',p.c); btn.textContent=p.n;
     btn.onclick=()=>{
       if(locked||run.bonusDone) return;
       playBell(p.f,0.45,0.14); btn.classList.add('lit'); setTimeout(()=>btn.classList.remove('lit'),180);
-      if(i===seq[step]){ step++; if(step===seq.length) finishBonus(true,'WAVEFORM SEALED!','logic',25); }
+      if(i===seq[step]){ step++; if(step===seq.length) finishBonus(true,`WAVEFORM ${seqLen}-STEP SEALED!`,'logic',25); }
       else finishBonus(false,'FREQUENCY MISMATCH.','logic',0);
     };
     g.appendChild(btn); return btn;
   });
   arena.appendChild(g);
-  seq.forEach((pi,i)=>setTimeout(()=>{
-    if(run.bonusDone) return;
-    els[pi].classList.add('lit'); playBell(pads[pi].f,0.45,0.14);
-    setTimeout(()=>els[pi].classList.remove('lit'),260);
-    if(i===seq.length-1) setTimeout(()=>locked=false,300);
-  },500+i*500));
+  const pace = level >= 4 ? 380 : 450;
+  seq.forEach((pi,i)=>setTimeout(()=>{ els[pi].classList.add('lit'); playBell(pads[pi].f,0.38,0.12); setTimeout(()=>els[pi].classList.remove('lit'),260); if(i===seq.length-1) setTimeout(()=>{ locked=false; },280); },320+i*pace));
+}
+
+function bCipher(arena){
+  document.getElementById('bonus-core-tag').textContent='💎 CRYPTO CORE (+25%)';
+  document.getElementById('bonus-title').textContent='MATRIX CIPHER SEQUENCE';
+  const puzzles = [
+    { seq:'2 • 6 • 12 • 20 • ?', ans:'30', opts:['28','30','32','36'] },
+    { seq:'3 • 9 • 27 • 81 • ?', ans:'243', opts:['162','216','243','270'] },
+    { seq:'5 • 11 • 23 • 47 • ?', ans:'95', opts:['89','94','95','99'] },
+    { seq:'1 • 4 • 9 • 16 • 25 • ?', ans:'36', opts:['32','35','36','42'] },
+    { seq:'7 • 14 • 28 • 56 • ?', ans:'112', opts:['98','108','112','124'] },
+    { seq:'100 • 91 • 82 • 73 • ?', ans:'64', opts:['62','64','65','66'] }
+  ];
+  const p = puzzles[(run.idx + (profile.selectedDiff||0) + Math.floor(Math.random()*puzzles.length)) % puzzles.length];
+  document.getElementById('bonus-prompt').textContent='Crack the next number in NULL\'s encrypted sequence:';
+  const disp = document.createElement('div');
+  disp.style.cssText = 'font-family:var(--f-disp);font-size:1.35rem;font-weight:900;color:#00F0FF;letter-spacing:0.12em;margin-bottom:14px;padding:10px 16px;border-radius:10px;background:#070B12;border:1.5px solid rgba(0,240,255,0.45);';
+  disp.textContent = p.seq;
+  arena.appendChild(disp);
+  const grid = document.createElement('div'); grid.className = 'keypad-grid';
+  p.opts.forEach(opt => {
+    const b = document.createElement('button'); b.className = 'keypad-btn'; b.textContent = opt;
+    b.onclick = () => {
+      if (run.bonusDone) return;
+      if (opt === p.ans) finishBonus(true, 'CIPHER CRACKED!', 'crypto', 25);
+      else finishBonus(false, `WRONG KEY — ANSWER WAS ${p.ans}.`, 'crypto', 0);
+    };
+    grid.appendChild(b);
+  });
+  arena.appendChild(grid);
+}
+
+function bFirewall(arena){
+  document.getElementById('bonus-core-tag').textContent='💎 SPEED CORE (+25%)';
+  document.getElementById('bonus-title').textContent='REFLEX FIREWALL FILTER';
+  document.getElementById('bonus-prompt').textContent='Tap ALL 3 green AUTH packets fast — DO NOT tap red MALWARE!';
+  const items = [
+    {lbl:'✔ AUTH-TLS',ok:true},{lbl:'✔ AUTH-SSH',ok:true},{lbl:'✔ AUTH-KEY',ok:true},
+    {lbl:'☠ TROJAN',ok:false},{lbl:'☠ SPOOF',ok:false},{lbl:'☠ BOTNET',ok:false}
+  ].sort(()=>Math.random()-0.5);
+  let hits = 0;
+  const g = document.createElement('div'); g.className = 'fw-grid';
+  items.forEach(it => {
+    const b = document.createElement('button'); b.className = 'fw-pkt ' + (it.ok ? 'safe' : 'bad'); b.textContent = it.lbl;
+    b.onclick = () => {
+      if (run.bonusDone) return;
+      if (it.ok) {
+        b.classList.add('done'); SFX.scan(); hits++;
+        if (hits === 3) finishBonus(true, 'FIREWALL CLEAN — ALL 3 AUTH VERIFIED!', 'speed', 25);
+      } else {
+        finishBonus(false, 'MALWARE PACKET LET THROUGH!', 'speed', 0);
+      }
+    };
+    g.appendChild(b);
+  });
+  arena.appendChild(g);
+}
+
+function bHexLock(arena){
+  const hard = (profile.selectedDiff || 0) >= 3;
+  const total = hard ? 16 : 9;
+  const targetCnt = hard ? 4 : 3;
+  document.getElementById('bonus-core-tag').textContent='💎 MEMORY CORE (+25%)';
+  document.getElementById('bonus-title').textContent='HEX-LOCK MATRIX RECALL';
+  document.getElementById('bonus-prompt').textContent=`Memorize the ${targetCnt} glowing cyan nodes, then tap them to lock the vault!`;
+  const picks = [];
+  while (picks.length < targetCnt) {
+    const r = Math.floor(Math.random() * total);
+    if (!picks.includes(r)) picks.push(r);
+  }
+  let locked = true, found = 0;
+  const g = document.createElement('div'); g.className = 'hex-grid' + (hard ? ' four' : '');
+  const nodes = [];
+  for (let i = 0; i < total; i++) {
+    const b = document.createElement('button'); b.className = 'hex-node'; b.textContent = '◈';
+    b.onclick = () => {
+      if (locked || run.bonusDone || b.classList.contains('ok')) return;
+      if (picks.includes(i)) {
+        b.classList.add('ok'); SFX.scan(); found++;
+        if (found === targetCnt) finishBonus(true, 'HEX-LOCK SEALED!', 'memory', 25);
+      } else {
+        finishBonus(false, 'WRONG SECURITY NODE.', 'memory', 0);
+      }
+    };
+    g.appendChild(b); nodes.push(b);
+  }
+  arena.appendChild(g);
+  picks.forEach(idx => nodes[idx].classList.add('lit'));
+  setTimeout(() => {
+    picks.forEach(idx => nodes[idx].classList.remove('lit'));
+    locked = false;
+  }, hard ? 1100 : 1400);
 }
 
 function getOperatorPrompts() {
@@ -4068,6 +4230,14 @@ function startMidnightCountdown() {
 }
 sanitizeClearedTiers();
 initModalScrollHints();
+
+(function initModalScrollRestoreObserver(){
+  const obs = new MutationObserver(() => {
+    if (!document.querySelector('.modal-backdrop.open')) restoreScrollAfterModal();
+  });
+  document.querySelectorAll('.modal-backdrop').forEach(m => obs.observe(m, { attributes:true, attributeFilter:['class'] }));
+})();
+
 applyDailyMidnightRotation();
 startMidnightCountdown();
 
