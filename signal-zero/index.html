@@ -1055,7 +1055,15 @@
       </div>
 
       
-      <div class="debrief-outcome-banner pass" id="debrief-outcome-banner"><div style="font-size:1.15rem;font-weight:900;" id="debrief-outcome-title">✔ TIER CLEARED — NEXT TIER UNLOCKED</div><div style="font-family:var(--f-mono);font-size:0.78rem;margin-top:4px;" id="debrief-outcome-sub">Outstanding forensic work. Advance to the next sector or replay for a faster clear time.</div></div>
+      <div class="debrief-outcome-banner pass" id="debrief-outcome-banner"><div style="font-size:1.15rem;font-weight:900;" id="debrief-outcome-title">✔ TIER CLEARED — NEXT TIER UNLOCKED</div><div style="font-family:var(--f-mono);font-size:0.78rem;margin-top:4px;" id="debrief-outcome-sub">Outstanding forensic work.</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px;">
+        <button class="btn-primary comic-btn" id="debrief-top-next" style="padding:9px 14px;font-size:0.74rem;" onclick="deployNextTier()">▶ NEXT TIER</button>
+        <button class="btn-secondary" style="padding:9px 12px;font-size:0.72rem;" onclick="startShift()">↻ REPLAY TIER</button>
+        <button class="btn-secondary" style="padding:9px 12px;font-size:0.72rem;border-color:#FACC15;color:#FDE047;" onclick="downloadScorecardPNG()">📸 DOWNLOAD SCORECARD</button>
+        <button class="btn-secondary" style="padding:9px 12px;font-size:0.72rem;" onclick="saveAndGoHome()">🏠 CHANGE DIFFICULTY</button>
+      </div>
+      <div style="font-family:var(--f-mono);font-size:0.68rem;color:#FDE68A;margin-top:8px;">🕛 Return at <strong>12:00 AM EST</strong> for newly rotated daily cases &amp; 2 fresh Free Hints!</div>
+    </div>
     <div class="grand-victory" id="grand-victory-banner">
         <div style="font-family:var(--f-mono);font-size:0.75rem;color:#FDE047;letter-spacing:0.16em;">🏆 OPERATION SIGNAL ZERO // FULL 6-TIER CAMPAIGN CONQUERED</div>
         <div style="font-family:var(--f-disp);font-size:clamp(1.2rem,3.5vw,1.7rem);font-weight:900;color:#FFF;margin:6px 0;">YOU SAVED MILLIONS IN WEALTH, INFRASTRUCTURE &amp; LIVES!</div>
@@ -2131,10 +2139,17 @@ function sanitizeClearedTiers() {
   }
   profile.clearedTiers = clean;
 }
+function getClearedForDiff(dIdx) {
+  const d = (typeof dIdx === 'number') ? dIdx : (profile.selectedDiff || 0);
+  if (!profile.clearedByDiff) profile.clearedByDiff = {};
+  if (!profile.clearedByDiff[d]) profile.clearedByDiff[d] = {};
+  return profile.clearedByDiff[d];
+}
 function isTierUnlocked(tierIdx) {
   if (tierIdx === 0) return true;
+  const cleared = getClearedForDiff();
   for (let i = 0; i < tierIdx; i++) {
-    if (!profile.clearedTiers[i]) return false;
+    if (!cleared[i]) return false;
   }
   return true;
 }
@@ -2335,7 +2350,7 @@ function renderTiers() {
   const el = document.getElementById('home-tiers-grid'); if (!el) return;
   el.innerHTML = TIER_DEFS.map(t => {
     const unlocked = isTierUnlocked(t.id);
-    const cleared = !!profile.clearedTiers[t.id];
+    const cleared = !!getClearedForDiff()[t.id];
     const selected = profile.selectedTier === t.id;
     const badge = cleared ? '✔ CLEARED' : unlocked ? 'READY' : `🔒 CLEAR T${t.id}`;
     return `<div class="tier-card ${unlocked?'':'locked'} ${cleared?'cleared':''} ${selected?'selected':''}" style="--t-col:${t.col}" onclick="selectTier(${t.id})"><div class="tier-num">TIER ${t.id+1}</div><div class="tier-name">${t.name}</div><div class="tier-sub">${t.sub}</div><div class="tier-badge">${badge}</div></div>`;
@@ -2923,7 +2938,7 @@ function showComic(k,m){
 function setComms(speaker,text,isNull=false){
   document.getElementById('comms-strip').classList.toggle('null-mode',isNull);
   const av=document.getElementById('comms-avatar');
-  let key = isNull ? 'nullOps' : 'vance';
+  let key = isNull ? 'nullOps' : (profile.partner || 'vance');
   const up = String(speaker||'').toUpperCase();
   if (!isNull) {
     if (up.includes('CLAIRE')) key='claire';
@@ -2981,6 +2996,9 @@ function navigateCase(delta){
 
 function loadCase(index){
   scrollPageTop();
+  if (!run.solved[index] && !profile.proActive && run.energy < 45) {
+    run.energy = 45;
+  }
   const tNum = (run.tierIdx || 0) + 1;
   const ACTS = [
     'ACT I // THE HOOK',
@@ -3230,7 +3248,7 @@ function updateHUD(){
     const chp = document.getElementById('case-hint-pill'); if (chp) chp.textContent = profile.proActive ? '💡 ∞ HINTS' : `💡 ${totalH} HINTS`;
     const reqScans = getDiffMode().reqScans;
     const usedCnt = (run.usedTools[run.idx] || []).length;
-    const scanned = usedCnt >= reqScans;
+    const scanned = (usedCnt >= reqScans) || (!profile.proActive && run.energy < 15);
     const remScans = Math.max(0, reqScans - usedCnt);
     const bScam = document.getElementById('btn-scam');
     const bLegit = document.getElementById('btn-legit');
@@ -3347,12 +3365,26 @@ function showGoldHintBox(text, stage) {
   setTimeout(() => box.scrollIntoView({ behavior: 'smooth', block: 'center' }), 40);
 }
 
+const NULL_ATTACKS = [
+  { title:'SESSION COOKIE HIJACK!', desc:'NULL is cloning your active browser token to bypass your 2FA login.', counter:'Session token rotated & locked!' },
+  { title:'DNS CACHE POISONING!', desc:'NULL is redirecting your forensic traffic to a fake offshore mirror server.', counter:'DNS tunnel purged & verified!' },
+  { title:'MFA PUSH FATIGUE BOMB!', desc:'NULL is flooding your phone with fake login approvals hoping you tap Allow.', counter:'Rogue MFA requests blocked!' },
+  { title:'REVERSE-SHELL INJECTION!', desc:'NULL is trying to drop a hidden backdoor script into your rig memory.', counter:'Backdoor payload quarantined!' },
+  { title:'MITM SSL STRIPPING!', desc:'NULL is downgrading your encrypted connection to steal your vault keys.', counter:'End-to-end TLS lock restored!' },
+  { title:'CREDENTIAL STUFFING SURGE!', desc:'NULL is firing 10,000 leaked passwords per second at your command vault.', counter:'Brute-force IP range banned!' }
+];
+let activeNullAttack = NULL_ATTACKS[0];
+
 function triggerInterrupt(){
   run.savedScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+  activeNullAttack = NULL_ATTACKS[Math.floor(Math.random() * NULL_ATTACKS.length)];
   run.intActive=true; SFX.alert(); triggerFxFlash('crimson');
-  setOrbState('crimson','NULL IS SCRAMBLING YOUR RIG! Press E or click ISOLATE SIGNAL!');
+  setOrbState('crimson',`NULL ATTACK: ${activeNullAttack.title} Press E or tap SMASH!`);
   applyAvatar(document.getElementById('null-interrupt-avatar'),'nullOps');
-  const ov=document.getElementById('interrupt-overlay'); ov.classList.add('active');
+  const ov=document.getElementById('interrupt-overlay');
+  const tEl = ov.querySelector('div[style*="1.25rem"]');
+  if (tEl) tEl.innerHTML = `${activeNullAttack.title}<div style="font-family:var(--f-ui);font-size:0.86rem;font-weight:500;color:#FECDD3;margin-top:6px;max-width:420px;">${activeNullAttack.desc}</div>`;
+  ov.classList.add('active');
   let rem=4.5;
   run.intT=setInterval(()=>{
     rem-=0.1; document.getElementById('interrupt-bar').style.width=Math.max(0,(rem/4.5)*100)+'%';
@@ -3362,7 +3394,7 @@ function triggerInterrupt(){
       if(!profile.proActive) run.energy=Math.max(0,run.energy-15);
       SFX.fail(); triggerFxFlash('crimson');
       document.getElementById('evidence-shell').classList.add('shake'); setTimeout(()=>document.getElementById('evidence-shell').classList.remove('shake'),360);
-      setComms('NULL // SYNDICATE',`Too slow, ${getOperatorName()}. Siphoned 15% from your Rig Core.`,true); updateHUD();
+      setComms('NULL // SYNDICATE',`Too slow, ${getOperatorName()}! ${activeNullAttack.title} siphoned 15% Rig Energy.`,true); updateHUD();
     }
   },100);
 }
@@ -3371,8 +3403,14 @@ function counterInterrupt(){
   clearInterval(run.intT); run.intActive=false;
   document.getElementById('interrupt-overlay').classList.remove('active');
   if (typeof run.savedScrollY === 'number') window.scrollTo({ top: run.savedScrollY, behavior: 'instant' });
-  run.energy=Math.min(100,run.energy+15); SFX.win(4); triggerFxFlash('emerald');
-  showComic('COUNTER-MEASURE','NULL ISOLATED • +15% RIG POWER');
+  run.energy=Math.min(100,run.energy+15);
+  run.vault += 2500;
+  SFX.win(4); triggerFxFlash('emerald');
+  showComic('COUNTER-STRIKE!',`${activeNullAttack.counter} • +$2,500 & +15% POWER`);
+  const pKey = profile.partner || 'vance';
+  const pName = CAST_DOSSIERS[pKey]?.n || 'DIRECTOR MARCUS VANCE';
+  applyAvatar(document.getElementById('comms-avatar'), pKey);
+  setComms(`${pName} → ${getOperatorName()}`, `Nice reflexes! ${activeNullAttack.counter} We grabbed a +$2,500 counter-bounty—finish the case!`, false);
   setOrbState('cyan','Ghost Proxy neutralized! Continue your scan.'); updateHUD();
 }
 
@@ -3380,7 +3418,8 @@ function submitVerdict(choice){
   if(!run.active||run.intActive||run.solved[run.idx]) return;
   const reqScans = getDiffMode().reqScans;
   const usedCount = (run.usedTools[run.idx] || []).length;
-  if(choice !== 'timeout' && usedCount < reqScans) {
+  const canAffordScan = profile.proActive || run.energy >= 15;
+  if(choice !== 'timeout' && usedCount < reqScans && canAffordScan) {
     SFX.scan();
     setComms('DIRECTOR MARCUS VANCE // PROTOCOL CHECK', `Tier ${(run.tierIdx||0)+1} Protocol requires at least ${reqScans} forensic scan${reqScans>1?'s':''} (${usedCount}/${reqScans} run) to cross-verify before stamping!`, false);
     const dock = document.querySelector('.tactical-dock');
@@ -3646,9 +3685,17 @@ function finishShift(){
   profile.xp += xp;
   profile.crystals += crystalsEarned;
   profile.gems += gemsEarned;
-  profile.streak = Math.max(1, profile.streak + 1);
+  const todayEst = getEstDateStamp().key;
+  if (profile.lastStreakDate !== todayEst) {
+    profile.streak = (profile.streak || 0) + 1;
+    profile.lastStreakDate = todayEst;
+  }
   profile.bestVault = Math.max(profile.bestVault, run.vault);
-  if (wonTier) profile.clearedTiers[tIdx] = true;
+  if (wonTier) {
+    const cd = getClearedForDiff();
+    cd[tIdx] = true;
+    profile.clearedTiers[tIdx] = true;
+  }
   Object.keys(run.solved).forEach(k => { profile.lastSolved[`${tIdx}-${k}`] = run.solved[k]; });
   saveProfile();
 
