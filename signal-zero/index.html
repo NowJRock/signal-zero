@@ -1623,7 +1623,7 @@
 <script>
 const API_ENDPOINT       = 'https://signal-zero-api.nowjrock.workers.dev';
 const STRIPE_PRO_LINK    = 'https://buy.stripe.com/cNi7sKgZv9i65cCbIP4Rq09';
-const STRIPE_HINT7_LINK  = 'https://buy.stripe.com/cNi4gy8sZ65U0WmbIP4Rq07';
+const STRIPE_HINT7_LINK  = 'https://buy.stripe.com/fZueVceRn3XMfRg6ov4Rq0a';
 const STRIPE_HINT15_LINK = 'https://buy.stripe.com/9B67sKbFbbqefRg28f4Rq08';
 const STRIPE_PORTAL_LINK = 'https://billing.stripe.com/p/login/8x2dR8cJf65UgVk4gn4Rq00';
 const TEAM_DRILL_URL     = 'https://signaloverstaticmedia.com/';
@@ -2748,6 +2748,7 @@ function openCallsignModal() {
   SFX.scan();
   const inp = document.getElementById('callsign-input');
   if (inp) inp.value = profile.tag || '';
+  const sinp = document.getElementById('social-input'); if (sinp) sinp.value = profile.social || '';
   selectedRoleTemp = profile.role || 'Everyday Civilian';
   document.querySelectorAll('#role-grid .role-card').forEach(el => {
     el.classList.toggle('active', el.dataset.role === selectedRoleTemp);
@@ -2773,6 +2774,8 @@ function saveCallsignChoice(asGuest) {
   profile.tag = asGuest ? (profile.tag || 'GUEST_OP') : (raw || 'OPERATOR');
   profile.role = selectedRoleTemp;
   profile.partner = selectedPartnerTemp;
+  const rawSoc = (document.getElementById('social-input')?.value || '').trim().replace(/[^@a-zA-Z0-9_.-]/g,'').slice(0,24);
+  profile.social = rawSoc ? (rawSoc.startsWith('@') ? rawSoc : '@' + rawSoc) : '';
   profile.onboarded = true;
   saveProfile();
   closeCallsignModal();
@@ -4139,61 +4142,156 @@ async function claimLeaderboard(){
 
 function downloadScorecardPNG() {
   const cv = document.getElementById('scorecard-cv'), ctx = cv.getContext('2d');
-  const tag = sanitizeTag(document.getElementById('op-tag').value || profile.tag) || 'OPERATOR';
-  const grade = document.getElementById('res-grade').textContent;
+  const tag = sanitizeTag(document.getElementById('op-tag')?.value || profile.tag) || 'OPERATOR';
+  const social = profile.social || '';
+  const grade = document.getElementById('res-grade')?.textContent || 'A';
   const clues = Object.keys(run.clues || {}).length;
   const tier = TIER_DEFS[run.tierIdx] || TIER_DEFS[0];
+  const dm = getDiffMode();
+  const rankName = getRank(profile.xp);
+  const rankObj = RANKS.find(r => r.n === rankName) || RANKS[0];
+  const partnerKey = profile.partner || 'vance';
+  const partnerSrc = partnerKey === 'kai' ? KAI_IMG_URL : (SOLO_AVATARS[partnerKey] || '');
 
-  ctx.fillStyle = '#060A11'; ctx.fillRect(0, 0, 1200, 675);
-  ctx.strokeStyle = '#FACC15'; ctx.lineWidth = 6; ctx.strokeRect(18, 18, 1164, 639); ctx.strokeStyle = '#00F0FF'; ctx.lineWidth = 2; ctx.strokeRect(28, 28, 1144, 619);
-  drawOfficialSigil(ctx, 110, 105, 56, '#00F0FF', '#FFB020', 1);
+  function renderCard(portraitImg) {
+    // 1. Deep Obsidian-to-Indigo Luxury Metallic Background
+    const bg = ctx.createLinearGradient(0, 0, 1200, 675);
+    bg.addColorStop(0, '#040812');
+    bg.addColorStop(0.52, '#0B1328');
+    bg.addColorStop(1, '#140C24');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 1200, 675);
 
-  ctx.fillStyle = '#FFB020'; ctx.font = '700 20px "JetBrains Mono", monospace';
-  ctx.fillText(`COLLECTIBLE OPERATOR CARD // 2026 EDITION • TIER ${tier.id+1}: ${tier.name}`, 190, 82);
-  ctx.fillStyle = '#FFFFFF'; ctx.font = '900 46px Orbitron, sans-serif';
-  ctx.fillText('SIGNAL ZERO', 190, 134);
+    // 2. Subtle Cyber Circuit Grid
+    ctx.strokeStyle = 'rgba(0,240,255,0.05)';
+    ctx.lineWidth = 1;
+    for (let x = 40; x < 1200; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 675); ctx.stroke(); }
+    for (let y = 40; y < 675; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1200, y); ctx.stroke(); }
 
-  ctx.fillStyle = '#00F0FF'; ctx.font = '700 22px "JetBrains Mono", monospace';
-  ctx.fillText(`OPERATOR: ${tag}  |  RANK: ${getRank(profile.xp)}  |  ${profile.gems} GEMS`, 60, 206);
+    // 3. Diagonal Holographic Foil Sheen
+    const sheen = ctx.createLinearGradient(0, 0, 1200, 675);
+    sheen.addColorStop(0, 'rgba(0,240,255,0.08)');
+    sheen.addColorStop(0.35, 'rgba(255,255,255,0.02)');
+    sheen.addColorStop(0.5, 'rgba(250,204,21,0.10)');
+    sheen.addColorStop(0.65, 'rgba(168,85,247,0.08)');
+    sheen.addColorStop(1, 'rgba(0,240,255,0.05)');
+    ctx.fillStyle = sheen;
+    ctx.fillRect(0, 0, 1200, 675);
 
-  ctx.fillStyle = '#0D1726'; ctx.fillRect(960, 60, 180, 140);
-  ctx.strokeStyle = '#00F0FF'; ctx.lineWidth = 3; ctx.strokeRect(960, 60, 180, 140);
-  ctx.fillStyle = '#7A8CA5'; ctx.font = '700 16px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
-  ctx.fillText('FINAL GRADE', 1050, 95);
-  ctx.fillStyle = '#00F0FF'; ctx.font = '900 68px Orbitron, sans-serif';
-  ctx.fillText(grade, 1050, 172); ctx.textAlign = 'left';
+    // 4. Double Luxury Foil Border (Gold Outer + Cyan Inner + Corner Brackets)
+    const goldGrad = ctx.createLinearGradient(0, 0, 1200, 675);
+    goldGrad.addColorStop(0, '#FACC15'); goldGrad.addColorStop(0.5, '#FEF08A'); goldGrad.addColorStop(1, '#F59E0B');
+    ctx.strokeStyle = goldGrad; ctx.lineWidth = 5; ctx.strokeRect(16, 16, 1168, 643);
+    ctx.strokeStyle = 'rgba(0,240,255,0.65)'; ctx.lineWidth = 1.5; ctx.strokeRect(26, 26, 1148, 623);
 
-  const stats = [
-    ['VAULT SAVED', '$' + run.vault.toLocaleString(), '#22C55E'],
-    ['CASES / COGNITIVE', `${run.correct}/5  •  ${run.bonusWins}/5`, '#FFFFFF'],
-    ['CLEAR TIME', run.elapsed.toFixed(1) + 's', '#FFB020'],
-    ['NULL CLUES', `${clues} / 5`, '#FF2E4D']
-  ];
-  stats.forEach((s, i) => {
-    const x = 60 + i * 275;
-    ctx.fillStyle = '#0D1726'; ctx.fillRect(x, 236, 255, 96);
-    ctx.strokeStyle = 'rgba(220,230,242,0.2)'; ctx.lineWidth = 1.5; ctx.strokeRect(x, 236, 255, 96);
-    ctx.fillStyle = '#7A8CA5'; ctx.font = '700 15px "JetBrains Mono", monospace'; ctx.fillText(s[0], x + 18, 268);
-    ctx.fillStyle = s[2]; ctx.font = '800 27px Orbitron, sans-serif'; ctx.fillText(s[1], x + 18, 310);
-  });
+    // 5. Left Portrait Frame (Chosen Squad Partner)
+    const px = 54, py = 54, pw = 210, ph = 210;
+    ctx.fillStyle = '#070B12';
+    ctx.fillRect(px, py, pw, ph);
+    if (portraitImg) {
+      ctx.save();
+      ctx.beginPath(); ctx.rect(px, py, pw, ph); ctx.clip();
+      ctx.drawImage(portraitImg, px, py, pw, ph);
+      ctx.restore();
+    } else {
+      drawOfficialSigil(ctx, px + 105, py + 105, 76, '#00F0FF', '#FACC15', 1);
+    }
+    ctx.strokeStyle = '#00F0FF'; ctx.lineWidth = 3; ctx.strokeRect(px, py, pw, ph);
+    ctx.fillStyle = 'rgba(4,8,18,0.85)'; ctx.fillRect(px, py + ph - 28, pw, 28);
+    ctx.fillStyle = '#FACC15'; ctx.font = '700 13px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+    ctx.fillText((CAST_DOSSIERS[partnerKey]?.n || 'SQUAD PARTNER').slice(0, 22), px + pw / 2, py + ph - 9);
+    ctx.textAlign = 'left';
 
-  ctx.fillStyle = '#DCE6F2'; ctx.font = '700 18px "JetBrains Mono", monospace';
-  ctx.fillText(`TIER ${tier.id+1} FORENSIC BREAKDOWN:`, 60, 384);
-  CASES.forEach((c, i) => {
-    const y = 420 + i * 38;
-    const won = run.solved[i] === 'win';
-    ctx.fillStyle = won ? '#22C55E' : '#FF2E4D';
-    ctx.font = '700 18px "JetBrains Mono", monospace';
-    ctx.fillText(won ? '✔ CLEARED' : '✕ BREACHED', 60, y);
-    ctx.fillStyle = '#E2ECF8';
-    ctx.fillText(`${c.slate}  (${c.ans.toUpperCase()})`, 210, y);
-  });
+    // 6. Center Brand & Player Identity
+    ctx.fillStyle = '#FACC15'; ctx.font = '700 17px "JetBrains Mono", monospace';
+    ctx.fillText(`SIGNAL ZERO™ // 2026 COLLECTOR EDITION • ${dm.name} MODE`, 292, 82);
+    ctx.fillStyle = '#FFFFFF'; ctx.font = '900 50px Orbitron, sans-serif';
+    ctx.fillText(tag, 292, 142);
 
-  ctx.fillStyle = '#7A8CA5'; ctx.font = '600 16px "JetBrains Mono", monospace';
-  ctx.fillText('PLAY DAILY AT: https://signal-zero-game.nowjrock.workers.dev/', 60, 632);
+    if (social) {
+      ctx.fillStyle = '#38BDF8'; ctx.font = '700 22px "JetBrains Mono", monospace';
+      ctx.fillText(`${social}   •   ${(profile.role || 'CYBER DEFENDER').toUpperCase()}`, 292, 178);
+    } else {
+      ctx.fillStyle = '#38BDF8'; ctx.font = '700 20px "JetBrains Mono", monospace';
+      ctx.fillText(`ROLE: ${(profile.role || 'CYBER DEFENDER').toUpperCase()}   •   TIER ${tier.id+1}: ${tier.name}`, 292, 178);
+    }
 
-  dlCanvas('scorecard-cv', `signal-zero-t${tier.id+1}-scorecard-${tag.toLowerCase()}.png`);
-  document.getElementById('share-toast').textContent = '✔ OFFICIAL COMIC SCORECARD DOWNLOADED!';
+    // Rank & OVR Pill
+    ctx.fillStyle = 'rgba(0,240,255,0.14)'; ctx.fillRect(292, 200, 560, 58);
+    ctx.strokeStyle = 'rgba(0,240,255,0.5)'; ctx.lineWidth = 1.5; ctx.strokeRect(292, 200, 560, 58);
+    ctx.fillStyle = '#E0F2FE'; ctx.font = '800 22px Orbitron, sans-serif';
+    ctx.fillText(`${rankName}  •  OVR ${rankObj.ovr}`, 312, 237);
+    ctx.fillStyle = '#FACC15'; ctx.font = '700 18px "JetBrains Mono", monospace'; ctx.textAlign = 'right';
+    ctx.fillText(`${profile.xp.toLocaleString()} XP  |  ${profile.gems} GEMS`, 834, 236);
+    ctx.textAlign = 'left';
+
+    // 7. Right Glowing Grade Shield
+    const gx = 920, gy = 54, gw = 226, gh = 210;
+    const gBg = ctx.createLinearGradient(gx, gy, gx + gw, gy + gh);
+    gBg.addColorStop(0, 'rgba(0,240,255,0.22)'); gBg.addColorStop(1, 'rgba(168,85,247,0.22)');
+    ctx.fillStyle = gBg; ctx.fillRect(gx, gy, gw, gh);
+    ctx.strokeStyle = '#FACC15'; ctx.lineWidth = 3; ctx.strokeRect(gx, gy, gw, gh);
+    ctx.fillStyle = '#FDE047'; ctx.font = '700 16px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+    ctx.fillText('OFFICIAL GRADE', gx + gw / 2, gy + 38);
+    ctx.fillStyle = '#FFFFFF'; ctx.font = '900 92px Orbitron, sans-serif';
+    ctx.fillText(grade, gx + gw / 2, gy + 146);
+    ctx.fillStyle = '#4ADE80'; ctx.font = '700 15px "JetBrains Mono", monospace';
+    ctx.fillText(`TIER ${tier.id+1} • ${dm.name}`, gx + gw / 2, gy + 188);
+    ctx.textAlign = 'left';
+
+    // 8. Four Glassmorphic Stat Tiles
+    const stats = [
+      ['VAULT PROTECTED', '$' + run.vault.toLocaleString(), '#4ADE80'],
+      ['CASES / BRAIN DRILLS', `${run.correct}/5  •  ${run.bonusWins}/5`, '#FFFFFF'],
+      ['CLEAR TIME', run.elapsed.toFixed(1) + 's', '#FACC15'],
+      ['NULL CLUES FOUND', `${clues} / 5`, '#FF2E4D']
+    ];
+    stats.forEach((s, i) => {
+      const x = 54 + i * 278, y = 296, w = 260, h = 112;
+      ctx.fillStyle = 'rgba(7,12,24,0.88)'; ctx.fillRect(x, y, w, h);
+      ctx.strokeStyle = 'rgba(0,240,255,0.35)'; ctx.lineWidth = 1.5; ctx.strokeRect(x, y, w, h);
+      ctx.fillStyle = s[2]; ctx.fillRect(x, y, w, 4);
+      ctx.fillStyle = '#94A3B8'; ctx.font = '700 14px "JetBrains Mono", monospace'; ctx.fillText(s[0], x + 16, y + 36);
+      ctx.fillStyle = s[2]; ctx.font = '900 30px Orbitron, sans-serif'; ctx.fillText(s[1], x + 16, y + 84);
+    });
+
+    // 9. Ignited Mastery Cores Bar
+    ctx.fillStyle = 'rgba(7,12,24,0.85)'; ctx.fillRect(54, 434, 1092, 118);
+    ctx.strokeStyle = 'rgba(250,204,21,0.35)'; ctx.lineWidth = 1.5; ctx.strokeRect(54, 434, 1092, 118);
+    ctx.fillStyle = '#FDE047'; ctx.font = '700 15px "JetBrains Mono", monospace';
+    ctx.fillText('OPERATOR MASTERY CORES // PERMANENT CAREER TELEMETRY', 74, 464);
+
+    CORE_DEFS.forEach((c, i) => {
+      const pct = Math.min(100, profile.cores?.[c.id] || 0);
+      const cx = 74 + i * 176, cy = 482;
+      ctx.fillStyle = '#0C1526'; ctx.fillRect(cx, cy, 162, 52);
+      ctx.strokeStyle = pct >= 100 ? c.col : 'rgba(220,230,242,0.18)'; ctx.lineWidth = 1.5; ctx.strokeRect(cx, cy, 162, 52);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '700 13px Orbitron, sans-serif'; ctx.fillText(c.n.slice(0, 10), cx + 10, cy + 22);
+      ctx.fillStyle = c.col; ctx.font = '700 13px "JetBrains Mono", monospace'; ctx.textAlign = 'right'; ctx.fillText(pct + '%', cx + 152, cy + 22); ctx.textAlign = 'left';
+      ctx.fillStyle = '#040812'; ctx.fillRect(cx + 10, cy + 34, 142, 8);
+      ctx.fillStyle = c.col; ctx.fillRect(cx + 10, cy + 34, Math.round(142 * (pct / 100)), 8);
+    });
+
+    // 10. Official Luxury Foil Footer
+    ctx.fillStyle = '#94A3B8'; ctx.font = '700 15px "JetBrains Mono", monospace';
+    ctx.fillText('SIGNAL OVER STATIC MEDIA  •  PLAY FREE AT SIGNAL-ZERO-GAME.NOWJROCK.WORKERS.DEV', 54, 608);
+    ctx.fillStyle = '#00F0FF'; ctx.font = '800 16px Orbitron, sans-serif'; ctx.textAlign = 'right';
+    ctx.fillText(`DAILY STREAK: ${profile.streak || 1}D`, 1146, 608);
+    ctx.textAlign = 'left';
+
+    dlCanvas('scorecard-cv', `signal-zero-card-${tag.toLowerCase()}.png`);
+    const st = document.getElementById('share-toast');
+    if (st) st.textContent = '✔ Holographic Collector Card downloaded!';
+  }
+
+  if (partnerSrc) {
+    const img = new Image();
+    img.onload = () => renderCard(img);
+    img.onerror = () => renderCard(null);
+    img.src = partnerSrc;
+  } else {
+    renderCard(null);
+  }
 }
 
 
@@ -4384,6 +4482,7 @@ if (window.location.hash === '#leaderboard') {
     </div>
     <p style="font-size:0.84rem;color:#CBD5E1;margin:8px 0 10px;line-height:1.45;">Enter your callsign so <strong>Director Vance, Dr. Maya, NULL</strong>, and the <strong>LIVE OPS</strong> ticker address you directly—or jump right in as a Guest.</p>
     <input type="text" id="callsign-input" maxlength="16" placeholder="ENTER YOUR NAME OR GAMERTAG (e.g. ALEX, JROCK)" style="width:100%;padding:11px 12px;border-radius:9px;background:#070B12;border:1.5px solid rgba(0,240,255,0.45);color:#FFF;font-family:var(--f-mono);font-size:0.88rem;font-weight:700;text-transform:uppercase;">
+    <input type="text" id="social-input" maxlength="24" placeholder="OPTIONAL SOCIAL TAG (e.g. @JROCK • APPEARS ON SCORECARD)" style="width:100%;margin-top:8px;padding:10px 12px;border-radius:9px;background:#070B12;border:1px solid rgba(250,204,21,0.4);color:#FDE047;font-family:var(--f-mono);font-size:0.8rem;font-weight:700;">
     <div class="role-grid" id="role-grid">
       <button class="role-card active" data-role="Everyday Civilian" onclick="pickRole(this)"><div class="role-card-t">🏠 Everyday Civilian</div><div class="role-card-s">Protect family, phone &amp; home</div></button>
       <button class="role-card" data-role="Gamer / Streamer" onclick="pickRole(this)"><div class="role-card-t">🎮 Gamer / Streamer</div><div class="role-card-s">Stop Discord, Steam &amp; mod traps</div></button>
