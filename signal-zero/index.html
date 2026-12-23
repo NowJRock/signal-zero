@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://signal-zero-api.nowjrock.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self';" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
-<title>SIGNAL ZERO // 6-Tier Cyber Forensics Command</title>
+<title>SIGNAL ZERO // 180-Case Cyber Forensics Command</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
@@ -811,6 +811,8 @@
     border:2px solid #FF2E4D; box-shadow:0 0 26px rgba(255,46,77,0.32); color:#FFE4E6;
   }
 
+
+  button, .stat-box, .tier-card, .diff-pill, .cast-card, .core-socket, .role-card { touch-action: manipulation; }
 </style>
 </head>
 <body>
@@ -869,7 +871,7 @@
       <div class="welcome-banner" id="welcome-banner">
         <div class="av sm" id="welcome-vance-av" style="--p-col:#00F0FF"></div>
         <div style="flex:1;">
-          <div style="font-family:var(--f-disp);font-size:0.74rem;color:#00F0FF;letter-spacing:0.1em;">👋 WELCOME TO SIGNAL ZERO, OPERATOR</div>
+          <div style="font-family:var(--f-disp);font-size:0.74rem;color:#00F0FF;letter-spacing:0.1em;">👋 WELCOME TO SIGNAL ZERO</div>
           <div style="font-size:0.84rem;color:#E2ECF8;margin-top:2px;line-height:1.4;">Your first mission takes <strong>60 seconds</strong>—we'll highlight which scanner to tap and guide you step-by-step. Ready to stop NULL?</div>
         </div>
       </div>
@@ -890,10 +892,10 @@
       <div class="hub-store-bar">
         <div class="hub-store-copy">
           <div class="hub-store-title">⚡ PRO AGENCY PASS &amp; VANCE HINT PACKS — UNLOCK FULL POWER</div>
-          <div class="hub-store-sub"><strong>Pro Pass ($4.99/mo):</strong> Infinite Rig Energy + Unlimited Hints + All 6 Tiers Archive • <strong>Hint Packs:</strong> 7 Hints ($2.99) or 15 Hints ($3.99) via email code.</div>
+          <div class="hub-store-sub"><strong>Pro Pass ($9.99/mo):</strong> Infinite Rig Energy + Unlimited Hints + All 6 Tiers Archive • <strong>Hint Packs:</strong> 7 Hints ($2.99) or 15 Hints ($3.99) via email code.</div>
         </div>
         <div class="hub-store-actions">
-          <button class="store-chip gold" onclick="openStoreModal()">⚡ PRO PASS ($4.99/MO)</button>
+          <button class="store-chip gold" onclick="openStoreModal()">⚡ PRO PASS ($9.99/MO)</button>
           <button class="store-chip" onclick="openStoreModal()">💡 7 HINTS ($2.99)</button>
           <button class="store-chip" onclick="openStoreModal()">💡 15 HINTS ($3.99)</button>
           <button class="store-chip em" onclick="bookTeamDrill()">🏢 TEAM DRILL</button>
@@ -1289,7 +1291,7 @@
     </div>
 
     <div id="pass-status-banner" style="margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(0,240,255,0.08);border:1px solid rgba(0,240,255,0.28);font-family:var(--f-mono);font-size:0.76rem;color:#DCE6F2;">
-      STATUS: STANDARD OPERATOR (2 Free Hints / Shift)
+      STATUS: STANDARD OPERATOR (2 Free Daily Hints • Resets 12AM EST)
     </div>
 
     <div style="margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.3);font-size:0.78rem;color:#D1FAE5;line-height:1.45;">
@@ -1308,11 +1310,11 @@
     <div class="store-grid">
       <div class="store-card" style="border-color:var(--violet);">
         <div style="font-family:var(--f-mono);font-size:0.68rem;color:var(--amber);">RECURRING MEMBERSHIP</div>
-        <div style="font-family:var(--f-disp);font-size:1rem;font-weight:800;margin:4px 0;">PRO AGENCY PASS — $4.99/mo</div>
+        <div style="font-family:var(--f-disp);font-size:1rem;font-weight:800;margin:4px 0;">PRO AGENCY PASS — $9.99/mo</div>
         <p style="font-size:0.8rem;color:#B4C5DC;line-height:1.45;margin-bottom:10px;">Unlimited Vance Field Hints, Infinite Rig Energy, and full access to the 6-Tier Case Study Archive.</p>
         <p style="font-size:0.7rem;color:var(--muted);margin-bottom:10px;">Auto-renews monthly via Stripe. Cancel anytime in 1 click. Must be 18+ or have parent/guardian permission.</p>
         <div style="display:grid;gap:7px;">
-          <button class="btn-primary" style="width:100%;padding:10px;font-size:0.76rem;" onclick="openSafeExternal(STRIPE_PRO_LINK)">UPGRADE VIA STRIPE ($4.99/MO)</button>
+          <button class="btn-primary" style="width:100%;padding:10px;font-size:0.76rem;" onclick="openSafeExternal(STRIPE_PRO_LINK)">UPGRADE VIA STRIPE ($9.99/MO)</button>
           <button class="btn-secondary" style="width:100%;padding:8px;font-size:0.7rem;" onclick="openSafeExternal(STRIPE_PORTAL_LINK)">MANAGE / CANCEL SUBSCRIPTION</button>
         </div>
       </div>
@@ -1405,15 +1407,15 @@
       <div class="bio-box" style="border-color:rgba(255,176,32,0.4);">
         <div class="bio-lbl" style="color:var(--amber);">🕛 DAILY MIDNIGHT RESET (12:00 AM EST)</div>
         <div class="bio-txt">
-          <strong>Resets Daily:</strong> Fresh daily case packs rotate at midnight EST.<br>
+          <strong>Resets Daily:</strong> All <strong>180 cases</strong> (6 Difficulties × 6 Sectors) rotate timestamps, companies, stakes &amp; order at midnight EST, and your <strong>2 Free Daily Hints</strong> refresh.<br>
           <strong>Permanent (Never Resets):</strong> Your <strong>Operator Rank (up to OVR 99 Apex Commander at 12,000 XP), Career XP, 💠 Crystals, 💎 Gems, Best Vault, Daily Streak, Unlocked Tiers, and Rig Skins</strong> stay saved.
         </div>
       </div>
       <div class="bio-box" style="border-color:rgba(16,185,129,0.45);">
         <div class="bio-lbl" style="color:#4ADE80;">⚡ TACTICAL UPGRADES &amp; WHAT YOU CAN BUY</div>
         <div class="bio-txt">
-          <strong>Pro Agency Pass ($4.99/mo):</strong> Unlimited Vance Field Hints, Infinite Rig Energy (never run out of scanner power), and full 6-Tier Case Study Archive access.<br>
-          <strong>Vance Hint Packs ($2.99 for 7 Hints / $3.99 for 15 Hints):</strong> One-time emergency hints delivered instantly via email unlock code—no subscription required.<br>
+          <strong>Pro Agency Pass ($9.99/mo):</strong> Unlimited Vance Field Hints, Infinite Rig Energy (never run out of scanner power), and full 6-Tier Case Study Archive access.<br>
+          <strong>3-Stage Non-Repeating Vance Hints ($2.99 for 7 Hints / $3.99 for 15 Hints):</strong> Every hint unlocks a new forensic layer (1: Exact Scanner → 2: Exact Red Flag → 3: Verdict Lock) and never repeats.<br>
           <strong>Team Security Drill ($199+):</strong> Custom live cyber-defense training for companies, schools, or gaming orgs.
         </div>
       </div>
@@ -1438,7 +1440,7 @@
       <h4>2. Youth Safety &amp; Player Privacy</h4>
       <p>Gameplay is guest-first and anonymous. We do not offer open chat rooms or direct messaging. Leaderboard entries store only your chosen Operator Tag, Grade, Vault score, and Clear Time. Progress is saved locally in your browser. If you purchase a Pro Pass or Hint Pack, Stripe processes your payment securely; we never see or store card numbers. Your email is used solely to deliver unlock codes/Pro sync via Resend.</p>
       <h4>3. Billing, Renewals &amp; Refunds</h4>
-      <p><strong>Pro Agency Pass ($4.99/mo):</strong> Auto-renews monthly until canceled via the Stripe Customer Portal. <strong>Hint Packs:</strong> One-time digital consumables valid for 7 or 14 days from activation; unused hints expire automatically and are final sale once redeemed. Purchasers must be 18+ or have parent/guardian consent.</p>
+      <p><strong>Pro Agency Pass ($9.99/mo):</strong> Auto-renews monthly until canceled via the Stripe Customer Portal. <strong>Hint Packs:</strong> One-time digital consumables valid for 7 or 14 days from activation; unused hints expire automatically and are final sale once redeemed. Purchasers must be 18+ or have parent/guardian consent.</p>
       <h4>4. Acceptable Use &amp; IP</h4>
       <p>Automated scraping, leaderboard tampering, or attempts to disrupt our Cloudflare infrastructure are prohibited and rate-limited. All artwork, code, and scenarios © Signal Over Static Media. Website: signaloverstaticmedia.com</p>
     </div>
@@ -1491,18 +1493,18 @@
   <div class="ticker-live">LIVE OPS</div>
   <div class="ticker-viewport">
     <div class="ticker-track" id="ticker-track">
-      <span>// <b>6 DIFFICULTY TIERS</b>: ADVANCE FROM BEGINNER TO MASTERY ACROSS 30 UNIQUE CASES</span>
+      <span>// <b>180 UNIQUE CASES</b>: 6 DIFFICULTY MODES (AMATEUR → APEX) × 6 CAMPAIGN SECTORS</span>
       <span>// <b>HUNT NULL</b>: FIND ALL 5 HIDDEN SYNDICATE CLUES TO UNLOCK +250 XP &amp; +2 💎 GEMS</span>
-      <span>// <b>PRO AGENCY PASS ($4.99/MO)</b>: UNLIMITED HINTS &amp; INFINITE RIG ENERGY — EARN YOUR WAY FROM TIER 1 TO MASTERY</span>
+      <span>// <b>PRO AGENCY PASS ($9.99/MO)</b>: UNLIMITED HINTS &amp; INFINITE RIG ENERGY — EARN YOUR WAY FROM TIER 1 TO MASTERY</span>
     </div>
   </div>
 </div>
 
 <script>
 const API_ENDPOINT       = 'https://signal-zero-api.nowjrock.workers.dev';
-const STRIPE_PRO_LINK    = 'https://buy.stripe.com/cNi4gy8sZ65U0WmbIP4Rq07';
-const STRIPE_HINT7_LINK  = 'https://buy.stripe.com/9B67sKeRn65UfRgcMT4Rq06';
-const STRIPE_HINT15_LINK = 'https://buy.stripe.com/bJeaEWfVr2TI48ycMT4Rq05';
+const STRIPE_PRO_LINK    = 'https://buy.stripe.com/cNi7sKgZv9i65cCbIP4Rq09';
+const STRIPE_HINT7_LINK  = 'https://buy.stripe.com/cNi4gy8sZ65U0WmbIP4Rq07';
+const STRIPE_HINT15_LINK = 'https://buy.stripe.com/9B67sKbFbbqefRg28f4Rq08';
 const STRIPE_PORTAL_LINK = 'https://billing.stripe.com/p/login/8x2dR8cJf65UgVk4gn4Rq00';
 const TEAM_DRILL_URL     = 'https://signaloverstaticmedia.com/';
 
@@ -3360,7 +3362,7 @@ function triggerInterrupt(){
       if(!profile.proActive) run.energy=Math.max(0,run.energy-15);
       SFX.fail(); triggerFxFlash('crimson');
       document.getElementById('evidence-shell').classList.add('shake'); setTimeout(()=>document.getElementById('evidence-shell').classList.remove('shake'),360);
-      setComms('NULL // SYNDICATE','Too slow. Siphoned 15% from your Rig Core.',true); updateHUD();
+      setComms('NULL // SYNDICATE',`Too slow, ${getOperatorName()}. Siphoned 15% from your Rig Core.`,true); updateHUD();
     }
   },100);
 }
@@ -3425,7 +3427,7 @@ function launchBonusRound(){
   const diffLabel = tIdx >= 4 ? 'APEX SPEED' : tIdx >= 2 ? 'TACTICAL SPEED' : 'STANDARD';
   setOrbState('violet',`Dr. Maya Brooks [T${tIdx+1} ${diffLabel}] — ${baseTime.toFixed(1)}s on the clock!`);
   applyAvatar(document.getElementById('maya-avatar'),'maya');
-  document.getElementById('maya-quote').textContent=`[TIER ${tIdx+1} ${diffLabel} • ${baseTime.toFixed(1)}s] ${MAYA_QUOTES[run.idx]}`;
+  document.getElementById('maya-quote').textContent=`${getOperatorName()} • [TIER ${tIdx+1} ${diffLabel} • ${baseTime.toFixed(1)}s] ${MAYA_QUOTES[run.idx]}`;
   const arena=document.getElementById('bonus-arena'); arena.innerHTML='';
   document.getElementById('bonus-result').textContent='';
   document.getElementById('bonus-continue-btn').style.display='none';
@@ -3629,6 +3631,8 @@ function finishShift(){
   clearTimers(); run.active=false; localStorage.removeItem(SAVE_RUN_KEY);
   hasFinishedDebrief = true;
   operatorPromptIdx = 0;
+  const tagInp = document.getElementById('op-tag');
+  if (tagInp && profile.tag && !tagInp.value) tagInp.value = profile.tag;
 
   const tIdx = run.tierIdx || 0;
   const tier = TIER_DEFS[tIdx] || TIER_DEFS[0];
@@ -3835,7 +3839,8 @@ function buildShareText() {
     const clues = Object.keys(run.clues || {}).length;
     const tier = TIER_DEFS[run.tierIdx] || TIER_DEFS[0];
     const grade = document.getElementById('res-grade')?.textContent || 'A';
-    return `🚨 SIGNAL ZERO [T${tier.id+1}: ${tier.name}]\nGrade: ${grade} | 🪙 Vault: $${run.vault.toLocaleString()} | Cases: ${run.correct}/5 | Cognitive: ${run.bonusWins}/5 | 🕵️ NULL Clues: ${clues}/5\nCan you beat my score? Play free:\n${GAME_URL}`;
+    const dm = getDiffMode();
+    return `🚨 SIGNAL ZERO [${dm.name} • T${tier.id+1}: ${tier.name}] — ${getOperatorName()}\nGrade: ${grade} | 🪙 Vault: $${run.vault.toLocaleString()} | Cases: ${run.correct}/5 | Cognitive: ${run.bonusWins}/5 | 🕵️ NULL Clues: ${clues}/5\nCan you beat my score across 180 cases? Play free:\n${GAME_URL}`;
   }
   return `🚨 SIGNAL ZERO // Cyber Forensics Command\nMy Rank: ${getRank(profile.xp)} (${profile.xp} XP) | 🪙 Best Vault: $${(profile.bestVault||0).toLocaleString()} | Streak: ${profile.streak} Days\nThink you can stop NULL Syndicate? Play free:\n${GAME_URL}`;
 }
