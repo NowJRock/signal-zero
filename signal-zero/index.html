@@ -769,6 +769,48 @@
   }
   .streak-day.lit { background:rgba(255,176,32,0.2); border-color:#FACC15; color:#FDE047; font-weight:800; }
 
+
+  /* =========================================================
+     V11 180-CASE QUANTUM MASTERY — SYMMETRY, 6 DIFFICULTIES, GOLD HINTS
+     ========================================================= */
+  .diff-section { max-width:920px; margin:0 auto 14px; text-align:left; background:rgba(7,11,18,0.86); border:1px solid rgba(0,240,255,0.28); border-radius:12px; padding:12px; }
+  .diff-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; }
+  .diff-pill {
+    padding:9px 6px; border-radius:9px; background:#09101E; border:1.5px solid rgba(220,230,242,0.16);
+    color:#CBD5E1; text-align:center; cursor:pointer; transition:transform .14s, border-color .14s, box-shadow .14s;
+  }
+  .diff-pill:hover { transform:translateY(-2px); border-color:var(--d-col); }
+  .diff-pill.active { border-color:var(--d-col); background:color-mix(in srgb,var(--d-col) 18%,#09101E); box-shadow:0 0 18px color-mix(in srgb,var(--d-col) 40%,transparent); color:#FFF; }
+  .diff-name { font-family:var(--f-disp); font-size:0.65rem; font-weight:900; color:var(--d-col); letter-spacing:0.06em; }
+  .diff-sub { font-family:var(--f-mono); font-size:0.56rem; color:#94A3B8; margin-top:3px; }
+  @media (max-width:760px) { .diff-grid { grid-template-columns:repeat(3,1fr); } }
+
+  /* BIG, BOLD GOLD HIGHLIGHTED HINT BOX (AUTO-SCROLL TARGET ON MOBILE) */
+  .gold-hint-box {
+    display:none; max-width:860px; margin:0 auto 12px; padding:14px 16px; border-radius:12px;
+    background:linear-gradient(135deg,rgba(250,204,21,0.24),rgba(245,158,11,0.14),rgba(10,16,28,0.96));
+    border:2px solid #FACC15; box-shadow:0 0 28px rgba(250,204,21,0.38);
+    text-align:left; animation:fadeIn .22s ease;
+  }
+  .gold-hint-box.show { display:block; }
+  .gold-hint-head { display:flex; justify-content:space-between; align-items:center; font-family:var(--f-disp); font-size:0.74rem; font-weight:900; color:#FDE047; letter-spacing:0.1em; margin-bottom:6px; }
+  .gold-hint-body { font-size:0.98rem; font-weight:700; color:#FFF; line-height:1.5; }
+  .gold-hint-step { font-family:var(--f-mono); font-size:0.68rem; color:#04101A; background:#FACC15; padding:2px 8px; border-radius:99px; font-weight:900; }
+
+  /* OBVIOUS PASS / FAIL DEBRIEF BANNER */
+  .debrief-outcome-banner {
+    border-radius:12px; padding:14px 16px; margin-bottom:14px; text-align:center;
+    font-family:var(--f-disp); letter-spacing:0.08em;
+  }
+  .debrief-outcome-banner.pass {
+    background:linear-gradient(135deg,rgba(16,185,129,0.24),rgba(0,240,255,0.14));
+    border:2px solid #10B981; box-shadow:0 0 26px rgba(16,185,129,0.3); color:#ECFDF5;
+  }
+  .debrief-outcome-banner.fail {
+    background:linear-gradient(135deg,rgba(255,46,77,0.26),rgba(127,29,29,0.22));
+    border:2px solid #FF2E4D; box-shadow:0 0 26px rgba(255,46,77,0.32); color:#FFE4E6;
+  }
+
 </style>
 </head>
 <body>
@@ -817,7 +859,7 @@
 <main class="stage">
   <section id="screen-home" class="screen active">
     <div class="hero-card">
-      <div class="hero-kicker" id="pack-kicker">6-TIER CAMPAIGN // 30 UNIQUE CASES • 6 MASTERY CORES • NULL CLUES</div>
+      <div class="hero-kicker" id="pack-kicker">6 DIFFICULTIES × 6 SECTORS // 180 UNIQUE CASES • 6 MASTERY CORES • NULL CLUES</div>
       <h1 class="hero-title">SIGNAL <span>ZERO</span></h1>
       <p class="hero-sub">Advance from <strong>Beginner</strong> to <strong>Mastery</strong> across 6 forensic tiers with <strong>Director Marcus Vance</strong> &amp; <strong>Dr. Maya Brooks</strong>. Tap any squad member or Mastery Core to inspect details.</p>
 
@@ -848,12 +890,12 @@
       <div class="hub-store-bar">
         <div class="hub-store-copy">
           <div class="hub-store-title">⚡ PRO AGENCY PASS &amp; VANCE HINT PACKS — UNLOCK FULL POWER</div>
-          <div class="hub-store-sub"><strong>Pro Pass ($4.99/mo):</strong> Infinite Rig Energy + Unlimited Hints + All 6 Tiers Archive • <strong>Hint Packs:</strong> 7 Hints ($2.99) or 15 Hints ($4.99) via email code.</div>
+          <div class="hub-store-sub"><strong>Pro Pass ($4.99/mo):</strong> Infinite Rig Energy + Unlimited Hints + All 6 Tiers Archive • <strong>Hint Packs:</strong> 7 Hints ($2.99) or 15 Hints ($3.99) via email code.</div>
         </div>
         <div class="hub-store-actions">
           <button class="store-chip gold" onclick="openStoreModal()">⚡ PRO PASS ($4.99/MO)</button>
           <button class="store-chip" onclick="openStoreModal()">💡 7 HINTS ($2.99)</button>
-          <button class="store-chip" onclick="openStoreModal()">💡 15 HINTS ($4.99)</button>
+          <button class="store-chip" onclick="openStoreModal()">💡 15 HINTS ($3.99)</button>
           <button class="store-chip em" onclick="bookTeamDrill()">🏢 TEAM DRILL</button>
         </div>
       </div>
@@ -867,6 +909,12 @@
         <div class="stat-box clickable gem-tile" onclick="openStatModal('gems')" title="View Crystals, Gems &amp; Skins"><div class="stat-lbl"><span class="gem-ico" style="color:#00F0FF;"><svg viewBox="0 0 24 24" fill="none"><polygon points="12,1 19,12 12,23 5,12" fill="url(#gCrys)" stroke="#A5F3FC" stroke-width="1.4"/><polygon points="12,1 15,12 12,23 9,12" fill="rgba(255,255,255,0.32)"/><defs><linearGradient id="gCrys" x1="5" y1="1" x2="19" y2="23" gradientUnits="userSpaceOnUse"><stop stop-color="#00F0FF"/><stop offset="1" stop-color="#0284C7"/></linearGradient></defs></svg></span> Crystals / <span class="gem-ico" style="color:#E879F9;"><svg viewBox="0 0 24 24" fill="none"><polygon points="12,2 21,9 12,22 3,9" fill="url(#gGem)" stroke="#F5D0FE" stroke-width="1.4"/><polygon points="12,2 16,9 12,22 8,9" fill="rgba(255,255,255,0.28)"/><line x1="3" y1="9" x2="21" y2="9" stroke="#F5D0FE" stroke-width="1.2"/><defs><linearGradient id="gGem" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#38BDF8"/><stop offset="0.5" stop-color="#A855F7"/><stop offset="1" stop-color="#F43F5E"/></linearGradient></defs></svg></span> Gems (TAP)</div><div class="stat-val" style="color:#E9D5FF;" id="home-gems">0 💠 • 0 💎</div></div>
         <div class="stat-box clickable streak-tile" onclick="openStatModal('streak')" title="View 7-Day Streak Rewards"><div class="stat-lbl">🔥 Daily Streak (TAP)</div><div class="stat-val amber" id="home-streak">0 DAYS</div></div>
         <div class="stat-box clickable vault-box" onclick="openLeaderboardScreen()" title="View Global Leaderboard"><div class="stat-lbl">🪙 Best Vault (TAP)</div><div class="stat-val money-val" id="home-best">$0</div></div>
+      </div>
+
+      
+      <div class="diff-section">
+        <div class="cores-head"><span>🎚️ SELECT DIFFICULTY MODE (30 UNIQUE CASES EACH = 180 TOTAL)</span><span id="selected-diff-lbl" style="color:#4ADE80;">AMATEUR MODE • 1× XP</span></div>
+        <div class="diff-grid" id="home-diff-grid"></div>
       </div>
 
       <div class="tiers-section">
@@ -934,6 +982,15 @@
       <span style="color:#FDE047;font-weight:800;" id="guided-step-tag">STEP 1 OF 2</span>
     </div>
 
+    
+    <div class="gold-hint-box" id="gold-hint-box">
+      <div class="gold-hint-head">
+        <span>💡 DIRECTOR MARCUS VANCE // FORENSIC LEAD</span>
+        <span class="gold-hint-step" id="gold-hint-step">HINT 1 OF 3</span>
+      </div>
+      <div class="gold-hint-body" id="gold-hint-body"></div>
+    </div>
+
     <div class="case-workspace layer-file" id="case-workspace">
       <div class="evidence-shell" id="evidence-shell">
         <div class="scan-beam" id="scan-beam"></div>
@@ -990,13 +1047,14 @@
       <div class="dossier-head">
         <div>
           <div class="hero-kicker" style="text-align:left;margin-bottom:3px;" id="res-tier-kicker">TIER 1 COMPLETE // CLASSIFIED DOSSIER</div>
-          <h2 style="font-family:var(--f-disp);font-size:1.35rem;letter-spacing:0.1em;">OPERATION DEBRIEF &amp; COMIC BRIEFING</h2>
+          <h2 style="font-family:var(--f-disp);font-size:1.35rem;letter-spacing:0.1em;">OPERATION DEBRIEF</h2>
         </div>
         <div class="grade-circle" id="res-grade">S</div>
       </div>
 
       
-      <div class="grand-victory" id="grand-victory-banner">
+      <div class="debrief-outcome-banner pass" id="debrief-outcome-banner"><div style="font-size:1.15rem;font-weight:900;" id="debrief-outcome-title">✔ TIER CLEARED — NEXT TIER UNLOCKED</div><div style="font-family:var(--f-mono);font-size:0.78rem;margin-top:4px;" id="debrief-outcome-sub">Outstanding forensic work. Advance to the next sector or replay for a faster clear time.</div></div>
+    <div class="grand-victory" id="grand-victory-banner">
         <div style="font-family:var(--f-mono);font-size:0.75rem;color:#FDE047;letter-spacing:0.16em;">🏆 OPERATION SIGNAL ZERO // FULL 6-TIER CAMPAIGN CONQUERED</div>
         <div style="font-family:var(--f-disp);font-size:clamp(1.2rem,3.5vw,1.7rem);font-weight:900;color:#FFF;margin:6px 0;">YOU SAVED MILLIONS IN WEALTH, INFRASTRUCTURE &amp; LIVES!</div>
         <p style="font-size:0.9rem;color:#E2ECF8;max-width:680px;margin:0 auto;line-height:1.5;">You dismantled <strong>NULL Syndicate's Glass Harbor</strong> raid across all 6 Tiers—from home Smart TVs and Discord accounts to executive vaults and cloud servers. Your name belongs at the top of the Global Leaderboard.</p>
@@ -1018,11 +1076,11 @@
       </div>
 
       <div class="stat-strip" style="max-width:none;">
-        <div class="stat-box vault-box"><div class="stat-lbl">🪙 Vault Saved</div><div class="stat-val money-val" id="res-vault">$50,000</div></div>
-        <div class="stat-box"><div class="stat-lbl">Cases / Bonus</div><div class="stat-val" id="res-acc">5/5 • 5/5</div></div>
-        <div class="stat-box"><div class="stat-lbl">Clear Time</div><div class="stat-val amber" id="res-time">40.0s</div></div>
-        <div class="stat-box"><div class="stat-lbl"><span class="gem-ico" style="color:#00F0FF;"><svg viewBox="0 0 24 24" fill="none"><polygon points="12,1 19,12 12,23 5,12" fill="url(#gCrys)" stroke="#A5F3FC" stroke-width="1.4"/><polygon points="12,1 15,12 12,23 9,12" fill="rgba(255,255,255,0.32)"/><defs><linearGradient id="gCrys" x1="5" y1="1" x2="19" y2="23" gradientUnits="userSpaceOnUse"><stop stop-color="#00F0FF"/><stop offset="1" stop-color="#0284C7"/></linearGradient></defs></svg></span> Crystals / <span class="gem-ico" style="color:#E879F9;"><svg viewBox="0 0 24 24" fill="none"><polygon points="12,2 21,9 12,22 3,9" fill="url(#gGem)" stroke="#F5D0FE" stroke-width="1.4"/><polygon points="12,2 16,9 12,22 8,9" fill="rgba(255,255,255,0.28)"/><line x1="3" y1="9" x2="21" y2="9" stroke="#F5D0FE" stroke-width="1.2"/><defs><linearGradient id="gGem" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#38BDF8"/><stop offset="0.5" stop-color="#A855F7"/><stop offset="1" stop-color="#F43F5E"/></linearGradient></defs></svg></span> Gems</div><div class="stat-val" style="color:#E9D5FF;" id="res-gems-earned">+5 💠 • +1 💎</div></div>
-        <div class="stat-box"><div class="stat-lbl">XP / Clues</div><div class="stat-val" id="res-xp">+720 XP</div></div>
+        <div class="stat-box clickable vault-box" onclick="scrollToScoreboard()" title="Jump to Global Leaderboard"><div class="stat-lbl">🪙 Vault Saved (TAP)</div><div class="stat-val money-val" id="res-vault">$50,000</div></div>
+        <div class="stat-box clickable xp-tile" onclick="openReviewScreen(0)" title="Inspect all 5 Case Answers"><div class="stat-lbl">📁 Cases / Bonus (TAP)</div><div class="stat-val" id="res-acc">5/5 • 5/5</div></div>
+        <div class="stat-box clickable streak-tile" onclick="openLeaderboardScreen()" title="Compare Clear Time on Leaderboard"><div class="stat-lbl">⏱ Clear Time (TAP)</div><div class="stat-val amber" id="res-time">40.0s</div></div>
+        <div class="stat-box clickable gem-tile" onclick="openStatModal('gems')" title="View Crystals, Gems &amp; Skins"><div class="stat-lbl">💎 Crystals / Gems (TAP)</div><div class="stat-val" style="color:#E9D5FF;" id="res-gems-earned">+5 💠 • +1 💎</div></div>
+        <div class="stat-box clickable xp-tile" onclick="openStatModal('xp')" title="View Career XP &amp; Rank Progress"><div class="stat-lbl">⚡ XP / Clues (TAP)</div><div class="stat-val cyan" id="res-xp">+720 XP</div></div>
       </div>
 
       <div class="syndicate-reveal" id="syndicate-reveal">
@@ -1264,7 +1322,7 @@
         <p style="font-size:0.8rem;color:#B4C5DC;line-height:1.45;margin-bottom:10px;">Instant email delivery via Stripe + Resend. 7-Hint Pack valid 7 days from activation; 15-Hint Pack valid 14 days. Digital packs are final sale once redeemed.</p>
         <div style="display:grid;gap:7px;">
           <button class="btn-secondary" style="width:100%;padding:9px;font-size:0.74rem;" onclick="openSafeExternal(STRIPE_HINT7_LINK)">BUY 7-HINT PACK ($2.99)</button>
-          <button class="btn-secondary" style="width:100%;padding:9px;font-size:0.74rem;" onclick="openSafeExternal(STRIPE_HINT15_LINK)">BUY 15-HINT PACK ($4.99)</button>
+          <button class="btn-secondary" style="width:100%;padding:9px;font-size:0.74rem;" onclick="openSafeExternal(STRIPE_HINT15_LINK)">BUY 15-HINT PACK ($3.99)</button>
           <button class="btn-b2b" style="width:100%;padding:9px;font-size:0.74rem;" onclick="bookTeamDrill()">🏢 BOOK TEAM DRILL ($199+)</button>
         </div>
       </div>
@@ -1355,7 +1413,7 @@
         <div class="bio-lbl" style="color:#4ADE80;">⚡ TACTICAL UPGRADES &amp; WHAT YOU CAN BUY</div>
         <div class="bio-txt">
           <strong>Pro Agency Pass ($4.99/mo):</strong> Unlimited Vance Field Hints, Infinite Rig Energy (never run out of scanner power), and full 6-Tier Case Study Archive access.<br>
-          <strong>Vance Hint Packs ($2.99 for 7 Hints / $4.99 for 15 Hints):</strong> One-time emergency hints delivered instantly via email unlock code—no subscription required.<br>
+          <strong>Vance Hint Packs ($2.99 for 7 Hints / $3.99 for 15 Hints):</strong> One-time emergency hints delivered instantly via email unlock code—no subscription required.<br>
           <strong>Team Security Drill ($199+):</strong> Custom live cyber-defense training for companies, schools, or gaming orgs.
         </div>
       </div>
@@ -2326,6 +2384,7 @@ function syncHome(){
   document.getElementById('home-best').textContent='$'+profile.bestVault.toLocaleString();
   const lit=CORE_DEFS.filter(c=>isTierUnlocked(c.tierIdx)&&(profile.cores[c.id]||0)>=100).length;
   document.getElementById('cores-lit-count').textContent=`${lit} / 6 MASTERY CORES IGNITED`;
+  renderDiffSelector();
   renderTiers();
   renderCores('home-cores-grid');
   const wb = document.getElementById('welcome-banner');
@@ -2367,6 +2426,93 @@ function setSkin(s){
 
 
 
+
+
+const DIFF_MODES = [
+  { id:0, key:'amateur',  name:'AMATEUR',  col:'#4ADE80', sub:'Guided • 1 Scan',   reqScans:1, helpers:true,  jam:false, timer:0,  drillSec:15.0, xpMult:1.0, eRefund:30 },
+  { id:1, key:'recruit',  name:'RECRUIT',  col:'#38BDF8', sub:'Guided • 1 Scan',   reqScans:1, helpers:true,  jam:false, timer:45, drillSec:13.8, xpMult:1.2, eRefund:28 },
+  { id:2, key:'analyst',  name:'ANALYST',  col:'#A855F7', sub:'No Tags • 2 Scans', reqScans:2, helpers:false, jam:true,  timer:40, drillSec:12.6, xpMult:1.4, eRefund:24 },
+  { id:3, key:'tactical', name:'TACTICAL', col:'#FFB020', sub:'Jamming • 2 Scans', reqScans:2, helpers:false, jam:true,  timer:35, drillSec:11.4, xpMult:1.6, eRefund:22 },
+  { id:4, key:'veteran',  name:'VETERAN',  col:'#F97316', sub:'High Heat • 3 Scn', reqScans:3, helpers:false, jam:true,  timer:28, drillSec:10.2, xpMult:1.8, eRefund:18 },
+  { id:5, key:'apex',     name:'APEX',     col:'#FF2E4D', sub:'9s Drills • 3 Scn', reqScans:3, helpers:false, jam:true,  timer:22, drillSec:9.0,  xpMult:2.0, eRefund:15 }
+];
+
+// Vital modern threat overlays for Difficulties 1-5 so all 180 cases (6 diffs × 30 cases) are distinct!
+const VITAL_THREAT_PACKS = [
+  null, // Diff 0 uses the original 30 handcrafted base cases
+  { tag:'QUISHING & SIM-SWAP', prefix:'[RECRUIT PACK]', vectors:['QR Parking Quishing','eSIM Port-Out Hijack','Fake Recruiter WhatsApp','Delivery Fee Smishing','Smart TV Ad-Overlay'], orgs:['MetroParkPay','VeriCell Ops','TalentBridge HR','SwiftParcel','HomeCast TV'] },
+  { tag:'CLICKFIX & EXTENSIONS', prefix:'[ANALYST PACK]', vectors:['ClickFix Fake CAPTCHA','Rogue Chrome Extension','AI Voice Family Panic','Fake DocuSign Share','Public Cafe Evil Twin'], orgs:['CloudVerify','TabBoost Pro','FamilySafe Relay','SignFlow Docs','RoastBean Wi-Fi'] },
+  { tag:'PIG-BUTCHERING & BEC', prefix:'[TACTICAL PACK]', vectors:['Crypto Romance Lure','CFO Urgent Wire Swap','Steam API Key Hijack','Malicious PDF Invoice','Bluetooth AirTag Stalk'], orgs:['ApexYield DEX','Meridian Treasury','SteamTrade Bot','GlobalFreight AP','TrackMesh BLE'] },
+  { tag:'SUPPLY-CHAIN & DEEPFAKE', prefix:'[VETERAN PACK]', vectors:['Poisoned NPM Package','Live Zoom Deepfake CFO','Cloud IAM Key Leak','Fake Game Mod .EXE','Fiber Tap Rogue ONT'], orgs:['CoreJS Registry','Stratos Boardroom','AWS-Root Monitor','FPSBoost Mods','MetroFiber NOC'] },
+  { tag:'ZERO-DAY & GLASS HARBOR', prefix:'[APEX PACK]', vectors:['Zero-Click MDM Push','BGP Route Hijack Alert','Hardware BadUSB Drop','Syndicate Dual-MFA Raid','Glass Harbor Sovereign'], orgs:['Sovereign MDM','CoreNet BGP','Lobby USB-C Drop','NullProxy Auth','Glass Harbor Vault'] }
+];
+
+function getDiffMode() {
+  return DIFF_MODES[profile.selectedDiff || 0] || DIFF_MODES[0];
+}
+
+function selectDifficulty(diffIdx) {
+  profile.selectedDiff = Math.max(0, Math.min(5, diffIdx));
+  saveProfile();
+  SFX.scan();
+  renderDiffSelector();
+  syncHome();
+}
+
+function renderDiffSelector() {
+  const grid = document.getElementById('home-diff-grid');
+  if (!grid) return;
+  const sel = profile.selectedDiff || 0;
+  const dm = DIFF_MODES[sel];
+  const lbl = document.getElementById('selected-diff-lbl');
+  if (lbl) { lbl.textContent = `${dm.name} MODE • ${dm.xpMult}× XP`; lbl.style.color = dm.col; }
+  grid.innerHTML = DIFF_MODES.map(d => `
+    <button class="diff-pill ${d.id===sel?'active':''}" style="--d-col:${d.col}" onclick="selectDifficulty(${d.id})">
+      <div class="diff-name">${d.name}</div>
+      <div class="diff-sub">${d.sub}</div>
+    </button>
+  `).join('');
+}
+
+function getCasesForCurrentDiff(tierIdx) {
+  const base = (TIER_CASES[tierIdx] || TIER_CASES[0]).map(c => JSON.parse(JSON.stringify(c)));
+  const dIdx = profile.selectedDiff || 0;
+  const pack = VITAL_THREAT_PACKS[dIdx];
+  if (!pack) return base;
+  return base.map((c, idx) => {
+    const vec = pack.vectors[idx % pack.vectors.length];
+    const org = pack.orgs[idx % pack.orgs.length];
+    c.slate = `${pack.prefix} CASE 0${idx+1} // ${vec.toUpperCase()}`;
+    c.ch = vec;
+    c.stakes = Math.round((c.stakes || 10000) * (1 + dIdx * 0.25));
+    c.meta = c.meta.map(m => m.k === 'FROM:' ? { k:'FROM:', h:`${org} &lt;alerts@${org.toLowerCase().replace(/[^a-z]/g,'')}-sec.net&gt;` } : m);
+    c.body = `<p><strong>[${pack.tag} — ${vec}]</strong> ${c.body.replace(/^<p>/,'')}`;
+    return c;
+  });
+}
+
+// 2 FREE DAILY HINTS (RESETS AT 12:00 AM EST)
+function getDailyFreeHintsLeft() {
+  const stamp = getEstDateStamp().key;
+  if (profile.dailyHintDate !== stamp) {
+    profile.dailyHintDate = stamp;
+    profile.dailyFreeHints = 2;
+    saveProfile();
+  }
+  return typeof profile.dailyFreeHints === 'number' ? profile.dailyFreeHints : 2;
+}
+
+// 3-STAGE PROGRESSIVE NON-REPEATING HINT LADDER
+function buildProgressiveHints(c) {
+  const toolNames = {1:'[1] X-Ray Header',2:'[2] Link & Payload',3:'[3] Intel Directory',4:'[4] AI / Voice Check',5:'[5] Geo-IP & Age',6:'[6] RF / Wi-Fi / BLE',7:'[7] Token / Sandbox'};
+  const bestSlot = [1,2,3,4,5,6,7].find(n => getToolEffectiveness(c, n) === 'optimal') || 1;
+  const h1 = `STEP 1 (SCANNER): Fire ${toolNames[bestSlot]} — it's the primary forensic scanner built for this ${c.ch} vector.`;
+  const h2 = `STEP 2 (RED FLAG): ${c.hint || 'Inspect the sender domain, link payload, and directory verification closely.'}`;
+  const h3 = c.ans === 'scam'
+    ? `STEP 3 (VERDICT LOCK): Confirmed malicious NULL Syndicate lure — stamp 🚨 LOCKDOWN (SCAM) to protect the vault!`
+    : `STEP 3 (VERDICT LOCK): Cryptographic headers and directory records verify clean — stamp ✔ CLEAR SIGNAL (LEGIT)!`;
+  return [h1, h2, h3];
+}
 
 let returnToModal = null;
 let selectedRoleTemp = 'Everyday Civilian';
@@ -2804,7 +2950,7 @@ function startShift(){
   lastScoreSubmitted = false;
   hasFinishedDebrief = false;
   const tIdx = profile.selectedTier || 0;
-  CASES = TIER_CASES[tIdx] || TIER_CASES[0];
+  CASES = getCasesForCurrentDiff(tIdx);
   document.getElementById('hud-tier-lbl').textContent = `TIER ${tIdx+1}: ${TIER_DEFS[tIdx].name}`;
   run={tierIdx:tIdx,idx:0,vault:50000,energy:100,streak:0,maxMult:1,correct:0,bonusWins:0,hints:2,startTime:0,elapsed:0,active:true,solved:{},usedTools:{},clues:{},clockT:null,bossT:null,intT:null,bonusT:null,intActive:false,bonusDone:false};
   showScreen('screen-play', false); beginClockLoop(0); loadCase(0);
@@ -2843,6 +2989,7 @@ function loadCase(index){
   ];
   triggerQuantumPortal(`${ACTS[index] || 'DEPTH 0'+(index+1)} • TIER ${tNum}`, TIER_SCENES[run.tierIdx || 0] || 'SIGNAL ZERO');
   clearHintNudge();
+  document.getElementById('gold-hint-box')?.classList.remove('show');
   hintNudgeTimer = setTimeout(() => {
     if (run.active && run.idx === index && !run.solved[index]) {
       triggerHintNudge(`${getOperatorName()}, need a fast forensic lead? Tap 💡 VANCE HINT for a direct clue.`);
@@ -3075,10 +3222,11 @@ function updateHUD(){
   const paidHints = getAvailablePaidHints();
   const totalHints = paidHints === Infinity ? Infinity : (run.hints + paidHints);
   (function(){
-    const hTxt = profile.proActive ? '💡 VANCE HINT (∞)' : `💡 VANCE HINT (${run.hints})`;
+    const totalH = getDailyFreeHintsLeft() + getAvailablePaidHints();
+    const hTxt = profile.proActive ? '💡 VANCE HINT (∞)' : `💡 VANCE HINT (${totalH})`;
     const ihb = document.getElementById('hint-btn-inline'); if (ihb) ihb.textContent = hTxt;
-    const chp = document.getElementById('case-hint-pill'); if (chp) chp.textContent = profile.proActive ? '💡 ∞ HINTS' : `💡 ${run.hints} HINTS`;
-    const reqScans = (run.tierIdx || 0) >= 4 ? 3 : (run.tierIdx || 0) >= 2 ? 2 : 1;
+    const chp = document.getElementById('case-hint-pill'); if (chp) chp.textContent = profile.proActive ? '💡 ∞ HINTS' : `💡 ${totalH} HINTS`;
+    const reqScans = getDiffMode().reqScans;
     const usedCnt = (run.usedTools[run.idx] || []).length;
     const scanned = usedCnt >= reqScans;
     const remScans = Math.max(0, reqScans - usedCnt);
@@ -3114,7 +3262,7 @@ function updateHUD(){
 
   const costs={1:15,2:20,3:25,4:15,5:15,6:15,7:15}, used=run.usedTools[run.idx]||[];
   const curCase = CASES[run.idx];
-  const showHelpers = (run.tierIdx || 0) <= 1 && curCase && !run.solved[run.idx];
+  const showHelpers = getDiffMode().helpers && curCase && !run.solved[run.idx];
   const isGuided = (run.tierIdx || 0) === 0 && run.idx === 0 && !run.solved[run.idx];
   [1,2,3,4,5,6,7].forEach(n=>{
     const b=document.getElementById('tool-'+n), isU=used.includes(n), isJ=(run.jammedTool===n && !run.solved[run.idx]);
@@ -3162,19 +3310,39 @@ function fireScanner(slot){
 function useHint(){
   if(!run.active) return;
   clearHintNudge();
-  if(profile.proActive) {
-    SFX.scan(); setComms('DIRECTOR MARCUS VANCE // PRO HINT',CASES[run.idx].hint,false);
+  run.hintStage = run.hintStage || {};
+  const curStage = run.hintStage[run.idx] || 0;
+  const ladder = buildProgressiveHints(CASES[run.idx]);
+  if (curStage >= 3) {
+    showGoldHintBox(ladder[2], 3);
     return;
   }
-  if(run.hints > 0) {
-    run.hints--;
-  } else if (getAvailablePaidHints() > 0) {
-    profile.bonusHints--; saveProfile();
-  } else {
-    openStoreModal(); return;
+  if(!profile.proActive) {
+    const dailyLeft = getDailyFreeHintsLeft();
+    if(dailyLeft > 0) {
+      profile.dailyFreeHints = dailyLeft - 1; saveProfile();
+    } else if (getAvailablePaidHints() > 0) {
+      profile.bonusHints--; saveProfile();
+    } else {
+      openStoreModal(); return;
+    }
   }
-  SFX.scan(); setComms('DIRECTOR MARCUS VANCE // HINT',CASES[run.idx].hint,false);
+  const nextStage = curStage + 1;
+  run.hintStage[run.idx] = nextStage;
+  const txt = ladder[nextStage - 1];
+  SFX.scan();
+  setComms(`DIRECTOR VANCE // HINT ${nextStage}/3`, txt, false);
+  showGoldHintBox(txt, nextStage);
   persistShiftState(); updateHUD();
+}
+
+function showGoldHintBox(text, stage) {
+  const box = document.getElementById('gold-hint-box');
+  if (!box) return;
+  document.getElementById('gold-hint-step').textContent = `HINT ${stage} OF 3`;
+  document.getElementById('gold-hint-body').textContent = text;
+  box.classList.add('show');
+  setTimeout(() => box.scrollIntoView({ behavior: 'smooth', block: 'center' }), 40);
 }
 
 function triggerInterrupt(){
@@ -3208,7 +3376,7 @@ function counterInterrupt(){
 
 function submitVerdict(choice){
   if(!run.active||run.intActive||run.solved[run.idx]) return;
-  const reqScans = (run.tierIdx || 0) >= 4 ? 3 : (run.tierIdx || 0) >= 2 ? 2 : 1;
+  const reqScans = getDiffMode().reqScans;
   const usedCount = (run.usedTools[run.idx] || []).length;
   if(choice !== 'timeout' && usedCount < reqScans) {
     SFX.scan();
@@ -3507,6 +3675,16 @@ function finishShift(){
   document.getElementById('res-xp').textContent=`+${xp} XP • ${clueCount}/5`;
   document.getElementById('syndicate-reveal').classList.toggle('unlocked', clueCount === 5);
   document.getElementById('grand-victory-banner').classList.toggle('show', wonTier && tIdx === 5);
+  const dob = document.getElementById('debrief-outcome-banner');
+  if (dob) {
+    dob.className = 'debrief-outcome-banner ' + (wonTier ? 'pass' : 'fail');
+    document.getElementById('debrief-outcome-title').textContent = wonTier
+      ? `✔ TIER ${tIdx+1} CLEARED (${run.correct}/5) — ${tIdx<5 ? 'TIER '+(tIdx+2)+' UNLOCKED!' : 'CAMPAIGN CONQUERED!'}`
+      : `✖ TIER ${tIdx+1} FAILED (${run.correct}/5) — NEED 4/5 TO ADVANCE`;
+    document.getElementById('debrief-outcome-sub').textContent = wonTier
+      ? `Difficulty: ${getDiffMode().name} (${getDiffMode().xpMult}× XP). Tap any stat box below to inspect your progression.`
+      : `NULL slipped past your defense. Inspect the answers below, then hit REPLAY TIER to lock it down!`;
+  }
   if (wonTier && tIdx === 5) { SFX.core(); showComic('CAMPAIGN CONQUERED!', 'WORLD VAULT & LIVES PROTECTED!'); }
 
   renderCores('res-cores-grid');
