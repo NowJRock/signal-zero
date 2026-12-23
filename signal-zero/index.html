@@ -813,6 +813,24 @@
 
 
   button, .stat-box, .tier-card, .diff-pill, .cast-card, .core-socket, .role-card { touch-action: manipulation; }
+
+  /* =========================================================
+     V14 SEAMLESS FLOW — KID-FRIENDLY MISSION CARD & TOOL CLARITY
+     ========================================================= */
+  .how-to-strip {
+    max-width:920px; margin:0 auto 14px; padding:12px 14px; border-radius:12px;
+    background:linear-gradient(135deg,rgba(16,185,129,0.14),rgba(0,240,255,0.1));
+    border:1.5px solid rgba(16,185,129,0.45); text-align:left;
+  }
+  .how-to-title { font-family:var(--f-disp); font-size:0.76rem; font-weight:900; color:#4ADE80; letter-spacing:0.1em; margin-bottom:6px; }
+  .how-to-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .how-step { background:rgba(7,11,18,0.82); border:1px solid rgba(220,230,242,0.14); border-radius:8px; padding:8px 10px; font-size:0.78rem; color:#E2ECF8; line-height:1.4; }
+  .how-step strong { color:#00F0FF; display:block; font-family:var(--f-disp); font-size:0.68rem; margin-bottom:2px; }
+  @media (max-width:700px) { .how-to-steps { grid-template-columns:1fr; } }
+
+  /* BRING BACK CRISP 1-LINE REAL-LIFE TOOL SUBTITLES SO EVERYONE KNOWS WHAT EACH TOOL DOES */
+  .tool-sub { display:block !important; font-size:0.62rem !important; color:#94A3B8 !important; line-height:1.25; margin-top:2px; }
+
 </style>
 </head>
 <body>
@@ -881,6 +899,16 @@
         <div class="hero-quick-tiers" id="hero-quick-tiers"></div>
         <button class="callsign-chip" id="callsign-chip" onclick="openCallsignModal()">👤 SET NAME &amp; PARTNER</button>
         <span class="daily-pack-badge" id="daily-pack-badge">DAILY PACK: LIVE</span>
+      </div>
+
+      
+      <div class="how-to-strip">
+        <div class="how-to-title">🛡️ WHAT IS SIGNAL ZERO? (SIMPLE 3-STEP MISSION FOR ALL AGES)</div>
+        <div class="how-to-steps">
+          <div class="how-step"><strong>1. READ THE MESSAGE</strong>Real texts, emails, Smart TV alerts &amp; Discord DMs—some are <b>SAFE</b>, some are <b>SCAMS</b>.</div>
+          <div class="how-step"><strong>2. TAP A SCANNER TOOL</strong>Use real-world tools (Link Check, Wi-Fi Sweep, AI Voice Check) to spot hidden tricks.</div>
+          <div class="how-step"><strong>3. PROTECT THE VAULT</strong>Stamp <b>🚨 LOCKDOWN</b> on scams or <b>✔ CLEAR</b> on safe messages to earn XP, Gems &amp; Rank!</div>
+        </div>
       </div>
 
       <div class="midnight-bar">
@@ -1018,13 +1046,13 @@
         <div class="dock-card">
           <div class="dock-title"><span>7 FORENSIC TOOLS</span><span>KEYS 1–7</span></div>
           <div class="tool-grid-wrap">
-          <button class="tool-btn" id="tool-1" style="--t-col:#00F0FF" onclick="fireScanner(1)"><div class="tool-left"><span class="tool-ico">📡</span><div><div class="tool-name"><span class="tool-key">1</span>X-RAY HEADER</div><div class="tool-sub">Sender, DKIM &amp; spoofed letters</div></div></div><div class="tool-cost">-15%</div></button>
-          <button class="tool-btn" id="tool-2" style="--t-col:#FFB020" onclick="fireScanner(2)"><div class="tool-left"><span class="tool-ico">🔗</span><div><div class="tool-name"><span class="tool-key">2</span>LINK &amp; PAYLOAD</div><div class="tool-sub">Hidden URLs &amp; attachments</div></div></div><div class="tool-cost">-20%</div></button>
-          <button class="tool-btn" id="tool-3" style="--t-col:#10B981" onclick="fireScanner(3)"><div class="tool-left"><span class="tool-ico">📂</span><div><div class="tool-name"><span class="tool-key">3</span>INTEL DIRECTORY</div><div class="tool-sub">Verify org records &amp; HR</div></div></div><div class="tool-cost">-25%</div></button>
-          <button class="tool-btn" id="tool-4" style="--t-col:#A855F7" onclick="fireScanner(4)"><div class="tool-left"><span class="tool-ico">🤖</span><div><div class="tool-name"><span class="tool-key">4</span>AI / VOICE CHECK</div><div class="tool-sub">Detect LLM &amp; deepfake lures</div></div></div><div class="tool-cost">-15%</div></button>
-          <button class="tool-btn" id="tool-5" style="--t-col:#38BDF8" onclick="fireScanner(5)"><div class="tool-left"><span class="tool-ico">🌍</span><div><div class="tool-name"><span class="tool-key">5</span>GEO-IP &amp; AGE</div><div class="tool-sub">Server origin &amp; domain age</div></div></div><div class="tool-cost">-15%</div></button>
-          <button class="tool-btn" id="tool-6" style="--t-col:#0EA5E9" onclick="fireScanner(6)"><div class="tool-left"><span class="tool-ico">📶</span><div><div class="tool-name"><span class="tool-key">6</span>RF / WI-FI / BLE</div><div class="tool-sub">Smart TV, Wi-Fi, BLE &amp; fiber</div></div></div><div class="tool-cost">-15%</div></button>
-          <button class="tool-btn" id="tool-7" style="--t-col:#14B8A6" onclick="fireScanner(7)"><div class="tool-left"><span class="tool-ico">🎮</span><div><div class="tool-name"><span class="tool-key">7</span>TOKEN / SANDBOX</div><div class="tool-sub">Discord, Steam &amp; BadUSB check</div></div></div><div class="tool-cost">-15%</div></button>
+          <button class="tool-btn" id="tool-1" style="--t-col:#00F0FF" onclick="fireScanner(1)"><div class="tool-left"><span class="tool-ico">📡</span><div><div class="tool-name"><span class="tool-key">1</span>X-RAY HEADER</div><div class="tool-sub">Spot fake email senders &amp; lookalike letters</div></div></div><div class="tool-cost">-15%</div></button>
+          <button class="tool-btn" id="tool-2" style="--t-col:#FFB020" onclick="fireScanner(2)"><div class="tool-left"><span class="tool-ico">🔗</span><div><div class="tool-name"><span class="tool-key">2</span>LINK &amp; PAYLOAD</div><div class="tool-sub">Check trap links, QR codes &amp; fake PDFs</div></div></div><div class="tool-cost">-20%</div></button>
+          <button class="tool-btn" id="tool-3" style="--t-col:#10B981" onclick="fireScanner(3)"><div class="tool-left"><span class="tool-ico">📂</span><div><div class="tool-name"><span class="tool-key">3</span>INTEL DIRECTORY</div><div class="tool-sub">Confirm real banks, HR &amp; company bills</div></div></div><div class="tool-cost">-25%</div></button>
+          <button class="tool-btn" id="tool-4" style="--t-col:#A855F7" onclick="fireScanner(4)"><div class="tool-left"><span class="tool-ico">🤖</span><div><div class="tool-name"><span class="tool-key">4</span>AI / VOICE CHECK</div><div class="tool-sub">Catch AI voice clones &amp; robotic scam texts</div></div></div><div class="tool-cost">-15%</div></button>
+          <button class="tool-btn" id="tool-5" style="--t-col:#38BDF8" onclick="fireScanner(5)"><div class="tool-left"><span class="tool-ico">🌍</span><div><div class="tool-name"><span class="tool-key">5</span>GEO-IP &amp; AGE</div><div class="tool-sub">Spot brand-new scam sites &amp; offshore IPs</div></div></div><div class="tool-cost">-15%</div></button>
+          <button class="tool-btn" id="tool-6" style="--t-col:#0EA5E9" onclick="fireScanner(6)"><div class="tool-left"><span class="tool-ico">📶</span><div><div class="tool-name"><span class="tool-key">6</span>RF / WI-FI / BLE</div><div class="tool-sub">Catch fake cafe Wi-Fi, Smart TV &amp; AirTags</div></div></div><div class="tool-cost">-15%</div></button>
+          <button class="tool-btn" id="tool-7" style="--t-col:#14B8A6" onclick="fireScanner(7)"><div class="tool-left"><span class="tool-ico">🎮</span><div><div class="tool-name"><span class="tool-key">7</span>TOKEN / SANDBOX</div><div class="tool-sub">Stop Discord/Steam hijacks &amp; fake game mods</div></div></div><div class="tool-cost">-15%</div></button>
           </div>
         </div>
 
@@ -1796,7 +1824,13 @@ function applyAvatar(el, key) {
 }
 
 let fxEnabled = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function toggleFx() { fxEnabled = !fxEnabled; document.getElementById('fxBtn').textContent = fxEnabled ? '⚡ FX: ON' : '⚡ FX: OFF'; if (fxEnabled) triggerFxFlash('cyan'); }
+function toggleFx() {
+  fxEnabled = !fxEnabled;
+  const lbl = fxEnabled ? '⚡ FX: ON' : '⚡ FX: OFF';
+  const b1 = document.getElementById('fxBtn'); if (b1) b1.textContent = lbl;
+  const b2 = document.getElementById('drawerFxBtn'); if (b2) b2.textContent = lbl;
+  if (fxEnabled) triggerFxFlash('cyan');
+}
 function triggerFxFlash(color) {
   if (!fxEnabled) return;
   const el = document.getElementById('fx-flash');
@@ -2016,7 +2050,16 @@ function cycleFocusAudio() {
   focusTimer = setInterval(tick, stepMs);
 }
 
-function toggleMute(){ isMuted=!isMuted; document.getElementById('muteBtn').textContent=isMuted?'🔕 BELL: OFF':'🔔 BELL: ON'; }
+function toggleMute(){
+  isMuted = !isMuted;
+  const lbl = isMuted ? '🔕 BELL: OFF' : '🔔 BELL: ON';
+  const b1 = document.getElementById('muteBtn'); if (b1) b1.textContent = lbl;
+  const b2 = document.getElementById('drawerMuteBtn'); if (b2) b2.textContent = lbl;
+  if (!isMuted) {
+    try { if (typeof audioCtx !== 'undefined' && audioCtx && audioCtx.state === 'suspended') audioCtx.resume(); } catch(_) {}
+    SFX.scan();
+  }
+}
 
 function setOrbState(mode, whisper) {
   const map = { cyan:['#00F0FF','#0066FF'], violet:['#A855F7','#4C1D95'], amber:['#FFB020','#B45309'], crimson:['#FF2E4D','#881337'] };
@@ -2927,6 +2970,18 @@ function saveAndGoHome(){
 
 const COMIC_POS = ['pos-tl','pos-tr','pos-bl','pos-br','pos-c'];
 let comicPosIdx = 0;
+
+function clearTransientPopups() {
+  const cs = document.getElementById('comic-splash');
+  if (cs) cs.classList.remove('show', ...COMIC_POS);
+  const fx = document.getElementById('fx-flash');
+  if (fx) { clearTimeout(fx._t); fx.className = ''; }
+  document.getElementById('gold-hint-box')?.classList.remove('show');
+  document.getElementById('verdict-overlay')?.classList.remove('active');
+  document.getElementById('interrupt-overlay')?.classList.remove('active');
+  document.getElementById('nav-drawer')?.classList.remove('open');
+}
+
 function showComic(k,m){
   const el=document.getElementById('comic-splash');
   document.getElementById('comic-kicker').textContent=k; document.getElementById('comic-main').textContent=m;
@@ -2995,6 +3050,7 @@ function navigateCase(delta){
 }
 
 function loadCase(index){
+  clearTransientPopups();
   scrollPageTop();
   if (!run.solved[index] && !profile.proActive && run.energy < 45) {
     run.energy = 45;
@@ -3459,7 +3515,7 @@ function submitVerdict(choice){
 }
 
 function launchBonusRound(){
-  document.getElementById('verdict-overlay').classList.remove('active');
+  clearTransientPopups();
   run.bonusDone=false;
   const tIdx = run.tierIdx || 0;
   const baseTime = Math.max(9.0, 15.0 - (tIdx * 1.2));
@@ -3507,6 +3563,7 @@ function finishBonus(won,msg,coreId,amt){
 }
 
 function closeBonusAndAdvance(){
+  clearTransientPopups();
   document.getElementById('bonus-modal').classList.remove('open');
   const nextOpen=CASES.findIndex((_,i)=>!run.solved[i]);
   if(nextOpen===-1) finishShift(); else loadCase(nextOpen);
