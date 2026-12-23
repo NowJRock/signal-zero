@@ -721,6 +721,54 @@
     box-shadow:none !important;
   }
 
+
+  /* =========================================================
+     V9 MASTER POLISH — CALLSIGN, VIBRANT STATS, SMART HINTS
+     ========================================================= */
+  .stat-box.clickable { cursor:pointer; transition:transform .15s, border-color .15s, box-shadow .15s; }
+  .stat-box.clickable:hover { transform:translateY(-2px); border-color:var(--accent); box-shadow:0 0 18px rgba(0,240,255,0.22); }
+  .stat-box.xp-tile { border-color:rgba(0,240,255,0.38); background:linear-gradient(160deg,rgba(0,240,255,0.12),rgba(7,11,18,0.95)); }
+  .stat-box.gem-tile { border-color:rgba(168,85,247,0.45); background:linear-gradient(160deg,rgba(168,85,247,0.16),rgba(7,11,18,0.95)); }
+  .stat-box.streak-tile { border-color:rgba(255,176,32,0.5); background:linear-gradient(160deg,rgba(255,176,32,0.16),rgba(7,11,18,0.95)); }
+
+  /* CALLSIGN & ROLE BAR */
+  .callsign-chip {
+    display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:99px;
+    background:rgba(0,240,255,0.12); border:1px solid rgba(0,240,255,0.45);
+    font-family:var(--f-mono); font-size:0.7rem; font-weight:800; color:#7DD3FC; cursor:pointer;
+  }
+  .callsign-chip:hover { border-color:#FACC15; color:#FDE047; }
+  .role-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin:10px 0 12px; }
+  .role-card {
+    padding:10px; border-radius:9px; background:#070B12; border:1.5px solid rgba(220,230,242,0.18);
+    color:#E2ECF8; text-align:left; cursor:pointer; transition:border-color .14s, background .14s;
+  }
+  .role-card.active { border-color:#00F0FF; background:rgba(0,240,255,0.14); box-shadow:0 0 14px rgba(0,240,255,0.2); }
+  .role-card-t { font-family:var(--f-disp); font-size:0.74rem; font-weight:800; color:#FFF; }
+  .role-card-s { font-family:var(--f-mono); font-size:0.64rem; color:#94A3B8; margin-top:2px; }
+
+  /* CASE HEADER QUICK HINT PILL + GOLD NUDGE PULSE */
+  .case-hint-pill {
+    padding:3px 9px; border-radius:99px; background:rgba(255,176,32,0.2);
+    border:1px solid rgba(255,176,32,0.7); color:#FDE047;
+    font-family:var(--f-mono); font-size:0.66rem; font-weight:800; cursor:pointer;
+    transition:transform .14s, box-shadow .14s;
+  }
+  .case-hint-pill:hover { transform:scale(1.04); box-shadow:0 0 14px rgba(255,176,32,0.5); }
+  @keyframes hintGoldPulse {
+    0%,100% { box-shadow:0 0 0 0 rgba(250,204,21,0.75); border-color:#FACC15; }
+    50% { box-shadow:0 0 0 8px rgba(250,204,21,0); border-color:#FFF; }
+  }
+  .hint-nudge-pulse { animation:hintGoldPulse 1.2s infinite !important; }
+
+  /* STREAK MILESTONE BAR */
+  .streak-track { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin:10px 0; }
+  .streak-day {
+    padding:8px 4px; border-radius:8px; text-align:center; background:#070B12;
+    border:1px solid rgba(220,230,242,0.16); font-family:var(--f-mono); font-size:0.64rem; color:#94A3B8;
+  }
+  .streak-day.lit { background:rgba(255,176,32,0.2); border-color:#FACC15; color:#FDE047; font-weight:800; }
+
 </style>
 </head>
 <body>
@@ -787,6 +835,7 @@
       <div class="hero-launchpad">
         <button class="hero-play-btn comic-btn" id="hero-play-btn" onclick="startShift()">▶ PLAY TIER 1: BEGINNER</button>
         <div class="hero-quick-tiers" id="hero-quick-tiers"></div>
+        <button class="callsign-chip" id="callsign-chip" onclick="openCallsignModal()">🪪 SET CALLSIGN</button>
         <span class="daily-pack-badge" id="daily-pack-badge">DAILY PACK: LIVE</span>
       </div>
 
@@ -813,11 +862,11 @@
       <div class="cast-strip" id="home-cast-strip"></div>
 
       <div class="stat-strip">
-        <div class="stat-box clickable" onclick="openRankModal()" title="Click for full Rank breakdown"><div class="stat-lbl">Operator Rank (TAP)</div><div class="stat-val cyan" id="home-rank">ANALYST I</div></div>
-        <div class="stat-box"><div class="stat-lbl">Career XP</div><div class="stat-val" id="home-xp">0 XP</div></div>
-        <div class="stat-box"><div class="stat-lbl"><span class="gem-ico" style="color:#00F0FF;"><svg viewBox="0 0 24 24" fill="none"><polygon points="12,1 19,12 12,23 5,12" fill="url(#gCrys)" stroke="#A5F3FC" stroke-width="1.4"/><polygon points="12,1 15,12 12,23 9,12" fill="rgba(255,255,255,0.32)"/><defs><linearGradient id="gCrys" x1="5" y1="1" x2="19" y2="23" gradientUnits="userSpaceOnUse"><stop stop-color="#00F0FF"/><stop offset="1" stop-color="#0284C7"/></linearGradient></defs></svg></span> Crystals / <span class="gem-ico" style="color:#E879F9;"><svg viewBox="0 0 24 24" fill="none"><polygon points="12,2 21,9 12,22 3,9" fill="url(#gGem)" stroke="#F5D0FE" stroke-width="1.4"/><polygon points="12,2 16,9 12,22 8,9" fill="rgba(255,255,255,0.28)"/><line x1="3" y1="9" x2="21" y2="9" stroke="#F5D0FE" stroke-width="1.2"/><defs><linearGradient id="gGem" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#38BDF8"/><stop offset="0.5" stop-color="#A855F7"/><stop offset="1" stop-color="#F43F5E"/></linearGradient></defs></svg></span> Gems</div><div class="stat-val" style="color:#E9D5FF;" id="home-gems">0 💠 • 0 💎</div></div>
-        <div class="stat-box"><div class="stat-lbl">Daily Streak</div><div class="stat-val amber" id="home-streak">0 DAYS</div></div>
-        <div class="stat-box vault-box"><div class="stat-lbl">🪙 Best Vault</div><div class="stat-val money-val" id="home-best">$0</div></div>
+        <div class="stat-box clickable" onclick="openRankModal()" title="View full Rank ladder"><div class="stat-lbl">Operator Rank (TAP)</div><div class="stat-val cyan" id="home-rank">ANALYST I</div></div>
+        <div class="stat-box clickable xp-tile" onclick="openStatModal('xp')" title="View Career XP breakdown"><div class="stat-lbl">⚡ Career XP (TAP)</div><div class="stat-val cyan" id="home-xp">0 XP</div></div>
+        <div class="stat-box clickable gem-tile" onclick="openStatModal('gems')" title="View Crystals, Gems &amp; Skins"><div class="stat-lbl"><span class="gem-ico" style="color:#00F0FF;"><svg viewBox="0 0 24 24" fill="none"><polygon points="12,1 19,12 12,23 5,12" fill="url(#gCrys)" stroke="#A5F3FC" stroke-width="1.4"/><polygon points="12,1 15,12 12,23 9,12" fill="rgba(255,255,255,0.32)"/><defs><linearGradient id="gCrys" x1="5" y1="1" x2="19" y2="23" gradientUnits="userSpaceOnUse"><stop stop-color="#00F0FF"/><stop offset="1" stop-color="#0284C7"/></linearGradient></defs></svg></span> Crystals / <span class="gem-ico" style="color:#E879F9;"><svg viewBox="0 0 24 24" fill="none"><polygon points="12,2 21,9 12,22 3,9" fill="url(#gGem)" stroke="#F5D0FE" stroke-width="1.4"/><polygon points="12,2 16,9 12,22 8,9" fill="rgba(255,255,255,0.28)"/><line x1="3" y1="9" x2="21" y2="9" stroke="#F5D0FE" stroke-width="1.2"/><defs><linearGradient id="gGem" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#38BDF8"/><stop offset="0.5" stop-color="#A855F7"/><stop offset="1" stop-color="#F43F5E"/></linearGradient></defs></svg></span> Gems (TAP)</div><div class="stat-val" style="color:#E9D5FF;" id="home-gems">0 💠 • 0 💎</div></div>
+        <div class="stat-box clickable streak-tile" onclick="openStatModal('streak')" title="View 7-Day Streak Rewards"><div class="stat-lbl">🔥 Daily Streak (TAP)</div><div class="stat-val amber" id="home-streak">0 DAYS</div></div>
+        <div class="stat-box clickable vault-box" onclick="openLeaderboardScreen()" title="View Global Leaderboard"><div class="stat-lbl">🪙 Best Vault (TAP)</div><div class="stat-val money-val" id="home-best">$0</div></div>
       </div>
 
       <div class="tiers-section">
@@ -902,7 +951,7 @@
           <div class="boss-bar-bg"><div class="boss-bar-fill" id="boss-bar-fill"></div></div>
         </div>
 
-        <div class="folder-tab-bar" id="folder-tab-bar"><span>📁 CLASSIFIED FOLDER // UNSEALED</span><span id="env-location-tag">SECTOR: RECRUIT DESK</span></div>
+        <div class="folder-tab-bar" id="folder-tab-bar"><span>📁 CLASSIFIED FOLDER</span><span id="env-location-tag">SECTOR: RECRUIT DESK</span><button class="case-hint-pill" id="case-hint-pill" onclick="useHint()">💡 2 HINTS</button></div>
         <div class="doc-body" id="doc-body"></div>
       </div>
 
@@ -1313,8 +1362,8 @@
     </div>
     <div class="cta-row" style="margin-top:14px;margin-bottom:0;">
       <button class="btn-primary" onclick="closeGuideModal();startShift();">▶ DEPLOY SHIFT NOW</button>
-      <button class="btn-secondary" onclick="closeGuideModal();openStoreModal();">⚡ VIEW UPGRADES</button>
-      <button class="btn-secondary" onclick="closeGuideModal();openAssetVault();">⬇ 4K ASSET VAULT</button>
+      <button class="btn-secondary" onclick="openFromGuide('store')">⚡ VIEW UPGRADES</button>
+      <button class="btn-secondary" onclick="openFromGuide('asset')">⬇ 4K ASSET VAULT</button>
     </div>
   </div>
 </div>
@@ -1402,7 +1451,7 @@ const TEAM_DRILL_URL     = 'https://signaloverstaticmedia.com/';
 function openSafeExternal(url) { if (url) window.open(url, '_blank', 'noopener,noreferrer'); }
 function bookTeamDrill() { SFX.scan(); openSafeExternal(TEAM_DRILL_URL); }
 function openStoreModal() { SFX.scan(); document.getElementById('orb-drawer').classList.remove('open'); updatePassUI(); document.getElementById('store-modal').classList.add('open'); resetModalScroll('store-modal'); }
-function closeStoreModal() { document.getElementById('store-modal').classList.remove('open'); }
+function closeStoreModal() { document.getElementById('store-modal').classList.remove('open'); if(returnToModal){ const r=returnToModal; returnToModal=null; document.getElementById(r)?.classList.add('open'); } }
 function openLegalModal() { document.getElementById('legal-modal').classList.add('open'); resetModalScroll('legal-modal'); }
 function closeLegalModal() { document.getElementById('legal-modal').classList.remove('open'); }
 function closeCastModal() { document.getElementById('cast-modal').classList.remove('open'); }
@@ -2032,9 +2081,8 @@ function isTierUnlocked(tierIdx) {
 
 function selectTier(tierIdx) {
   if (!isTierUnlocked(tierIdx)) {
-    const prev = TIER_DEFS[tierIdx - 1];
-    SFX.fail();
-    showComic('SEQUENCE LOCKED', `CLEAR TIER ${tierIdx}: ${prev.name} FIRST!`);
+    SFX.scan();
+    openTierPreviewModal(tierIdx);
     return;
   }
   profile.selectedTier = tierIdx;
@@ -2286,6 +2334,14 @@ function syncHome(){
     wb.classList.toggle('show', isNew);
     if (isNew) applyAvatar(document.getElementById('welcome-vance-av'), 'vance');
   }
+  const cChip = document.getElementById('callsign-chip');
+  if (cChip) cChip.textContent = profile.tag ? `🪪 ${profile.tag} (${profile.role||'OP'})` : '🪪 SET CALLSIGN';
+  const tk = document.querySelector('.ticker-track');
+  if (tk && profile.tag && !tk.dataset.personalized) {
+    tk.dataset.personalized = '1';
+    tk.innerHTML = `<span>🎯 ACTIVE OPERATOR: <b>${profile.tag} (${(profile.role||'DEFENDER').toUpperCase()})</b> — NULL SYNDICATE TRACKING LIVE</span>` + tk.innerHTML;
+  }
+  }
   updatePassUI();
   document.body.classList.remove('skin-amber','skin-overdrive','skin-crimson','skin-gold');
   if(profile.skin!=='default') document.body.classList.add('skin-'+profile.skin);
@@ -2311,6 +2367,142 @@ function setSkin(s){
 
 
 
+
+
+let returnToModal = null;
+let selectedRoleTemp = 'Everyday Civilian';
+let hintNudgeTimer = null;
+
+function getOperatorName() {
+  return (profile.tag && profile.tag.trim()) ? profile.tag.trim().toUpperCase() : 'OPERATOR';
+}
+
+function openFromGuide(target) {
+  returnToModal = 'guide-modal';
+  document.getElementById('guide-modal').classList.remove('open');
+  if (target === 'store') openStoreModal();
+  else if (target === 'asset') openAssetVault();
+}
+
+function openCallsignModal() {
+  SFX.scan();
+  const inp = document.getElementById('callsign-input');
+  if (inp) inp.value = profile.tag || '';
+  selectedRoleTemp = profile.role || 'Everyday Civilian';
+  document.querySelectorAll('#role-grid .role-card').forEach(el => {
+    el.classList.toggle('active', el.dataset.role === selectedRoleTemp);
+  });
+  document.getElementById('callsign-modal').classList.add('open');
+  resetModalScroll('callsign-modal');
+}
+function closeCallsignModal() { document.getElementById('callsign-modal').classList.remove('open'); }
+
+function pickRole(btn) {
+  SFX.scan();
+  selectedRoleTemp = btn.dataset.role || 'Everyday Civilian';
+  document.querySelectorAll('#role-grid .role-card').forEach(el => el.classList.toggle('active', el === btn));
+}
+
+function saveCallsignChoice(asGuest) {
+  const raw = (document.getElementById('callsign-input')?.value || '').trim().toUpperCase().replace(/[^A-Z0-9_\- ]/g,'').slice(0,16);
+  profile.tag = asGuest ? (profile.tag || 'GUEST_OP') : (raw || 'OPERATOR');
+  profile.role = selectedRoleTemp;
+  profile.onboarded = true;
+  saveProfile();
+  closeCallsignModal();
+  syncHome();
+  SFX.win(2);
+  showComic('CALLSIGN LOCKED', `${profile.tag} // ${profile.role.toUpperCase()}`);
+}
+
+function openStatModal(kind) {
+  SFX.scan();
+  const titleEl = document.getElementById('stat-modal-title');
+  const bodyEl = document.getElementById('stat-modal-body');
+  if (kind === 'xp') {
+    const curRank = getRank(profile.xp);
+    const nextRank = RANKS.find(r => r.min > profile.xp);
+    const pct = nextRank ? Math.min(100, Math.round(((profile.xp - curRank.min) / (nextRank.min - curRank.min)) * 100)) : 100;
+    titleEl.textContent = '⚡ CAREER XP & RANK PROGRESSION';
+    bodyEl.innerHTML = `
+      <div class="bio-box" style="margin-bottom:10px;">
+        <div class="bio-lbl">CURRENT STANDING</div>
+        <div style="font-family:var(--f-disp);font-size:1.1rem;color:#00F0FF;margin:4px 0;">${profile.xp.toLocaleString()} XP — ${curRank.n} (OVR ${curRank.ovr})</div>
+        <div style="height:10px;border-radius:99px;background:#070B12;border:1px solid rgba(0,240,255,0.35);overflow:hidden;margin:8px 0;">
+          <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#00F0FF,#38BDF8);"></div>
+        </div>
+        <div style="font-family:var(--f-mono);font-size:0.72rem;color:#CBD5E1;">${nextRank ? `${(nextRank.min - profile.xp).toLocaleString()} XP until ${nextRank.n} (OVR ${nextRank.ovr})` : 'MAX RANK ACHIEVED — APEX COMMANDER!'}</div>
+      </div>
+      <div class="bio-box">
+        <div class="bio-lbl">HOW TO EARN XP FAST</div>
+        <div class="bio-txt">• <strong>+90 XP</strong> per solved case &nbsp;• <strong>+75 XP</strong> per Dr. Maya brain test<br>• <strong>+250 XP</strong> for finding all 5 hidden NULL Clues in a shift<br>• <strong>+40 to +200 XP</strong> Tier Difficulty Bonus as you climb T1 → T6</div>
+      </div>`;
+  } else if (kind === 'gems') {
+    titleEl.textContent = '💠 CRYSTALS, 💎 GEMS & RIG SKINS';
+    bodyEl.innerHTML = `
+      <div class="bio-box" style="margin-bottom:10px;">
+        <div class="bio-lbl">YOUR TREASURY</div>
+        <div style="font-family:var(--f-disp);font-size:1.15rem;color:#E9D5FF;margin:4px 0;">${profile.crystals} 💠 Crystals &nbsp;•&nbsp; ${profile.gems} 💎 Gems</div>
+        <div class="bio-txt">Earn <strong>💠 Crystals</strong> on every solved case &amp; cognitive drill. Earn rare <strong>💎 Gems</strong> by clearing Tiers (+1 💎) and finding all 5 NULL Clues (+2 💎).</div>
+      </div>
+      <div class="bio-box">
+        <div class="bio-lbl">UNLOCKABLE RIG SKINS</div>
+        <div class="bio-txt">• <strong>Crimson Syndicate Rig:</strong> 5 💎 Gems (${Math.min(profile.gems,5)}/5)<br>• <strong>Sovereign Gold Rig:</strong> 10 💎 Gems (${Math.min(profile.gems,10)}/10)</div>
+      </div>`;
+  } else if (kind === 'streak') {
+    titleEl.textContent = '🔥 7-DAY DAILY STREAK REWARDS';
+    const s = profile.streak || 0;
+    const daysHtml = [1,2,3,4,5,6,7].map(d => {
+      const bonus = d===3 ? '+1 HINT' : d===7 ? '+2 💎' : '🔥';
+      return `<div class="streak-day ${s>=d?'lit':''}">DAY ${d}<div style="margin-top:3px;">${bonus}</div></div>`;
+    }).join('');
+    bodyEl.innerHTML = `
+      <div class="bio-box" style="margin-bottom:10px;">
+        <div class="bio-lbl">ACTIVE STREAK: ${s} DAY${s===1?'':'S'}</div>
+        <div class="streak-track">${daysHtml}</div>
+        <div class="bio-txt">Complete at least 1 shift per day after the <strong>12:00 AM EST</strong> reset to keep your streak burning and stack bonus hints &amp; Gems.</div>
+      </div>`;
+  }
+  document.getElementById('stat-modal').classList.add('open');
+  resetModalScroll('stat-modal');
+}
+function closeStatModal() { document.getElementById('stat-modal').classList.remove('open'); }
+
+function openTierPreviewModal(tierIdx) {
+  const t = TIER_DEFS[tierIdx];
+  const prev = TIER_DEFS[tierIdx - 1];
+  const reqScans = tierIdx >= 4 ? 3 : tierIdx >= 2 ? 2 : 1;
+  const drillSec = Math.max(9.0, 15.0 - (tierIdx * 1.2)).toFixed(1);
+  document.getElementById('tp-title').textContent = `🔒 TIER ${tierIdx+1}: ${t.name} (PREVIEW)`;
+  document.getElementById('tp-body').innerHTML = `
+    <div class="bio-box" style="margin-bottom:10px;">
+      <div class="bio-lbl">MISSION BRIEFING</div>
+      <div class="bio-txt">${t.desc || 'High-stakes cyber-forensics shift against NULL Syndicate.'}</div>
+    </div>
+    <div class="bio-box" style="border-color:rgba(255,176,32,0.45);">
+      <div class="bio-lbl" style="color:#FDE047;">TIER ${tierIdx+1} RULES &amp; DIFFICULTY</div>
+      <div class="bio-txt">• <strong>Scanners Required:</strong> ${reqScans} per case<br>• <strong>Dr. Maya Brain Drill Clock:</strong> ${drillSec}s<br>• <strong>NULL Threat Level:</strong> ${tierIdx>=2?'Active Tool Jamming + Escalating Ambushes':'Standard Ambushes'}<br>• <strong>Unlock Requirement:</strong> Clear <strong>Tier ${tierIdx}: ${prev.name}</strong> with 4/5 cases.</div>
+    </div>`;
+  const goBtn = document.getElementById('tp-go-btn');
+  goBtn.textContent = `▶ DEPLOY TIER ${tierIdx}: ${prev.name}`;
+  goBtn.onclick = () => { closeTierPreviewModal(); selectTier(tierIdx - 1); startShift(); };
+  document.getElementById('tier-preview-modal').classList.add('open');
+  resetModalScroll('tier-preview-modal');
+}
+function closeTierPreviewModal() { document.getElementById('tier-preview-modal').classList.remove('open'); }
+
+function triggerHintNudge(reason) {
+  const b1 = document.getElementById('hint-btn-inline');
+  const b2 = document.getElementById('case-hint-pill');
+  b1?.classList.add('hint-nudge-pulse');
+  b2?.classList.add('hint-nudge-pulse');
+  if (reason) setComms(`DIRECTOR VANCE → ${getOperatorName()}`, reason, false);
+}
+function clearHintNudge() {
+  document.getElementById('hint-btn-inline')?.classList.remove('hint-nudge-pulse');
+  document.getElementById('case-hint-pill')?.classList.remove('hint-nudge-pulse');
+  clearTimeout(hintNudgeTimer);
+}
 
 function triggerQuantumPortal(title, sub) {
   const el = document.getElementById('quantum-portal');
@@ -2621,6 +2813,12 @@ function loadCase(index){
     'FINAL ACT // SYNDICATE CLIMAX'
   ];
   triggerQuantumPortal(`${ACTS[index] || 'DEPTH 0'+(index+1)} • TIER ${tNum}`, TIER_SCENES[run.tierIdx || 0] || 'SIGNAL ZERO');
+  clearHintNudge();
+  hintNudgeTimer = setTimeout(() => {
+    if (run.active && run.idx === index && !run.solved[index]) {
+      triggerHintNudge(`${getOperatorName()}, need a fast forensic lead? Tap 💡 VANCE HINT for a direct clue.`);
+    }
+  }, 15000);
   clearInterval(run.bossT); clearInterval(run.intT);
   run.idx=index; run.intActive=false;
   const c=CASES[index], isSolved=!!run.solved[index];
@@ -2811,7 +3009,7 @@ function appendFinding(c,slot,isNew=true){
   card.className='finding-card'; card.style.setProperty('--f-col', eff==='dead' ? '#FF2E4D' : cols[slot]);
   if (eff === 'dead') {
     card.innerHTML=`<div class="finding-head"><span>🔍 ${names[slot]}</span><span class="sig-badge sig-dead">NO SIGNAL 0%</span></div><div class="finding-val" style="color:#FF8FA1;">NO TELEMETRY ON THIS VECTOR</div><div class="finding-note">Wrong forensic tool for a ${c.ch} case — energy burned with zero evidence. Pick a tool that matches the attack surface!</div>`;
-    if (isNew && opInfo) setComms(opInfo.n, pickScanLine('dead', opInfo.n, names[slot], c.ch), false);
+    if (isNew && opInfo) setComms(opInfo.n, pickScanLine('dead', opInfo.n, names[slot], c.ch), false); if (isNew) triggerHintNudge();
   } else if (eff === 'partial') {
     card.innerHTML=`<div class="finding-head"><span>🔍 ${names[slot]}</span><span class="sig-badge sig-low">LOW SIGNAL 38%</span></div><div class="finding-val">${t.v}</div><div class="finding-note"><em>Partial read — corroborate with a primary scanner before stamping!</em></div>`;
     if (isNew && opInfo) setComms(opInfo.n, pickScanLine('partial', opInfo.n, names[slot], c.ch), false);
@@ -2850,6 +3048,7 @@ function updateHUD(){
   (function(){
     const hTxt = profile.proActive ? '💡 VANCE HINT (∞)' : `💡 VANCE HINT (${run.hints})`;
     const ihb = document.getElementById('hint-btn-inline'); if (ihb) ihb.textContent = hTxt;
+    const chp = document.getElementById('case-hint-pill'); if (chp) chp.textContent = profile.proActive ? '💡 ∞ HINTS' : `💡 ${run.hints} HINTS`;
     const reqScans = (run.tierIdx || 0) >= 4 ? 3 : (run.tierIdx || 0) >= 2 ? 2 : 1;
     const usedCnt = (run.usedTools[run.idx] || []).length;
     const scanned = usedCnt >= reqScans;
@@ -2933,6 +3132,7 @@ function fireScanner(slot){
 
 function useHint(){
   if(!run.active) return;
+  clearHintNudge();
   if(profile.proActive) {
     SFX.scan(); setComms('DIRECTOR MARCUS VANCE // PRO HINT',CASES[run.idx].hint,false);
     return;
@@ -3528,7 +3728,7 @@ function openAssetVault(){
   iCtx.fillStyle='#DCE6F2'; iCtx.fillText('SIGNAL',365,915);
   iCtx.fillStyle='#00F0FF'; iCtx.fillText('ZERO',695,915); iCtx.textAlign='left';
 }
-function closeAssetVault(){ document.getElementById('asset-modal').classList.remove('open'); }
+function closeAssetVault(){ document.getElementById('asset-modal').classList.remove('open'); if(returnToModal){ const r=returnToModal; returnToModal=null; document.getElementById(r)?.classList.add('open'); } }
 function dlCanvas(id,name){ const a=document.createElement('a'); a.download=name; a.href=document.getElementById(id).toDataURL('image/png'); a.click(); }
 
 if (!isTierUnlocked(profile.selectedTier)) { profile.selectedTier = 0; CASES = TIER_CASES[0]; }
@@ -3590,5 +3790,51 @@ if (window.location.hash === '#leaderboard') {
           <div style="max-width:500px;font-size:0.9rem;color:#C7D5E8;margin-bottom:14px;" id="verdict-explain"></div>
           <button class="btn-primary comic-btn" id="next-case-btn" onclick="launchBonusRound()">⚡ ZAP INTO DR. MAYA'S BRAIN TEST ▶</button>
         </div>
+
+<div class="modal-backdrop" id="callsign-modal">
+  <div class="modal-panel" style="max-width:520px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="font-family:var(--f-disp);font-size:1.02rem;color:var(--cyan);">🪪 OPERATOR CALLSIGN &amp; ROLE</h3>
+      <button class="pill-btn" onclick="closeCallsignModal()">✕ CLOSE</button>
+    </div>
+    <p style="font-size:0.84rem;color:#CBD5E1;margin:8px 0 10px;line-height:1.45;">Enter your callsign so <strong>Director Vance, Dr. Maya, NULL</strong>, and the <strong>LIVE OPS</strong> ticker address you directly—or jump right in as a Guest.</p>
+    <input type="text" id="callsign-input" maxlength="16" placeholder="ENTER CALLSIGN (e.g. CIPHER_01)" style="width:100%;padding:11px 12px;border-radius:9px;background:#070B12;border:1.5px solid rgba(0,240,255,0.45);color:#FFF;font-family:var(--f-mono);font-size:0.88rem;font-weight:700;text-transform:uppercase;">
+    <div class="role-grid" id="role-grid">
+      <button class="role-card active" data-role="Everyday Civilian" onclick="pickRole(this)"><div class="role-card-t">🏠 Everyday Civilian</div><div class="role-card-s">Protect family, phone &amp; home</div></button>
+      <button class="role-card" data-role="Gamer / Streamer" onclick="pickRole(this)"><div class="role-card-t">🎮 Gamer / Streamer</div><div class="role-card-s">Stop Discord, Steam &amp; mod traps</div></button>
+      <button class="role-card" data-role="Cyber Investigator" onclick="pickRole(this)"><div class="role-card-t">🔍 Cyber Investigator</div><div class="role-card-s">Hunt spoofs, RF &amp; NULL raids</div></button>
+      <button class="role-card" data-role="Executive Defender" onclick="pickRole(this)"><div class="role-card-t">💼 Executive Defender</div><div class="role-card-s">Guard wires, cloud &amp; vaults</div></button>
+    </div>
+    <div class="cta-row" style="margin:0;">
+      <button class="btn-primary" onclick="saveCallsignChoice(false)">✔ LOCK IN CALLSIGN</button>
+      <button class="btn-secondary" onclick="saveCallsignChoice(true)">⚡ PLAY AS GUEST</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="stat-modal">
+  <div class="modal-panel" style="max-width:560px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="font-family:var(--f-disp);font-size:1.02rem;color:var(--cyan);" id="stat-modal-title">STAT DETAILS</h3>
+      <button class="pill-btn" onclick="closeStatModal()">✕ CLOSE</button>
+    </div>
+    <div id="stat-modal-body" style="margin-top:10px;"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="tier-preview-modal">
+  <div class="modal-panel" style="max-width:520px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="font-family:var(--f-disp);font-size:1.02rem;color:#FDE047;" id="tp-title">🔒 LOCKED TIER PREVIEW</h3>
+      <button class="pill-btn" onclick="closeTierPreviewModal()">✕ CLOSE</button>
+    </div>
+    <div id="tp-body" style="margin-top:10px;font-size:0.86rem;color:#CBD5E1;line-height:1.5;"></div>
+    <div class="cta-row" style="margin-top:14px;margin-bottom:0;">
+      <button class="btn-primary" id="tp-go-btn" onclick="closeTierPreviewModal()">▶ PLAY PREREQUISITE TIER</button>
+      <button class="btn-secondary" onclick="closeTierPreviewModal()">CLOSE</button>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
